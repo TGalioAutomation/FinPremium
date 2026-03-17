@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useTransactions, useDeleteTransaction } from '../hooks/api/useTransactions';
+import { useTransactions, useDeleteTransaction, useBulkDeleteTransactions } from '../hooks/api/useTransactions';
 import type { TransactionFiltersState } from '../pages/TransactionsPage';
 import { useI18n } from '../contexts/I18nContext';
 import { Button } from './ui/button';
@@ -54,9 +54,53 @@ export const FullTransactionsTable: React.FC<FullTransactionsTableProps> = ({ cl
     });
 
     const { mutate: deleteTransaction, isPending: isDeleting } = useDeleteTransaction();
+    const { mutateAsync: bulkDeleteTransactions, isPending: isBulkDeleting } = useBulkDeleteTransactions();
 
     const totalPages = Math.ceil(totalCount / PAGE_SIZE);
     const rows = transactions as TableTransaction[];
+
+    // Selection state
+    const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+
+    const isAllSelected = rows.length > 0 && disabledCheck() === false && rows.every(tx => selectedIds.has(tx.id));
+    const isSomeSelected = selectedIds.size > 0 && !isAllSelected;
+
+    function disabledCheck() {
+        return isLoading || rows.length === 0;
+    }
+
+    const toggleAll = () => {
+        if (isAllSelected) {
+            setSelectedIds(new Set());
+        } else {
+            const newSelected = new Set(selectedIds);
+            rows.forEach(tx => newSelected.add(tx.id));
+            setSelectedIds(newSelected);
+        }
+    };
+
+    const toggleRow = (id: string) => {
+        const newSelected = new Set(selectedIds);
+        if (newSelected.has(id)) {
+            newSelected.delete(id);
+        } else {
+            newSelected.add(id);
+        }
+        setSelectedIds(newSelected);
+    };
+
+    const handleBulkDelete = async () => {
+        if (selectedIds.size === 0) return;
+        
+        if (window.confirm(t('transactions.table.confirmBulkDelete', { count: selectedIds.size }))) {
+            try {
+                await bulkDeleteTransactions(Array.from(selectedIds));
+                setSelectedIds(new Set()); // clear selection on success
+            } catch (error) {
+                console.error("Failed to bulk delete:", error);
+            }
+        }
+    };
 
     const debtEntryLabel = (entryKind?: TableTransaction['entry_kind']) => {
         if (entryKind === 'debt_interest') return t('transactions.debt.interest');
@@ -111,9 +155,15 @@ export const FullTransactionsTable: React.FC<FullTransactionsTableProps> = ({ cl
                                 const isCredit = (tx.type || '').toLowerCase() === 'credit';
 
                                 return (
-                                    <article key={tx.id} className="space-y-2 rounded-lg border border-slate-200 p-3">
+                                    <article key={tx.id} className={`space-y-2 rounded-lg border ${selectedIds.has(tx.id) ? 'border-primary/50 bg-primary/5' : 'border-slate-200'} p-3 transition-colors duration-200`}>
                                         <div className="flex items-center justify-between gap-3">
                                             <div className="flex items-center gap-2">
+                                                <input
+                                                    type="checkbox"
+                                                    checked={selectedIds.has(tx.id)}
+                                                    onChange={() => toggleRow(tx.id)}
+                                                    className="mx-1 h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-900 dark:ring-offset-slate-950"
+                                                />
                                                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100">
                                                     <span className="material-symbols-outlined text-[18px] text-slate-500">
                                                         {tx.category?.icon || 'receipt'}
@@ -152,10 +202,47 @@ export const FullTransactionsTable: React.FC<FullTransactionsTableProps> = ({ cl
                             })}
                         </div>
 
+                        {/* Bulk Action Bar over Table */}
+                        {selectedIds.size > 0 && (
+                            <div className="bg-primary/5 border-b border-primary/10 px-4 py-3 flex items-center justify-between animate-in slide-in-from-top-2 fade-in duration-200">
+                                <span className="text-sm font-medium text-primary">
+                                    {t('transactions.table.selectedCount', { count: selectedIds.size })}
+                                </span>
+                                <Button 
+                                    variant="destructive" 
+                                    size="sm" 
+                                    onClick={handleBulkDelete}
+                                    disabled={isBulkDeleting}
+                                >
+                                    {isBulkDeleting ? (
+                                        <span className="material-symbols-outlined text-[16px] animate-spin mr-2">progress_activity</span>
+                                    ) : (
+                                        <span className="material-symbols-outlined text-[16px] mr-2">delete</span>
+                                    )}
+                                    {t('transactions.table.deleteSelected')}
+                                </Button>
+                            </div>
+                        )}
+
                         <div className="hidden overflow-x-auto md:block">
                             <Table className="min-w-[760px] whitespace-nowrap">
                                 <TableHeader>
                                     <TableRow className="bg-slate-50/60 dark:bg-slate-800/50">
+                                        <TableHead className="w-[40px] px-4 py-4">
+                                            <input
+                                                type="checkbox"
+                                                checked={isAllSelected}
+                                                ref={input => {
+                                                    if (input) {
+                                                        input.indeterminate = isSomeSelected;
+                                                    }
+                                                }}
+                                                onChange={toggleAll}
+                                                disabled={disabledCheck()}
+                                                aria-label="Select all"
+                                                className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-900 dark:ring-offset-slate-950"
+                                            />
+                                        </TableHead>
                                         <TableHead className="px-6 py-4 text-[12px]">{t('transactions.table.header.date')}</TableHead>
                                         <TableHead className="px-6 py-4 text-[12px]">{t('transactions.table.header.merchant')}</TableHead>
                                         <TableHead className="px-6 py-4 text-[12px]">{t('transactions.table.header.category')}</TableHead>
@@ -172,7 +259,16 @@ export const FullTransactionsTable: React.FC<FullTransactionsTableProps> = ({ cl
                                         const isCredit = (tx.type || '').toLowerCase() === 'credit';
 
                                         return (
-                                            <TableRow key={tx.id} className="h-[56px]">
+                                            <TableRow key={tx.id} className={`h-[56px] ${selectedIds.has(tx.id) ? 'bg-primary/5' : ''}`}>
+                                                <TableCell className="px-4 py-4">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={selectedIds.has(tx.id)}
+                                                        onChange={() => toggleRow(tx.id)}
+                                                        aria-label={`Select transaction ${tx.id}`}
+                                                        className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-900 dark:ring-offset-slate-950"
+                                                    />
+                                                </TableCell>
                                                 <TableCell className="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">
                                                     {formatDate(tx.date)}
                                                 </TableCell>

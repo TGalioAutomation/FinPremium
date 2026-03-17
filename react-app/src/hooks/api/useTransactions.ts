@@ -139,6 +139,23 @@ export const useDeleteTransaction = () => {
     });
 };
 
+export const useBulkDeleteTransactions = () => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: async (ids: string[]) => {
+            return Promise.all(ids.map(id => transactionService.deleteTransaction(id)));
+        },
+        onSuccess: () => {
+            // Invalidate current cached list to trigger refetch
+            queryClient.invalidateQueries({ queryKey: TRANSACTIONS_QUERY_KEY });
+            queryClient.invalidateQueries({ queryKey: DASHBOARD_KPI_QUERY_KEY });
+            queryClient.invalidateQueries({ queryKey: SPENDING_CATEGORY_QUERY_KEY });
+            queryClient.invalidateQueries({ queryKey: MONTHLY_TREND_QUERY_KEY });
+        },
+    });
+};
+
 export const useDeleteCategory = () => {
     const queryClient = useQueryClient();
 
