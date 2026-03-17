@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinPremium Support Help Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563EB",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#101422",
+                        "sidebar-light": "#EFF3F8",
+                        "navy-slate": "#1E293B",
+                        "coral-red": "#EF4444",
+                        "muted-slate": "#6B7280",
+                        "border-gray": "#E5E7EB"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex min-h-screen">
+<!-- Sidebar: Fixed 200px (Frosted Blue-Gray Mist) -->
+<aside class="w-[200px] fixed h-screen bg-sidebar-light dark:bg-slate-900 border-r border-border-gray dark:border-slate-800 flex flex-col justify-between p-4 shrink-0">
+<div class="flex flex-col gap-8">
+<!-- Logo -->
+<div class="flex items-center gap-3">
+<div class="bg-primary size-10 rounded flex items-center justify-center shrink-0">
+<span class="text-white font-bold text-xl">F</span>
+</div>
+<div class="flex flex-col overflow-hidden">
+<h1 class="font-bold text-slate-900 dark:text-white leading-tight truncate">FinPremium</h1>
+<p class="text-[12px] text-muted-slate dark:text-slate-400 truncate">Personal Finance</p>
+</div>
+</div>
+<!-- Nav Items -->
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-muted-slate hover:bg-primary/10 hover:text-primary transition-colors" href="index.html">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-muted-slate hover:bg-primary/10 hover:text-primary transition-colors" href="expenses.html">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span class="text-sm font-medium">Expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-muted-slate hover:bg-primary/10 hover:text-primary transition-colors" href="accounts.html">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span class="text-sm font-medium">Accounts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-muted-slate hover:bg-primary/10 hover:text-primary transition-colors" href="reports.html">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-muted-slate hover:bg-primary/10 hover:text-primary transition-colors" href="settings.html">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Upsell Card -->
+<div class="bg-navy-slate p-4 rounded-xl flex flex-col gap-3">
+<p class="text-white text-xs font-medium leading-relaxed">Unlock advanced analytics and tools.</p>
+<a href="upgrade.html"><button class="bg-coral-red text-white py-2 px-4 rounded-full text-xs font-bold hover:opacity-90 transition-opacity w-full">Upgrade Now</button></a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="ml-[200px] flex-1 flex flex-col min-w-0">
+<!-- Header -->
+<header class="h-16 bg-white dark:bg-slate-900 border-b border-border-gray dark:border-slate-800 flex items-center justify-between px-8 sticky top-0 z-10">
+<div class="max-w-md w-full">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-muted-slate text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-1.5 rounded-full bg-slate-50 dark:bg-slate-800 border border-border-gray dark:border-slate-700 text-sm focus:ring-primary focus:border-primary" placeholder="Quick search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<a href="notifications.html" class="relative text-muted-slate hover:text-primary">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 block h-2 w-2 rounded-full bg-coral-red border border-white"></span>
+</a>
+<div class="flex items-center gap-2 pl-6 border-l border-border-gray dark:border-slate-700">
+<span class="text-sm font-medium text-primary">Pro Account</span>
+<a href="profile.html" class="size-10 rounded-full bg-slate-200 overflow-hidden block">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuz8xcUfGuXeKhgR0ghFvt2b3Ltp1k5nAVDU9zBSLC0bnQsZMQhJX8SwFIEAiN5icl5f2PBnb4xVlG6pRBOP1_Zn0p0n_KCmrVJAbnMqtWQxbZnnI-1MunmGJJKDloDU7xhn-9MwEc_QVgXiV-lRRjjTzvfChnXDjyvC4lHr7kqHdrQcqxQTXXwkGZp_W9AEatMGnXKcZBPrNAFwZLG_Da6iL6Bj_KOWil3t0QDlMYbaN2jl_REVK4elMz7EkThu5CqO76Hl-TO_jr"/>
+</a>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-8 max-w-5xl mx-auto w-full">
+<!-- Hero Title -->
+<div class="mb-10 text-center sm:text-left">
+<h2 class="text-[28px] font-bold text-slate-900 dark:text-white">Help Center</h2>
+<p class="text-muted-slate mt-1">Find answers and get support.</p>
+</div>
+<!-- Support Search -->
+<div class="mb-12">
+<div class="relative max-w-2xl mx-auto sm:mx-0">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-muted-slate text-[24px]">search</span>
+<input class="w-full pl-12 pr-4 py-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-sm focus:ring-2 focus:ring-primary/20 focus:border-primary text-lg" placeholder="Search for topics, guides..." type="text"/>
+</div>
+</div>
+<!-- FAQ Section -->
+<section class="space-y-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h3>
+<!-- Q1 -->
+<details class="group bg-white dark:bg-slate-900 rounded-xl border border-border-gray dark:border-slate-800 p-1 transition-all">
+<summary class="flex items-center justify-between cursor-pointer p-4 list-none">
+<span class="font-medium text-slate-900 dark:text-white">How do I connect a new bank account?</span>
+<span class="material-symbols-outlined text-muted-slate group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-4 pb-4">
+<p class="text-muted-slate text-sm leading-relaxed">
+                                To connect a new bank account, navigate to the "Accounts" tab in the sidebar and click on "Add New Account". Choose your institution from the list and follow the secure authentication steps provided by our partner, Plaid.
+                            </p>
+</div>
+</details>
+<!-- Q2 -->
+<details class="group bg-white dark:bg-slate-900 rounded-xl border border-border-gray dark:border-slate-800 p-1 transition-all" open="">
+<summary class="flex items-center justify-between cursor-pointer p-4 list-none">
+<span class="font-medium text-slate-900 dark:text-white">Is my financial data secure with FinPremium?</span>
+<span class="material-symbols-outlined text-muted-slate group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-4 pb-4">
+<p class="text-muted-slate text-sm leading-relaxed">
+                                Security is our top priority. FinPremium uses bank-grade 256-bit AES encryption to protect your data at rest and in transit. We are SOC 2 Type II compliant, meaning our internal controls are audited regularly to ensure the highest standards of data privacy and safety.
+                            </p>
+</div>
+</details>
+<!-- Q3 -->
+<details class="group bg-white dark:bg-slate-900 rounded-xl border border-border-gray dark:border-slate-800 p-1 transition-all">
+<summary class="flex items-center justify-between cursor-pointer p-4 list-none">
+<span class="font-medium text-slate-900 dark:text-white">How can I export my transaction history to CSV?</span>
+<span class="material-symbols-outlined text-muted-slate group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-4 pb-4">
+<p class="text-muted-slate text-sm leading-relaxed">
+                                Go to the "Expenses" or "Accounts" view, select the date range you'd like to export, and click the "Export" button located in the top-right corner. You can choose between CSV and PDF formats for your records.
+                            </p>
+</div>
+</details>
+<!-- Q4 -->
+<details class="group bg-white dark:bg-slate-900 rounded-xl border border-border-gray dark:border-slate-800 p-1 transition-all">
+<summary class="flex items-center justify-between cursor-pointer p-4 list-none">
+<span class="font-medium text-slate-900 dark:text-white">How do I manage my Pro subscription?</span>
+<span class="material-symbols-outlined text-muted-slate group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-4 pb-4">
+<p class="text-muted-slate text-sm leading-relaxed">
+                                Subscription settings can be managed by going to Settings &gt; Billing. From there, you can update your payment method, download invoices, or change your plan level.
+                            </p>
+</div>
+</details>
+</section>
+<!-- Contact Card -->
+<section class="mt-12 bg-white dark:bg-slate-900 rounded-xl border border-border-gray dark:border-slate-800 p-8 text-center sm:text-left">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+<div>
+<h4 class="text-xl font-bold text-slate-900 dark:text-white">Still need help?</h4>
+<p class="text-muted-slate mt-2">Can't find what you're looking for? Our support team is here for you.</p>
+</div>
+<div class="flex flex-col items-center sm:items-end gap-3 shrink-0">
+<button class="bg-primary text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 transition-colors w-full sm:w-auto">
+                                Contact Support
+                            </button>
+<a class="text-primary font-medium text-sm hover:underline" href="#">Send us a Message</a>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+</body></html>

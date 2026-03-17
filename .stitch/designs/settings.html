@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinPremium Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563EB",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                        "sidebar-light": "#EFF3F8",
+                        "accent-red": "#EF4444",
+                        "success-green": "#10B981"
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .sidebar-active {
+            background-color: #EBF2FF;
+            color: #2563EB;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<aside class="w-[200px] flex-shrink-0 bg-[#EFF3F8] border-r border-slate-200 flex flex-col justify-between p-4">
+<div class="flex flex-col gap-8">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-2">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-lg">F</div>
+<span class="font-bold text-lg tracking-tight">FinPremium</span>
+</div>
+<p class="text-[12px] text-slate-500">Personal Finance</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a href="index.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="text-sm font-medium">Dashboard</span></a>
+<a href="expenses.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="text-sm font-medium">Expenses</span></a>
+<a href="accounts.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span class="text-sm font-medium">Accounts</span></a>
+<a href="reports.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span class="text-sm font-medium">Reports</span></a>
+<a href="settings.html" class="flex items-center gap-3 px-3 py-2 bg-[#EBF2FF] text-primary rounded-lg font-semibold"><span class="material-symbols-outlined text-[20px]">settings</span><span class="text-sm font-semibold">Settings</span></a>
+</nav>
+</div>
+<div class="bg-[#1E293B] rounded-xl p-4 text-white">
+<p class="text-xs font-medium text-slate-400 mb-1">PREMIUM PLAN</p>
+<p class="text-sm font-semibold mb-3">Unlock advanced analytics</p>
+<a href="upgrade.html" class="block w-full py-2.5 bg-[#EF4444] hover:bg-[#DC2626] text-white text-center text-sm font-bold rounded-full transition-colors">Upgrade Now</a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col overflow-y-auto">
+<header class="h-20 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 flex-shrink-0">
+<div class="flex-1 max-w-md">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-full pl-12 pr-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/50" placeholder="Search settings..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="relative text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2.5 h-2.5 bg-accent-red border-2 border-white dark:border-slate-900 rounded-full"></span>
+</button>
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-700"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Alex Rivera</p>
+<p class="text-[10px] font-bold text-primary uppercase tracking-wider">Pro Account</p>
+</div>
+<a href="profile.html"><img alt="Profile" class="w-10 h-10 rounded-full object-cover border-2 border-primary/20" data-alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiXFH3v-GvU0PBFT4TTQHyxVN1ckN0G-wolvwyrrxeFOiNyquXQyIxQrru21ZeqCItIW--n8L7uo2irXd1UIEuf0vWNtY-qoGE7BTdifL4_7AqfIFx2Jqjl31rIXETngG3hwD6CvUXRmXkl7V6lZuHKehqBWZHt1FK29WyYasXxksqO1OZmIpidrQXHlIYO40JlfOmZSM_Wy7mIhtSAit-8RUqvi4ULxAI7xAVbgPAUK-CIx1ARip2xng5953QZHcZXw-0bXXmjCnY"/></a>
+</div>
+</div>
+</header>
+<div class="p-10 max-w-4xl mx-auto w-full flex flex-col gap-10">
+<div>
+<h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mb-2">Account Settings</h2>
+<p class="text-slate-500">Customize your notification preferences and security settings.</p>
+</div>
+<section class="flex flex-col gap-4">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">notifications_active</span>
+                        Notification Center
+                    </h3>
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 divide-y divide-slate-100 dark:divide-slate-800">
+<div class="flex items-center justify-between p-5">
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Email Notifications</p>
+<p class="text-sm text-slate-500">Receive transactional emails and security alerts</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-5">
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Push Notifications</p>
+<p class="text-sm text-slate-500">Stay updated on your mobile devices</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-5">
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Budget Alerts</p>
+<p class="text-sm text-slate-500">Get notified when you reach 80% of your budget</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-5">
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Weekly Reports</p>
+<p class="text-sm text-slate-500">Summary of your spending habits every Sunday</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-5">
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Marketing Emails</p>
+<p class="text-sm text-slate-500">Newsletters and product announcements</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-4">
+<h3 class="text-lg font-bold flex items-center gap-2 text-accent-red">
+<span class="material-symbols-outlined">warning</span>
+                        Danger Zone
+                    </h3>
+<div class="bg-red-50 dark:bg-red-900/10 rounded-2xl border border-red-200 dark:border-red-900/30 p-6 flex items-center justify-between">
+<div>
+<p class="font-bold text-red-700 dark:text-red-400">Delete Account</p>
+<p class="text-sm text-red-600/80 dark:text-red-400/60">Once you delete your account, there is no going back. Please be certain.</p>
+</div>
+<button class="px-6 py-2.5 bg-accent-red hover:bg-red-600 text-white font-bold rounded-xl transition-all shadow-md">
+                            Delete Account
+                        </button>
+</div>
+</section>
+</div>
+</main>
+</div>
+<div class="fixed bottom-8 right-8 z-50 animate-bounce-short">
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-2xl overflow-hidden min-w-[280px]">
+<div class="flex items-center gap-4 p-5">
+<div class="bg-success-green/20 text-success-green size-10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined font-bold">check_circle</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white leading-none">Settings saved!</h4>
+<p class="text-xs text-slate-500 mt-1">Changes applied successfully</p>
+</div>
+<button class="ml-auto text-slate-400 hover:text-slate-600">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+<div class="h-1 bg-slate-100 dark:bg-slate-800 w-full">
+<div class="h-full bg-success-green w-[70%]"></div>
+</div>
+</div>
+</div>
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+<div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+<div class="relative bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-red-100 dark:border-red-900/30">
+<div class="bg-red-50 dark:bg-red-900/20 p-8">
+<div class="flex flex-col items-center text-center gap-4">
+<div class="bg-accent-red/20 text-accent-red size-16 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'wght' 600">report</span>
+</div>
+<div>
+<h3 class="text-2xl font-bold text-red-700 dark:text-red-400">Delete Account?</h3>
+<p class="text-slate-600 dark:text-slate-400 mt-2 text-sm leading-relaxed">
+                            This action is permanent and will delete all your personal finance data, transaction history, and linked bank accounts.
+                        </p>
+</div>
+</div>
+<div class="mt-8 space-y-4">
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Type DELETE to confirm</label>
+<input class="w-full bg-white dark:bg-slate-800 border-red-200 dark:border-red-900/50 rounded-xl px-4 py-3 text-center font-bold text-red-600 tracking-widest focus:ring-accent-red focus:border-accent-red" placeholder="DELETE" type="text"/>
+</div>
+<div class="flex flex-col gap-3">
+<button class="w-full py-3.5 bg-accent-red hover:bg-red-600 text-white font-bold rounded-xl transition-all shadow-lg shadow-red-200 dark:shadow-none">
+                            Delete My Account
+                        </button>
+<button class="w-full py-3.5 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 font-bold rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                            Cancel
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,175 @@
+- generic [ref=e25]:
+  - complementary [ref=e26]:
+    - generic [ref=e27]:
+      - generic [ref=e29]: F
+      - generic [ref=e30]:
+        - generic [ref=e31]: FinPremium
+        - generic [ref=e32]: Personal Finance
+    - navigation [ref=e33]:
+      - link "dashboard Dashboard" [ref=e34] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e35]: dashboard
+        - generic [ref=e36]: Dashboard
+      - link "receipt_long Expenses" [ref=e37] [cursor=pointer]:
+        - /url: /expenses
+        - generic [ref=e38]: receipt_long
+        - generic [ref=e39]: Expenses
+      - link "account_balance_wallet Accounts" [ref=e40] [cursor=pointer]:
+        - /url: /accounts
+        - generic [ref=e41]: account_balance_wallet
+        - generic [ref=e42]: Accounts
+      - link "bar_chart Reports" [ref=e43] [cursor=pointer]:
+        - /url: /reports
+        - generic [ref=e44]: bar_chart
+        - generic [ref=e45]: Reports
+      - link "settings Settings" [ref=e46] [cursor=pointer]:
+        - /url: /settings
+        - generic [ref=e47]: settings
+        - generic [ref=e48]: Settings
+    - generic [ref=e50]:
+      - paragraph [ref=e51]: Upgrade your plan for advanced AI insights
+      - link "Upgrade Now" [ref=e52] [cursor=pointer]:
+        - /url: /upgrade
+  - generic [ref=e54]:
+    - banner [ref=e55]:
+      - generic [ref=e57]:
+        - generic [ref=e58]: search
+        - textbox "Search..." [ref=e59]
+      - generic [ref=e60]:
+        - group [ref=e61]:
+          - generic "More" [ref=e62] [cursor=pointer]
+        - link "notifications 2" [ref=e63] [cursor=pointer]:
+          - /url: /notifications
+          - generic [ref=e64]: notifications
+          - generic [ref=e65]: "2"
+        - generic [ref=e66]:
+          - generic [ref=e67]: PREMIUM
+          - link "A Alex Rivera" [ref=e68] [cursor=pointer]:
+            - /url: /profile
+            - generic [ref=e69]: A
+            - generic [ref=e70]: Alex Rivera
+          - button "logout" [ref=e71]:
+            - generic [ref=e72]: logout
+    - main [ref=e74]:
+      - generic [ref=e75]:
+        - generic [ref=e76]:
+          - generic [ref=e77]:
+            - generic [ref=e79]: account_balance_wallet
+            - generic [ref=e80]: +2.4%
+          - paragraph [ref=e81]: Total Balance
+          - heading "$179,320" [level=3] [ref=e82]
+        - generic [ref=e83]:
+          - generic [ref=e84]:
+            - generic [ref=e86]: trending_up
+            - generic [ref=e87]: +12.5%
+          - paragraph [ref=e88]: Monthly Income
+          - heading "$5,200" [level=3] [ref=e89]
+        - generic [ref=e90]:
+          - generic [ref=e91]:
+            - generic [ref=e93]: pie_chart
+            - generic [ref=e94]: "-4.2%"
+          - paragraph [ref=e95]: Monthly Spend
+          - heading "$1,607.89" [level=3] [ref=e96]
+        - generic [ref=e97]:
+          - generic [ref=e98]:
+            - generic [ref=e100]: credit_card
+            - generic [ref=e101]: "-1.2%"
+          - paragraph [ref=e102]: Credit Used
+          - heading "$4,230" [level=3] [ref=e103]
+      - generic [ref=e104]:
+        - generic [ref=e105]:
+          - generic [ref=e106]:
+            - heading "Spending Overview" [level=2] [ref=e107]
+            - generic [ref=e108]:
+              - button "Week" [ref=e109] [cursor=pointer]
+              - button "Month" [ref=e110] [cursor=pointer]
+              - button "Year" [ref=e111] [cursor=pointer]
+          - generic [ref=e114]:
+            - 'generic "June 2024: $1120" [ref=e115]'
+            - 'generic "May 2024: $980" [ref=e116]'
+            - 'generic "April 2024: $1450" [ref=e117]'
+            - 'generic "March 2024: $1200" [ref=e118]'
+          - generic [ref=e119]:
+            - generic [ref=e120]: Jun
+            - generic [ref=e121]: May
+            - generic [ref=e122]: Apr
+            - generic [ref=e123]: Mar
+        - generic [ref=e124]:
+          - heading "Category Breakdown" [level=2] [ref=e125]
+          - generic [ref=e126]:
+            - generic [ref=e128]:
+              - generic [ref=e129]: Shopping
+              - generic [ref=e130]: $1,299.00
+            - generic [ref=e134]:
+              - generic [ref=e135]: Food & Dining
+              - generic [ref=e136]: $18.40
+            - generic [ref=e140]:
+              - generic [ref=e141]: Transport
+              - generic [ref=e142]: $24.50
+            - generic [ref=e146]:
+              - generic [ref=e147]: Health
+              - generic [ref=e148]: $250.00
+            - generic [ref=e152]:
+              - generic [ref=e153]: Subscriptions
+              - generic [ref=e154]: $15.99
+          - link "View Detailed Analysis" [ref=e157] [cursor=pointer]:
+            - /url: /detailed-report
+      - generic [ref=e158]:
+        - generic [ref=e159]:
+          - heading "Recent Transactions" [level=2] [ref=e160]
+          - link "View All" [ref=e161] [cursor=pointer]:
+            - /url: /transactions
+        - table [ref=e163]:
+          - rowgroup [ref=e164]:
+            - row "Date Merchant Category Amount Status" [ref=e165]:
+              - columnheader "Date" [ref=e166]
+              - columnheader "Merchant" [ref=e167]
+              - columnheader "Category" [ref=e168]
+              - columnheader "Amount" [ref=e169]
+              - columnheader "Status" [ref=e170]
+          - rowgroup [ref=e171]:
+            - row "3/14/2024 shopping_bag Apple Store Shopping $-1299.00 completed" [ref=e172]:
+              - cell "3/14/2024" [ref=e173]
+              - cell "shopping_bag Apple Store" [ref=e174]:
+                - generic [ref=e175]:
+                  - generic [ref=e177]: shopping_bag
+                  - generic [ref=e178]: Apple Store
+              - cell "Shopping" [ref=e179]
+              - cell "$-1299.00" [ref=e180]
+              - cell "completed" [ref=e181]
+            - row "3/13/2024 restaurant Sweetgreen Food & Dining $-18.40 completed" [ref=e182]:
+              - cell "3/13/2024" [ref=e183]
+              - cell "restaurant Sweetgreen" [ref=e184]:
+                - generic [ref=e185]:
+                  - generic [ref=e187]: restaurant
+                  - generic [ref=e188]: Sweetgreen
+              - cell "Food & Dining" [ref=e189]
+              - cell "$-18.40" [ref=e190]
+              - cell "completed" [ref=e191]
+            - row "3/13/2024 directions_car Uber Transport $-24.50 pending" [ref=e192]:
+              - cell "3/13/2024" [ref=e193]
+              - cell "directions_car Uber" [ref=e194]:
+                - generic [ref=e195]:
+                  - generic [ref=e197]: directions_car
+                  - generic [ref=e198]: Uber
+              - cell "Transport" [ref=e199]
+              - cell "$-24.50" [ref=e200]
+              - cell "pending" [ref=e201]
+            - row "3/11/2024 fitness_center Equinox Gym Health $-250.00 completed" [ref=e202]:
+              - cell "3/11/2024" [ref=e203]
+              - cell "fitness_center Equinox Gym" [ref=e204]:
+                - generic [ref=e205]:
+                  - generic [ref=e207]: fitness_center
+                  - generic [ref=e208]: Equinox Gym
+              - cell "Health" [ref=e209]
+              - cell "$-250.00" [ref=e210]
+              - cell "completed" [ref=e211]
+            - row "3/9/2024 stream Netflix Subscriptions $-15.99 completed" [ref=e212]:
+              - cell "3/9/2024" [ref=e213]
+              - cell "stream Netflix" [ref=e214]:
+                - generic [ref=e215]:
+                  - generic [ref=e217]: stream
+                  - generic [ref=e218]: Netflix
+              - cell "Subscriptions" [ref=e219]
+              - cell "$-15.99" [ref=e220]
+              - cell "completed" [ref=e221]

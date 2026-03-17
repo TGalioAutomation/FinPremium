@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinPremium Workspace Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#2563EB",
+            "sidebar-light": "#EFF3F8",
+            "main-bg": "#F8FAFC"
+          },
+          fontFamily: {
+            "display": ["Inter"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: "Inter", sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-main-bg text-slate-900 font-display">
+  <div class="flex min-h-screen">
+    <aside class="w-[200px] fixed h-full bg-sidebar-light border-r border-slate-200 flex flex-col justify-between p-4">
+      <div>
+        <div class="flex items-center gap-2 mb-8">
+          <div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-lg">F</div>
+          <div class="flex flex-col">
+            <span class="font-bold text-slate-900 leading-tight">FinPremium</span>
+            <span class="text-[12px] text-slate-500 font-medium">Personal Finance</span>
+          </div>
+        </div>
+        <nav class="space-y-1">
+          <a href="index.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-[#EBF2FF] hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="text-sm font-medium">Dashboard</span></a>
+          <a href="expenses.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-[#EBF2FF] hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="text-sm font-medium">Expenses</span></a>
+          <a href="accounts.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-[#EBF2FF] hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span class="text-sm font-medium">Accounts</span></a>
+          <a href="reports.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-[#EBF2FF] hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span class="text-sm font-medium">Reports</span></a>
+          <a href="settings.html" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#EBF2FF] text-primary"><span class="material-symbols-outlined text-[20px]">settings</span><span class="text-sm font-semibold">Settings</span></a>
+        </nav>
+      </div>
+      <div class="bg-[#1E293B] rounded-xl p-4 text-white">
+        <p class="text-xs font-medium text-slate-400 mb-1">PREMIUM PLAN</p>
+        <p class="text-sm font-semibold mb-3">Unlock advanced analytics</p>
+        <a href="upgrade.html" class="block w-full py-2.5 bg-[#EF4444] hover:bg-red-600 text-white text-center text-sm font-bold rounded-full transition-colors">Upgrade Now</a>
+      </div>
+    </aside>
+
+    <main class="ml-[200px] flex-1 min-h-screen">
+      <header class="h-20 bg-white border-b border-slate-200 flex items-center justify-between px-8">
+        <div class="w-full max-w-md relative">
+          <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+          <input type="text" placeholder="Search settings, members..." class="w-full bg-slate-100 border-none rounded-full pl-12 pr-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/40" />
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="notifications.html" class="relative text-slate-500 hover:text-primary transition-colors"><span class="material-symbols-outlined">notifications</span><span class="absolute top-0 right-0 size-2.5 bg-[#EF4444] border-2 border-white rounded-full"></span></a>
+          <button class="text-slate-500 hover:text-primary transition-colors"><span class="material-symbols-outlined">chat_bubble</span></button>
+          <div class="h-8 w-px bg-slate-200"></div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <p class="text-sm font-bold text-slate-900 leading-tight">Alex Rivera</p>
+              <p class="text-[10px] font-bold text-primary uppercase tracking-wider">Pro Account</p>
+            </div>
+            <a href="profile.html"><img alt="Profile avatar" class="w-10 h-10 rounded-full object-cover border-2 border-primary/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiXFH3v-GvU0PBFT4TTQHyxVN1ckN0G-wolvwyrrxeFOiNyquXQyIxQrru21ZeqCItIW--n8L7uo2irXd1UIEuf0vWNtY-qoGE7BTdifL4_7AqfIFx2Jqjl31rIXETngG3hwD6CvUXRmXkl7V6lZuHKehqBWZHt1FK29WyYasXxksqO1OZmIpidrQXHlIYO40JlfOmZSM_Wy7mIhtSAit-8RUqvi4ULxAI7xAVbgPAUK-CIx1ARip2xng5953QZHcZXw-0bXXmjCnY" /></a>
+          </div>
+        </div>
+      </header>
+
+      <div class="max-w-7xl mx-auto p-8 space-y-8">
+        <section class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+          <div>
+            <h1 class="text-[28px] font-bold text-slate-900 leading-tight">Workspace Settings</h1>
+            <p class="text-slate-500 mt-1">Manage shared finance access across team members</p>
+          </div>
+          <button class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm transition-colors">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            Create Workspace
+          </button>
+        </section>
+
+        <section class="bg-white border border-slate-200 rounded-xl shadow-sm p-6">
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <div class="xl:col-span-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Current Workspace</p>
+              <h2 class="text-xl font-bold text-slate-900 mt-1">FinPremium Core Team</h2>
+              <div class="mt-3 flex items-center gap-2">
+                <span class="px-2 py-1 rounded-full bg-blue-50 text-primary text-[11px] font-semibold uppercase tracking-wider">Owner</span>
+                <span class="text-sm text-slate-500">Created Mar 02, 2026</span>
+              </div>
+            </div>
+            <div class="xl:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-slate-50 border border-slate-100 rounded-lg p-3">
+                <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Members</p>
+                <p class="text-2xl font-bold text-slate-900 mt-1">12</p>
+              </div>
+              <div class="bg-slate-50 border border-slate-100 rounded-lg p-3">
+                <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Shared Accounts</p>
+                <p class="text-2xl font-bold text-slate-900 mt-1">8</p>
+              </div>
+              <div class="bg-slate-50 border border-slate-100 rounded-lg p-3">
+                <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Shared Transactions</p>
+                <p class="text-2xl font-bold text-slate-900 mt-1">4,982</p>
+              </div>
+            </div>
+            <div class="xl:col-span-3">
+              <label class="text-xs font-semibold uppercase tracking-wider text-slate-500">Switch Workspace</label>
+              <select class="mt-1.5 w-full bg-[#EBF2FF] border border-blue-100 rounded-lg text-sm font-medium text-slate-900">
+                <option>FinPremium Core Team</option>
+                <option>Family Planning</option>
+                <option>Freelance Operations</option>
+              </select>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mt-5">All data on Accounts, Transactions, Budgets, Recurring, and Exports follows active workspace.</p>
+        </section>
+
+        <section class="bg-white border border-slate-200 rounded-xl shadow-sm p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-slate-900">Members</h3>
+            <button class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-blue-700 transition-colors">
+              <span class="material-symbols-outlined text-[18px]">person_add</span>
+              Invite Member
+            </button>
+          </div>
+          <div class="overflow-x-auto border border-slate-100 rounded-xl">
+            <table class="w-full min-w-[980px]">
+              <thead class="bg-slate-50 border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-widest text-slate-500">Name</th>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-widest text-slate-500">Email</th>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-widest text-slate-500">Role</th>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-widest text-slate-500">Status</th>
+                  <th class="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-widest text-slate-500">Joined</th>
+                  <th class="px-4 py-3 text-right text-[11px] font-bold uppercase tracking-widest text-slate-500">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr class="group hover:bg-slate-50">
+                  <td class="px-4 py-3 font-medium">Alex Rivera</td>
+                  <td class="px-4 py-3 text-slate-600">alex@finpremium.com</td>
+                  <td class="px-4 py-3"><span class="px-2 py-1 rounded-full bg-blue-50 text-primary text-[11px] font-semibold uppercase">Owner</span></td>
+                  <td class="px-4 py-3"><span class="px-2 py-1 rounded-full bg-emerald-50 text-emerald-600 text-[11px] font-semibold uppercase">Active</span></td>
+                  <td class="px-4 py-3 text-slate-600">Mar 02, 2026</td>
+                  <td class="px-4 py-3 text-right"><button class="opacity-40 group-hover:opacity-100 text-slate-500 hover:text-slate-800"><span class="material-symbols-outlined">more_horiz</span></button></td>
+                </tr>
+                <tr class="group hover:bg-slate-50">
+                  <td class="px-4 py-3 font-medium">Daniel Foster</td>
+                  <td class="px-4 py-3 text-slate-600">daniel@finpremium.com</td>
+                  <td class="px-4 py-3"><span class="px-2 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-semibold uppercase">Admin</span></td>
+                  <td class="px-4 py-3"><span class="px-2 py-1 rounded-full bg-emerald-50 text-emerald-600 text-[11px] font-semibold uppercase">Active</span></td>
+                  <td class="px-4 py-3 text-slate-600">Mar 04, 2026</td>
+                  <td class="px-4 py-3 text-right"><button class="opacity-40 group-hover:opacity-100 text-slate-500 hover:text-slate-800"><span class="material-symbols-outlined">more_horiz</span></button></td>
+                </tr>
+                <tr class="group hover:bg-slate-50">
+                  <td class="px-4 py-3 font-medium">Rachel Lin</td>
+                  <td class="px-4 py-3 text-slate-600">rachel@finpremium.com</td>
+                  <td class="px-4 py-3"><span class="px-2 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold uppercase">Member</span></td>
+                  <td class="px-4 py-3"><span class="px-2 py-1 rounded-full bg-emerald-50 text-emerald-600 text-[11px] font-semibold uppercase">Active</span></td>
+                  <td class="px-4 py-3 text-slate-600">Mar 05, 2026</td>
+                  <td class="px-4 py-3 text-right"><button class="opacity-40 group-hover:opacity-100 text-slate-500 hover:text-slate-800"><span class="material-symbols-outlined">more_horiz</span></button></td>
+                </tr>
+                <tr class="group hover:bg-slate-50">
+                  <td class="px-4 py-3 font-medium">Alicia Park</td>
+                  <td class="px-4 py-3 text-slate-600">alicia@finpremium.com</td>
+                  <td class="px-4 py-3"><span class="px-2 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold uppercase">Member</span></td>
+                  <td class="px-4 py-3"><span class="px-2 py-1 rounded-full bg-amber-50 text-amber-600 text-[11px] font-semibold uppercase">Pending</span></td>
+                  <td class="px-4 py-3 text-slate-600">Mar 12, 2026</td>
+                  <td class="px-4 py-3 text-right"><button class="opacity-40 group-hover:opacity-100 text-slate-500 hover:text-slate-800"><span class="material-symbols-outlined">more_horiz</span></button></td>
+                </tr>
+                <tr class="group hover:bg-slate-50">
+                  <td class="px-4 py-3 font-medium">Miguel Santos</td>
+                  <td class="px-4 py-3 text-slate-600">miguel@finpremium.com</td>
+                  <td class="px-4 py-3"><span class="px-2 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-semibold uppercase">Admin</span></td>
+                  <td class="px-4 py-3"><span class="px-2 py-1 rounded-full bg-emerald-50 text-emerald-600 text-[11px] font-semibold uppercase">Active</span></td>
+                  <td class="px-4 py-3 text-slate-600">Mar 06, 2026</td>
+                  <td class="px-4 py-3 text-right"><button class="opacity-40 group-hover:opacity-100 text-slate-500 hover:text-slate-800"><span class="material-symbols-outlined">more_horiz</span></button></td>
+                </tr>
+                <tr class="group hover:bg-slate-50">
+                  <td class="px-4 py-3 font-medium">Yuna Kim</td>
+                  <td class="px-4 py-3 text-slate-600">yuna@finpremium.com</td>
+                  <td class="px-4 py-3"><span class="px-2 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold uppercase">Member</span></td>
+                  <td class="px-4 py-3"><span class="px-2 py-1 rounded-full bg-emerald-50 text-emerald-600 text-[11px] font-semibold uppercase">Active</span></td>
+                  <td class="px-4 py-3 text-slate-600">Mar 09, 2026</td>
+                  <td class="px-4 py-3 text-right"><button class="opacity-40 group-hover:opacity-100 text-slate-500 hover:text-slate-800"><span class="material-symbols-outlined">more_horiz</span></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="border border-dashed border-slate-300 rounded-xl p-8 text-center bg-slate-50">
+            <span class="material-symbols-outlined text-3xl text-slate-400">group</span>
+            <h4 class="mt-2 text-base font-semibold text-slate-900">No members yet</h4>
+            <p class="mt-1 text-sm text-slate-500">Invite collaborators to start sharing account and transaction views.</p>
+            <button class="mt-4 px-4 py-2 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-100">Invite your first member</button>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-6">
+            <h3 class="text-lg font-bold text-slate-900">Permissions</h3>
+            <div class="mt-5 space-y-4">
+              <div class="p-4 rounded-lg border border-slate-100 bg-slate-50">
+                <p class="font-semibold text-slate-900">Owner</p>
+                <p class="text-sm text-slate-600 mt-1">Full control including billing, role management, and ownership transfer.</p>
+              </div>
+              <div class="p-4 rounded-lg border border-slate-100 bg-slate-50">
+                <p class="font-semibold text-slate-900">Admin</p>
+                <p class="text-sm text-slate-600 mt-1">Can manage members and workspace settings, but cannot delete workspace.</p>
+              </div>
+              <div class="p-4 rounded-lg border border-slate-100 bg-slate-50">
+                <p class="font-semibold text-slate-900">Member</p>
+                <p class="text-sm text-slate-600 mt-1">Can view and operate on shared financial data without destructive admin controls.</p>
+              </div>
+            </div>
+            <div class="mt-5 p-3 rounded-lg bg-blue-50 border border-blue-100 text-sm text-slate-700">
+              All membership and role changes are audit logged for compliance review.
+            </div>
+          </div>
+
+          <div class="bg-white border border-red-100 rounded-xl shadow-sm p-6">
+            <h3 class="text-lg font-bold text-slate-900">Danger Zone</h3>
+            <p class="text-sm text-slate-600 mt-2">Leaving or deleting this workspace changes data access for all members.</p>
+            <div class="mt-6 space-y-3">
+              <button class="w-full px-4 py-3 rounded-lg border border-red-200 text-red-600 font-semibold hover:bg-red-50 transition-colors">Leave Workspace</button>
+              <button class="w-full px-4 py-3 rounded-lg bg-[#EF4444] hover:bg-red-600 text-white font-semibold transition-colors">Delete Workspace</button>
+            </div>
+            <p class="mt-3 text-xs text-slate-500">Delete Workspace is available to owner role only and requires confirmation.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/55 backdrop-blur-sm"></div>
+    <div class="relative bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h4 class="text-xl font-bold text-slate-900">Invite Member</h4>
+          <p class="text-sm text-slate-500 mt-1">Send workspace access to a collaborator</p>
+        </div>
+        <button class="text-slate-400 hover:text-slate-600"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <label class="text-sm font-semibold text-slate-700">Email</label>
+          <input type="email" value="sam@finpremium.com" class="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm focus:ring-primary/30 focus:border-primary" />
+          <p class="mt-1 text-xs text-slate-500">User will receive access to current workspace data.</p>
+        </div>
+        <div>
+          <label class="text-sm font-semibold text-slate-700">Role</label>
+          <select class="mt-1.5 w-full rounded-lg border border-slate-200 bg-white text-sm">
+            <option>Member</option>
+            <option>Admin</option>
+          </select>
+        </div>
+      </div>
+      <div class="px-6 py-4 border-t border-slate-100 bg-slate-50 flex items-center justify-end gap-3">
+        <button class="px-4 py-2.5 text-sm font-semibold text-slate-600 hover:text-slate-900">Cancel</button>
+        <button class="px-4 py-2.5 rounded-lg bg-primary hover:bg-blue-700 text-white text-sm font-semibold">Send Invite</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

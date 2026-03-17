@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563EB",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>FinPremium - Add New Expense</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-hidden">
+<!-- Background Dashboard (Dimmed & Blurred) -->
+<div class="relative flex h-screen w-full overflow-hidden blur-[2px]">
+<!-- Sidebar -->
+<aside class="w-[200px] border-r border-slate-200 bg-[#EFF3F8] flex flex-col justify-between p-4">
+<div class="flex flex-col gap-8">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-2">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-lg">F</div>
+<span class="font-bold text-lg tracking-tight">FinPremium</span>
+</div>
+<p class="text-[12px] text-slate-500">Personal Finance</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a href="index.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a href="expenses.html" class="flex items-center gap-3 px-3 py-2 bg-[#EBF2FF] text-primary rounded-lg font-semibold">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span class="text-sm font-semibold">Expenses</span>
+</a>
+<a href="accounts.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span class="text-sm font-medium">Accounts</span>
+</a>
+<a href="reports.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a href="settings.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Upsell Card -->
+<div class="bg-[#1E293B] rounded-xl p-4 text-white">
+<p class="text-xs font-medium text-slate-400 mb-1">PREMIUM PLAN</p>
+<p class="text-sm font-semibold mb-3">Unlock advanced analytics</p>
+<a href="upgrade.html" class="block w-full py-2.5 bg-[#EF4444] hover:bg-[#DC2626] text-white text-center text-sm font-bold rounded-full transition-colors">Upgrade Now</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col">
+<!-- Header -->
+<header class="h-16 border-b border-slate-200 bg-white px-8 flex items-center justify-between">
+<h1 class="text-xl font-bold">Expenses</h1>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100 border-none rounded-lg text-sm w-64" placeholder="Search transactions..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs text-slate-500 hidden sm:block">Pro Account</span>
+<div class="size-9 rounded-full bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile picture placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe94BbPUS44AUrsPdJr1i98ETgeASBBRkv40Y8bX5pEyRzqZJzMgjXUR7kgWlRkzXo060yJ30Uc45i3gCYzRZaU8uWTIG2MeNXmtL69Wz1ZaiwikwuOSWkMP2Hxzoe1ttQiHeOQc6m5GN9sLuxZn7NoMp4YnOxsRSCYqTE_ZFJbLZ4a6L4bYobWVHyC421OmhEynGxpTrGVqaVkAVk-sO_pBGx-SpeUXxSEgiaYNxwLX-bpK7RizlGyHP-mi_z9zw-DZqD8IEy_zkx"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Stats & Table -->
+<div class="p-8 space-y-6">
+<div class="grid grid-cols-3 gap-6">
+<div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+<p class="text-slate-500 text-sm mb-1">Monthly Spend</p>
+<p class="text-2xl font-bold">$4,250.00</p>
+</div>
+<div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+<p class="text-slate-500 text-sm mb-1">Budget Remaining</p>
+<p class="text-2xl font-bold">$750.00</p>
+</div>
+<div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+<p class="text-slate-500 text-sm mb-1">Daily Average</p>
+<p class="text-2xl font-bold">$141.67</p>
+</div>
+</div>
+<div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left">
+<thead class="bg-slate-50 border-b border-slate-200">
+<tr>
+<th class="px-6 py-3 text-xs font-semibold text-slate-500 uppercase">Date</th>
+<th class="px-6 py-3 text-xs font-semibold text-slate-500 uppercase">Merchant</th>
+<th class="px-6 py-3 text-xs font-semibold text-slate-500 uppercase">Category</th>
+<th class="px-6 py-3 text-xs font-semibold text-slate-500 uppercase text-right">Amount</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50">
+<td class="px-6 py-4 text-sm">Oct 24, 2023</td>
+<td class="px-6 py-4 text-sm font-medium">Blue Bottle Coffee</td>
+<td class="px-6 py-4"><span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-medium">Food &amp; Dining</span></td>
+<td class="px-6 py-4 text-sm font-semibold text-right">$6.50</td>
+</tr>
+<tr class="hover:bg-slate-50">
+<td class="px-6 py-4 text-sm">Oct 23, 2023</td>
+<td class="px-6 py-4 text-sm font-medium">Uber</td>
+<td class="px-6 py-4"><span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">Transport</span></td>
+<td class="px-6 py-4 text-sm font-semibold text-right">$24.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-sm bg-black/40">
+<!-- Modal Card -->
+<div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+<!-- Modal Header -->
+<div class="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white">Add New Expense</h2>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Form -->
+<form class="p-8 space-y-5 overflow-y-auto">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Date <span class="text-red-500">*</span></label>
+<div class="relative">
+<input class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary" required="" type="date"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Amount <span class="text-red-500">*</span></label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">$</span>
+<input class="w-full pl-7 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary" placeholder="0.00" required="" step="0.01" type="number"/>
+</div>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Merchant/Description <span class="text-red-500">*</span></label>
+<input class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary" placeholder="e.g. Blue Bottle Coffee" required="" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Category <span class="text-red-500">*</span></label>
+<select class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary appearance-none" required="">
+<option value="">Select category</option>
+<option>Food &amp; Dining</option>
+<option>Transport</option>
+<option>Shopping</option>
+<option>Utilities</option>
+<option>Entertainment</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Payment Method</label>
+<select class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary appearance-none">
+<option>Visa ***4242</option>
+<option>Mastercard ***9876</option>
+<option>Apple Pay</option>
+<option>Cash</option>
+</select>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Note (Optional)</label>
+<textarea class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary resize-none" placeholder="Add additional details..." rows="2"></textarea>
+</div>
+</form>
+<!-- Modal Footer -->
+<div class="flex items-center justify-end gap-3 p-6 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800">
+<button class="px-6 py-2.5 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 font-semibold rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-colors" type="button">
+                    Cancel
+                </button>
+<button class="px-6 py-2.5 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all" type="submit">
+                    Save Expense
+                </button>
+</div>
+</div>
+</div>
+</body></html>

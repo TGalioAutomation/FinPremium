@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinPremium Income Sources Tracking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#2563eb",
+              "background-light": "#f8fafc",
+              "background-dark": "#161121",
+              "sidebar-bg": "#eff3f8",
+              "nav-inactive": "#6b7280",
+              "accent-coral": "#ef4444",
+              "emerald-fresh": "#10b981",
+              "navy-slate": "#1e293b"
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .active-nav { background-color: rgba(37, 99, 235, 0.1); color: #2563eb; }
+    </style>
+</head>
+<body class="bg-background-light font-display text-slate-900">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-[200px] bg-sidebar-bg border-r border-slate-200 flex flex-col fixed h-full">
+<div class="p-6 flex flex-col gap-8 h-full">
+<!-- Logo Section -->
+<div class="flex items-center gap-3">
+<div class="bg-primary size-10 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-primary/20">F</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 leading-none">FinPremium</span>
+<span class="text-[12px] text-slate-500 font-medium">Personal Finance</span>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-nav-inactive hover:bg-slate-200 hover:text-primary transition-colors" href="index.html">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-nav-inactive hover:bg-slate-200 hover:text-primary transition-colors" href="expenses.html">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span class="text-sm font-medium">Expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-nav-inactive hover:bg-slate-200 hover:text-primary transition-colors" href="accounts.html">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span class="text-sm font-medium">Accounts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-nav-inactive hover:bg-slate-200 hover:text-primary transition-colors" href="reports.html">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-nav-inactive hover:bg-slate-200 hover:text-primary transition-colors" href="settings.html">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<!-- Upsell Card -->
+<div class="bg-navy-slate rounded-xl p-4 flex flex-col gap-3">
+<p class="text-white text-xs font-semibold leading-relaxed">Get advanced insights with Pro features.</p>
+<a href="upgrade.html"><button class="w-full bg-accent-coral text-white text-[12px] font-bold py-2 px-4 rounded-full hover:brightness-110 transition-all">Upgrade Now</button></a>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="flex-1 ml-[200px]">
+<!-- Header -->
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-10">
+<div class="w-1/3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="Search transactions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<a href="notifications.html" class="relative">
+<span class="material-symbols-outlined text-slate-500 cursor-pointer">notifications</span>
+<span class="absolute top-0 right-0 size-2 bg-accent-coral rounded-full border-2 border-white"></span>
+</a>
+<div class="flex items-center gap-2 border-l border-slate-200 pl-4">
+<span class="text-sm font-medium text-primary">Pro Account</span>
+<a href="profile.html" class="size-10 rounded-full bg-slate-200 overflow-hidden border border-slate-100 block">
+<img class="w-full h-full object-cover" alt="Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5rEUchBpjaIvaK7rd3ZwSMvhJYFNQPfon-NcNTdlCH7DBZQsko7vs96DgwGwM1PlMPYin6Z9mcKGVz22kaWKkXx63bXWG_ptC3QAmNWCUCN_9QSK1uMZa9ducfU6dsaEX7WMwhSoCNOdTPIgUquYK6Bq_MtN5zXEVJ0Da9XF5dbIcmGV0AVKyg2kbJyu5NOIGEGoTsGHgLrhograV-n19pup68WtNUu-nztbVqtVyrlx8Sie5Kc3p3Ke_P-G51XzDrEneX5-mQCTN"/>
+</a>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-8 max-w-7xl mx-auto space-y-8">
+<!-- Title & Action -->
+<div class="flex items-center justify-between">
+<div>
+<h1 class="text-[26px] font-bold text-slate-900 tracking-tight">Income</h1>
+<p class="text-slate-500 font-medium mt-1">Track and categorize your income sources.</p>
+</div>
+<button class="bg-primary hover:bg-blue-700 text-white flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold transition-all shadow-sm">
+<span class="material-symbols-outlined">add</span>
+<span>Add Income</span>
+</button>
+</div>
+<!-- Summary Stats -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<p class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Total Income</p>
+<div class="size-10 rounded-full bg-emerald-fresh/10 flex items-center justify-center text-emerald-fresh">
+<span class="material-symbols-outlined">payments</span>
+</div>
+</div>
+<p class="text-[30px] font-bold text-slate-900">$8,430.00</p>
+<div class="flex items-center gap-2 mt-2">
+<span class="bg-emerald-fresh/10 text-emerald-fresh text-xs font-bold px-2 py-0.5 rounded-full">+5.2%</span>
+<span class="text-slate-400 text-xs font-medium">This Month</span>
+</div>
+</div>
+<div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<p class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Income Sources</p>
+<div class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">account_tree</span>
+</div>
+</div>
+<p class="text-[30px] font-bold text-slate-900">5</p>
+<p class="text-slate-400 text-xs font-medium mt-2">Active income streams</p>
+</div>
+<div class="bg-white p-6 rounded-lg border border-slate-200 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<p class="text-sm font-semibold text-slate-500 uppercase tracking-wider">Largest Source</p>
+<div class="size-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+</div>
+<p class="text-[30px] font-bold text-slate-900">Salary</p>
+<p class="text-emerald-fresh text-sm font-bold mt-2">$5,200.00 <span class="text-slate-400 font-medium ml-1">monthly</span></p>
+</div>
+</div>
+<!-- Income by Source Card -->
+<div class="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+<div class="px-6 py-5 border-b border-slate-100">
+<h2 class="text-lg font-bold text-slate-900">Income by Source</h2>
+</div>
+<div class="p-6 space-y-6">
+<div class="space-y-2">
+<div class="flex justify-between items-center text-sm">
+<span class="font-semibold text-slate-700">Salary</span>
+<div class="text-right">
+<span class="font-bold text-slate-900">$5,200.00</span>
+<span class="text-slate-400 ml-2">61.7%</span>
+</div>
+</div>
+<div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full w-[61.7%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center text-sm">
+<span class="font-semibold text-slate-700">Freelance Projects</span>
+<div class="text-right">
+<span class="font-bold text-slate-900">$2,450.00</span>
+<span class="text-slate-400 ml-2">29.1%</span>
+</div>
+</div>
+<div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+<div class="bg-emerald-fresh h-full rounded-full w-[29.1%]"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center text-sm">
+<span class="font-semibold text-slate-700">Dividends</span>
+<div class="text-right">
+<span class="font-bold text-slate-900">$780.00</span>
+<span class="text-slate-400 ml-2">9.2%</span>
+</div>
+</div>
+<div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+<div class="bg-slate-300 h-full rounded-full w-[9.2%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Income Table -->
+<div class="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+<div class="px-6 py-5 border-b border-slate-100">
+<h2 class="text-lg font-bold text-slate-900">Recent Transactions</h2>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50">
+<th class="px-6 py-4 text-[12px] font-bold text-slate-400 uppercase tracking-wider">Date</th>
+<th class="px-6 py-4 text-[12px] font-bold text-slate-400 uppercase tracking-wider">Source</th>
+<th class="px-6 py-4 text-[12px] font-bold text-slate-400 uppercase tracking-wider">Type</th>
+<th class="px-6 py-4 text-[12px] font-bold text-slate-400 uppercase tracking-wider text-right">Amount</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-600 font-medium">Oct 28, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">work</span>
+</div>
+<span class="text-sm font-semibold text-slate-900">Corporate Tech Inc.</span>
+</div>
+</td>
+<td class="px-6 py-4"><span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded">SALARY</span></td>
+<td class="px-6 py-4 text-sm font-bold text-emerald-fresh text-right">+$5,200.00</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-600 font-medium">Oct 25, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-emerald-fresh/10 flex items-center justify-center text-emerald-fresh">
+<span class="material-symbols-outlined text-[18px]">code</span>
+</div>
+<span class="text-sm font-semibold text-slate-900">Web Design Project</span>
+</div>
+</td>
+<td class="px-6 py-4"><span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded">FREELANCE</span></td>
+<td class="px-6 py-4 text-sm font-bold text-emerald-fresh text-right">+$1,200.00</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-600 font-medium">Oct 20, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-slate-100 flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined text-[18px]">show_chart</span>
+</div>
+<span class="text-sm font-semibold text-slate-900">Vanguard ETF</span>
+</div>
+</td>
+<td class="px-6 py-4"><span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded">DIVIDEND</span></td>
+<td class="px-6 py-4 text-sm font-bold text-emerald-fresh text-right">+$450.00</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-600 font-medium">Oct 18, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-emerald-fresh/10 flex items-center justify-center text-emerald-fresh">
+<span class="material-symbols-outlined text-[18px]">brush</span>
+</div>
+<span class="text-sm font-semibold text-slate-900">Logo Design Gig</span>
+</div>
+</td>
+<td class="px-6 py-4"><span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded">FREELANCE</span></td>
+<td class="px-6 py-4 text-sm font-bold text-emerald-fresh text-right">+$850.00</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-600 font-medium">Oct 15, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-slate-100 flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined text-[18px]">house</span>
+</div>
+<span class="text-sm font-semibold text-slate-900">Rental Unit 4B</span>
+</div>
+</td>
+<td class="px-6 py-4"><span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded">RENTAL</span></td>
+<td class="px-6 py-4 text-sm font-bold text-emerald-fresh text-right">+$730.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-slate-100 text-center">
+<a href="transactions.html" class="text-sm font-bold text-primary hover:underline">View All Transactions</a>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

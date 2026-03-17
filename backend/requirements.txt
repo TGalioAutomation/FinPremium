@@ -1,0 +1,44 @@
+# Core
+Django==5.1.4
+djangorestframework==3.15.2
+django-cors-headers==4.6.0
+django-environ==0.11.2
+django-filter==24.3
+
+# Database
+# psycopg2-binary==2.9.10 (Disabled for local sqlite usage)
+
+# Auth
+djangorestframework-simplejwt==5.3.1
+PyJWT==2.10.1
+pyotp==2.9.0           # TOTP for 2FA
+
+# API Docs
+drf-spectacular==0.27.2
+
+# Async / Tasks
+celery==5.4.0
+redis==5.2.1
+django-celery-results==2.5.1
+
+# Storage & Integrations
+Pillow==11.1.0
+django-storages==1.14.4
+boto3==1.35.89          # S3-compatible storage
+plaid-python==18.3.0    # Plaid API Client
+
+# Utils
+python-dateutil==2.9.0
+babel==2.16.0           # currency/number formatting
+
+# Security
+cryptography==44.0.0    # encrypt 2FA secrets, bank tokens
+
+# Dev
+django-debug-toolbar==4.4.6
+
+# Testing
+pytest==8.3.4
+pytest-django==4.9.0
+factory-boy==3.3.1
+Faker==33.1.0

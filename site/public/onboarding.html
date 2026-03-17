@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinPremium Onboarding Wizard Step 2</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563EB",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex flex-col min-h-screen">
+<!-- Top Bar -->
+<header class="w-full bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+<div class="max-w-[800px] mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xl">account_balance_wallet</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">FinPremium</h1>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400">Step 2 of 4</span>
+<a class="text-sm font-semibold text-primary hover:text-primary/80 transition-colors" href="#">Skip Setup</a>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center py-12 px-6">
+<!-- Progress Indicator -->
+<div class="max-w-[640px] w-full mb-8">
+<div class="flex items-center justify-between relative">
+<!-- Progress Line -->
+<div class="absolute top-1/2 left-0 w-full h-0.5 bg-slate-200 dark:bg-slate-800 -translate-y-1/2 z-0"></div>
+<div class="absolute top-1/2 left-0 w-1/3 h-0.5 bg-primary -translate-y-1/2 z-0"></div>
+<!-- Step 1 -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="size-8 rounded-full bg-emerald-500 text-white flex items-center justify-center border-4 border-background-light dark:border-background-dark">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<span class="text-[10px] mt-2 font-bold uppercase tracking-wider text-emerald-600">Welcome</span>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="size-8 rounded-full bg-primary text-white flex items-center justify-center border-4 border-background-light dark:border-background-dark">
+<div class="size-2 rounded-full bg-white"></div>
+</div>
+<span class="text-[10px] mt-2 font-bold uppercase tracking-wider text-primary">Connect</span>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="size-8 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-400 flex items-center justify-center border-4 border-background-light dark:border-background-dark">
+<div class="size-2 rounded-full bg-slate-400"></div>
+</div>
+<span class="text-[10px] mt-2 font-bold uppercase tracking-wider text-slate-400">Personalize</span>
+</div>
+<!-- Step 4 -->
+<div class="relative z-10 flex flex-col items-center">
+<div class="size-8 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-400 flex items-center justify-center border-4 border-background-light dark:border-background-dark">
+<div class="size-2 rounded-full bg-slate-400"></div>
+</div>
+<span class="text-[10px] mt-2 font-bold uppercase tracking-wider text-slate-400">Review</span>
+</div>
+</div>
+</div>
+<!-- Main Content Card -->
+<div class="max-w-[640px] w-full bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-8">
+<div class="text-center mb-8">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Connect Your Accounts</h2>
+<p class="text-slate-500 dark:text-slate-400">Link your bank accounts to automatically track your spending.</p>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 mt-4 bg-slate-50 dark:bg-slate-800/50 rounded-full border border-slate-100 dark:border-slate-700">
+<span class="material-symbols-outlined text-slate-400 text-base">lock</span>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-tight">Bank-level 256-bit encryption</span>
+</div>
+</div>
+<!-- Bank Selection Grid -->
+<div class="grid grid-cols-3 gap-4 mb-8">
+<!-- Bank Item -->
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:bg-primary/5 transition-all group">
+<div class="size-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<img class="size-8 object-contain opacity-60 group-hover:opacity-100" data-alt="Chase Bank Logo Placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK-FDs2pqchrz7GGv0GUlvYCKPvha3C9mDUUBmG-kuzqv0AZbHN-2pmF0ii6KcDlIr34MLwUVah-b2XtYh2v2YQHyYSZZtjC7MXlE4OLdt1oZLsM5c6C6gIA4A21M8xhUdqgQOU6EBCc4BIjz5i3fPiI6-N2YGt3x05COtPVRzs-KRuCKKjvz6p2IgfAP76qrniJAeAGNovZJ2zeNR4ckr1hDb5ur9Zx0b6r3DfOm6h2KolYvMGOD8N9Z2punk95RdtKrJvT8TDQKt"/>
+</div>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Chase</span>
+</button>
+<!-- Bank Item -->
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:bg-primary/5 transition-all group">
+<div class="size-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<img class="size-8 object-contain opacity-60 group-hover:opacity-100" data-alt="Wells Fargo Bank Logo Placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyZCCb_hmdrMHCaPMEW7cjDfPHIYz_7qyjHSfFAHqXBHWC_a-H5sc7XZiriSFN-7fCsIoF1BRQZTjv7P8MrbNhlmGlRDRgl5DoB08V2PW1ytQgu1a1QQBTteITsoadJTk_x1Kz_N_2qVlGmKYgGltS92lZgAkaQ9eQvonkBbWw9Eqovd99odK3tnnWIRupZT8kWKJ-nop6Brbise_hlV_z0pERLrqRF1zTGjWRGQs6RoRH_fMJhA2Ng5pdi3GSZSnSjhmnS1nWxn6m"/>
+</div>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Wells Fargo</span>
+</button>
+<!-- Bank Item -->
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:bg-primary/5 transition-all group">
+<div class="size-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<img class="size-8 object-contain opacity-60 group-hover:opacity-100" data-alt="Bank of America Logo Placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvg9UKx77lpfIpZ0uugAassRlmz00RQeiWQ4EeEg85_ek-useMcVPo2w2i5rVAkV5LGvUfnBzI7O1hRLhNT4vd7SPjfIgbt8fb7AjUJoGr9V7j18OewJRTI-vMdd5s_K_gW_p9b0Eq3876N6cXlEaxX2OPFVdf7AeW0qQZJIlyUIsNYRD7R4FTThy-dZ-RJWmwwwI4_phyh56_OGupeTpo7nxYLfqd0NYW83vPxxV--KWmv65AD6H8q8uDh-N2LdYiBXaSY04e4LEH"/>
+</div>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-300">BofA</span>
+</button>
+<!-- Bank Item -->
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:bg-primary/5 transition-all group">
+<div class="size-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<img class="size-8 object-contain opacity-60 group-hover:opacity-100" data-alt="Citi Bank Logo Placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMK3lJnLMOG3OVXpPhBugJou1gLJmpIBfM1KY-XLGjh-7iC8uDPvn44HOGKGJs1L4fi7yBijx2Nm9uoRkrGISdiHp5H-pX_VXQfy0tWzKNCwPl57cB73DQXQO8Zs9FXwx6yv4OacOGUbeqbgc9iE_RE-HNIqLbA7wTz_jBlYPyCtei1Uzkcur2wTBR1OzpYCQxCLNDGorn_Cxi-MfLQh590Fq0c-nzQK3bEeK40YalFc89NlV_WaNffyPKH3kqSQARhkHqWAqtAmwC"/>
+</div>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Citi</span>
+</button>
+<!-- Bank Item -->
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:bg-primary/5 transition-all group">
+<div class="size-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<img class="size-8 object-contain opacity-60 group-hover:opacity-100" data-alt="Capital One Logo Placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBO43UhcWqjgGwplltiQO0jgo2-afRZHuMb2_li_Vo1j4JKuUXcYrrKTNhU87RCW0MDwTXUfIdgoWSCWLZijdGKQZBhfToJJEgNHK_eQTZ2BHfZSSeAWGvs_AJX5uezfisqUVJx-Ufna-qWbRHLzGO3IPNlv8e2hTSmLrD2KiSkzUaLCyVaS0AAtptbW_z4-wqMxDj7nerssp5ERd100wPse9BARY6YkCOkNi5uOIhr2C3_mkxgBUhLKD4VEdm7IDz0tm2HUXBUDb3W"/>
+</div>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Capital One</span>
+</button>
+<!-- Bank Item -->
+<button class="flex flex-col items-center gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:bg-primary/5 transition-all group">
+<div class="size-12 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<img class="size-8 object-contain opacity-60 group-hover:opacity-100" data-alt="US Bank Logo Placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDINpH8i8PhhYB7l-X157rbTsOfR8byky29TzhnygkiGmTKgDK9foSr8ATc4sWREDwCJ78M_yiBXcuZxiNOyMXUZWaeepsf4N3O1y6kahLTNb6Ar149DBw5aDQbTywjrAA9LP4zrPMm9irCnHoI8dHRTV23UIUiZIM8TXM5bS4stbN3vEisBOpsDRMXS5vIHQyuabyBTBOSE74ukHkoOCrPL-2gFup0yn32U8M_iHWrn8ZQ_qVIA9zelFOKjxQqyji0PvovY0UDSogu"/>
+</div>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-300">US Bank</span>
+</button>
+</div>
+<!-- Search -->
+<div class="space-y-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-11 pr-4 py-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-primary transition-all text-sm" placeholder="Search for your bank" type="text"/>
+</div>
+<div class="text-center">
+<a class="text-xs font-semibold text-primary hover:underline" href="#">Or connect manually</a>
+</div>
+</div>
+<!-- Connected Accounts Preview -->
+<div class="mt-10 pt-8 border-t border-slate-100 dark:border-slate-800">
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Linked Accounts</h3>
+<div class="space-y-3">
+<!-- Account 1 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center">
+<img class="size-5 object-contain" data-alt="Chase mini logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX5kV3qblycgv2BNhXbhumuI6Er712yfpefxSdSn2S8a4RfClo8mV2bgpGuy679giKoJLeLe3KUNIYRKwdGSlV9Qbt7ChKQ5KNU595xwx9BNb5i4PwQwD1p1Bmcbu1BnqgauJRYuUrPgpn2OT2pDUpKQsduTxF8fGzBgqMYnrxQHDfl7tl_nb_FRQ_Kp8_0Rs2btC4sRAPpe9T-IE7MqqeC2TlbnjVHjRn1Y57j21gqB2fNjBloy_h2QoAcbgTrB-UW6TatiT1DMUQ"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Chase Checking ****4242</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 px-2 py-0.5 rounded-full uppercase tracking-tight">
+<span class="size-1.5 rounded-full bg-emerald-500"></span>
+                                Connected
+                            </span>
+</div>
+<!-- Account 2 -->
+<div class="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center">
+<img class="size-5 object-contain" data-alt="Wells Fargo mini logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFcqyT4YRqD6yQv4ALFW87P2mSwIzht0u9tmQqhzODAwGUs7K2KQdvlnpgEs7-pBrgjp8hdrEILwOTvMsi6b0Ic_SjNtE2QXpC90OKDeH1x996WtjiAJec1TUgf2wV10APPRrlB29-EI66gh2-5e9lC3daP47l_niLA635qNU0fRivw9zul4MNEtCtaGOHatPITKoDAht4cgHwhJnsKbZvMLKFVrqCQOThzJ7m1NU2vKelQgq1mqDTK1mJtugBCJI_JvCcaBJSWwa2"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Wells Fargo Savings ****7891</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-1.5 text-[10px] font-bold text-amber-600 bg-amber-50 dark:bg-amber-900/20 px-2 py-0.5 rounded-full uppercase tracking-tight">
+<span class="material-symbols-outlined text-[12px] animate-spin">sync</span>
+                                Connecting...
+                            </span>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="mt-10 flex items-center justify-between gap-4">
+<button class="flex-1 px-6 py-3 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                        Back
+                    </button>
+<button class="flex-[2] px-6 py-3 rounded-lg bg-primary text-sm font-bold text-white hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
+                        Continue
+                    </button>
+</div>
+</div>
+<!-- Footer Help Text -->
+<p class="mt-8 text-xs text-slate-400 dark:text-slate-600 text-center max-w-[400px]">
+                By connecting your account, you agree to our <a class="underline" href="#">Terms of Service</a> and allow FinPremium to access your transaction data securely.
+            </p>
+</main>
+</div>
+</body></html>

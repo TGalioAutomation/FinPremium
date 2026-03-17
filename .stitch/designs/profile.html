@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinPremium User Profile Management Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#111621",
+                        "sidebar-light": "#eff3f8",
+                        "navy-slate": "#1e293b",
+                        "coral-red": "#ef4444",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-size: 24px; vertical-align: middle; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-[200px] fixed inset-y-0 left-0 bg-sidebar-light dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col z-50">
+<div class="p-6 flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<div class="bg-primary size-8 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-primary/20">F</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 dark:text-white leading-tight">FinPremium</span>
+<span class="text-[10px] text-slate-500 font-medium uppercase tracking-wider">Personal Finance</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-3 py-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-white/5 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-white/5 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-sm font-medium">Expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-white/5 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-sm font-medium">Accounts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-white/5 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-500 dark:text-slate-400 hover:bg-white/50 dark:hover:bg-white/5 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<div class="bg-navy-slate rounded-xl p-4 flex flex-col gap-3">
+<p class="text-white text-xs font-semibold leading-relaxed">Unlock advanced analytics and insights.</p>
+<button class="bg-coral-red hover:bg-coral-red/90 text-white text-[11px] font-bold py-2 rounded-full transition-all uppercase tracking-wide">
+                        Upgrade Now
+                    </button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-[200px] flex flex-col">
+<!-- Header -->
+<header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 sticky top-0 z-40">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-full pl-10 pr-4 py-1.5 text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-slate-400 transition-all" placeholder="Search..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-coral-red rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<button class="p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-700 mx-1"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col items-end">
+<span class="text-sm font-semibold text-slate-900 dark:text-white leading-none">Alex Rivera</span>
+<span class="text-[10px] text-primary font-bold uppercase tracking-tighter">Pro Account</span>
+</div>
+<div class="size-10 rounded-full bg-slate-200 border-2 border-slate-100 dark:border-slate-800 bg-cover bg-center" data-alt="Portrait of a professional man smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDxSh1zndYHkpEllyDvul0TzcGYw34O7wBAc8nd5PFHt5VKQzSuc5CbbHzPdN37FfEWULW9eNP3awmqlnjgaS5b95Jb7d-o3tHCucjOQeaIuo2-mhQY5BXiE1ra5tpGofyh2VA5X5GtMED_NZ11LWUE-LNcL_YA-jH0K84tutTX9wWzWg1mIngne4cFKBQL63GPOEkxfv5pg7k2zd0jcgi3qu2_RDcgGLnIotFGeEWVEj0kZkCnIQb87ZtFs9s4Cr5FFtUmzMNCesOE')"></div>
+</div>
+</div>
+</header>
+<!-- Page Body -->
+<div class="p-8 max-w-5xl mx-auto w-full space-y-8">
+<div>
+<h1 class="text-[26px] font-bold text-slate-900 dark:text-white leading-tight">Profile</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Manage your account settings, subscription, and connected services.</p>
+</div>
+<!-- Grid Layout for Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Profile Info - Left 2 Columns -->
+<div class="lg:col-span-2 space-y-8">
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<div class="p-6">
+<h2 class="text-lg font-bold mb-6">Profile Information</h2>
+<div class="flex items-center gap-8 mb-8">
+<div class="relative group">
+<div class="size-[100px] rounded-full border-4 border-slate-50 dark:border-slate-800 shadow-md bg-cover bg-center" data-alt="User profile avatar close up" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCCEqsthkCJ1oOckSFZoR1Y7CzxmULzg5jZY59Y2ilFigX5zLjfPAK5meoqXuvmyZfbnL03WsKB2e1HClZa81Or-aF7_sTkeE4_jioeSKUzIT7K2xuYjmg1-2LiOFSobS9bXeWzSPc7tjRV_4sGviZRQW3iWYwbQ1PCMmrppU-cXv6ZAegpLc7PR_WcinHuYna0unIlHsu-2UO6RRY9EulUydvax6GeFq7Btl2mEva5hHeI20QGLM1U-cfd9IgwPgWgPU3upE-0lKLt')"></div>
+<button class="absolute inset-0 flex items-center justify-center bg-black/40 text-white opacity-0 group-hover:opacity-100 transition-opacity rounded-full">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+<div class="flex flex-col gap-2">
+<button class="text-primary text-sm font-bold hover:underline">Change Photo</button>
+<p class="text-xs text-slate-400">JPG, GIF or PNG. Max size of 800K</p>
+</div>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold uppercase text-slate-500 tracking-wider">Full Name</label>
+<input class="bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary" type="text" value="Alex Rivera"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold uppercase text-slate-500 tracking-wider">Email Address</label>
+<input class="bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary" type="email" value="alex.rivera@example.com"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold uppercase text-slate-500 tracking-wider">Phone Number</label>
+<input class="bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary" type="text" value="+1 (555) 000-0000"/>
+</div>
+<div class="flex flex-col gap-2 md:col-span-2">
+<label class="text-xs font-bold uppercase text-slate-500 tracking-wider">Bio</label>
+<textarea class="bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-primary focus:border-primary" rows="3">Personal finance enthusiast and tech lead. Managing family budget with FinPremium since 2022.</textarea>
+</div>
+<div class="md:col-span-2 pt-2 flex justify-end">
+<button class="bg-primary hover:bg-primary/90 text-white font-bold px-8 py-2.5 rounded-lg transition-all shadow-md shadow-primary/20" type="submit">
+                                            Save Changes
+                                        </button>
+</div>
+</form>
+</div>
+</section>
+<section class="bg-red-50/30 dark:bg-red-950/10 rounded-xl border border-red-200 dark:border-red-900/50 p-6">
+<h2 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Danger Zone</h2>
+<div class="flex items-center justify-between gap-6">
+<p class="text-sm text-slate-600 dark:text-slate-400">Deleting your account is permanent and cannot be undone. All your financial data will be scrubbed from our servers.</p>
+<button class="whitespace-nowrap border-2 border-coral-red text-coral-red hover:bg-coral-red hover:text-white font-bold px-6 py-2 rounded-lg transition-all">
+                                    Delete My Account
+                                </button>
+</div>
+</section>
+</div>
+<!-- Right Column - Sidebar cards -->
+<div class="space-y-8">
+<!-- Plan Card -->
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold">Subscription</h2>
+<span class="bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-tighter">Active</span>
+</div>
+<div class="mb-6">
+<p class="text-2xl font-bold text-slate-900 dark:text-white">FinPremium Pro</p>
+<div class="flex items-baseline gap-1 mt-1">
+<span class="text-xl font-bold">$9.99</span>
+<span class="text-slate-500 text-sm">/ month</span>
+</div>
+</div>
+<ul class="space-y-3 mb-6">
+<li class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-green-500 text-lg">check_circle</span>
+                                    Unlimited connected accounts
+                                </li>
+<li class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-green-500 text-lg">check_circle</span>
+                                    Advanced AI insights
+                                </li>
+<li class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-green-500 text-lg">check_circle</span>
+                                    Priority 24/7 support
+                                </li>
+</ul>
+<button class="w-full border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold py-2.5 rounded-lg transition-all text-sm">
+                                Manage Subscription
+                            </button>
+</section>
+<!-- Connected Apps -->
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+<h2 class="text-lg font-bold mb-6">Connected Apps</h2>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<img alt="" class="size-4" data-alt="Google logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUbM4oqVrB1Efo4Y9l5kBxVJ4uYAAGGq8I67Lv92NM36pRlJIL0ME9CnVEwxwFHubt7YhbsTt0jDgAswh1xGFI5mod8jpq5qlSdUv5NErhu9VNHOugfY_WX611jlEOdrPn2nbw1hk5H2-OqqZpByCPwSeA2irFjeppIElWYdSIf4_JaZ-90PhEep0r-sW6AlgFRM9bBI5d8Kzis_XqTpW9JcMI_onVbR2l1VBSwF5XkctTlg-PZDhjECpwS6FuawZgIFE7MlKrXaFK"/>
+</div>
+<span class="text-sm font-medium">Google</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<img alt="" class="size-4" data-alt="Apple logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD49oRXFqNxUlOfpodmK424wGO5hQog8U37FV3EpggdBOh7o2qQfddJ5xsPATebQQjiKI-W6Pf3LLkxfH4so6FcCxBiYx287FYw6oyvOWlrX1LtighZFANf9OnRY7FWn0SleMtyts3oKCT-vb6gwTWWHHwehk1KTJ3TbTNLLOTENzzGbXw39SUQ9gJa_7sjIO891SCRulIwQtNv0opkWErF408O3r8E5LYh9hZQeXYK2IDs7L2zRDYfKkgyjXKNOk6zV5WcG96xxhtl"/>
+</div>
+<span class="text-sm font-medium">Apple</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+</div>
+<span class="text-sm font-medium">Plaid</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<img alt="" class="size-4" data-alt="Microsoft logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCseJ6fcWmJO2-i7pkv-ytZA1F-qZ1U5IrJrV7QQGPpE1R-fJp9OAgSyb4_0bgDJNVnVP6oEpw1xAtP17dm6l22xH5VOre71ugllZgJrPw1P2VDWEeBOEGen7LBS3Ls859jBg7kZi4-iRki_1K6OxrU9bt8-GctG6053ZuDiUBAl7RCUblQhdQoRUn5qHprPkjvvS-_mTaPVqHulv4GacUG706oKneh9mZXDjiRRoy2louNPCo4nVuj2UsMhmCwLVAJ97FMSKYoCpo2"/>
+</div>
+<span class="text-sm font-medium">Microsoft</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

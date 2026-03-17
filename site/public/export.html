@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinPremium Data Export Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#2563eb",
+                "sidebar-bg": "#eff3f8",
+                "background-light": "#f8fafc",
+                "background-dark": "#111621",
+                "card-border": "#e5e7eb",
+                "slate-muted": "#6b7280",
+                "deep-navy": "#1e293b",
+                "coral": "#ef4444",
+                "success-bg": "#ecfdf5",
+                "success-text": "#065f46",
+                "warning-bg": "#fffbeb",
+                "warning-text": "#92400e"
+              },
+              fontFamily: {
+                "display": ["Inter", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+            },
+          },
+        }
+      </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex min-h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-[200px] bg-sidebar-bg dark:bg-slate-900 flex flex-col fixed h-full z-10 border-r border-card-border dark:border-slate-800">
+<div class="p-6 flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-lg">F</div>
+<div class="flex flex-col">
+<span class="font-bold text-slate-900 dark:text-white leading-tight">FinPremium</span>
+<span class="text-[10px] text-slate-muted uppercase tracking-wider font-semibold">Personal Finance</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-3 py-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-muted hover:bg-primary/5 hover:text-primary rounded transition-colors group" href="index.html">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-muted hover:bg-primary/5 hover:text-primary rounded transition-colors group" href="expenses.html">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span class="text-sm font-medium">Expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-muted hover:bg-primary/5 hover:text-primary rounded transition-colors group" href="accounts.html">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span class="text-sm font-medium">Accounts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-muted hover:bg-primary/5 hover:text-primary rounded transition-colors group" href="reports.html">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-muted hover:bg-primary/5 hover:text-primary rounded transition-colors group" href="settings.html">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4">
+<div class="bg-deep-navy p-4 rounded-xl flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<span class="text-white text-xs font-semibold">Ready for more?</span>
+<p class="text-slate-400 text-[11px] leading-relaxed">Get advanced insights and unlimited exports.</p>
+</div>
+<a href="upgrade.html" class="block w-full py-2 bg-coral hover:bg-red-600 text-white rounded-full text-xs font-bold transition-all text-center">
+                        Upgrade Now
+                    </a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-[200px] flex flex-col h-screen overflow-y-auto">
+<!-- Header -->
+<header class="h-16 bg-white dark:bg-slate-900 border-b border-card-border dark:border-slate-800 flex items-center justify-between px-8 sticky top-0 z-20">
+<div class="flex-1 max-w-md">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-muted text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-1.5 bg-background-light dark:bg-slate-800 border-none rounded-full text-sm focus:ring-2 focus:ring-primary/20" placeholder="Search reports, files..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<a href="notifications.html" class="relative text-slate-muted hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-coral rounded-full border-2 border-white dark:border-slate-900"></span>
+</a>
+<button class="text-slate-muted hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+</div>
+<a href="profile.html" class="flex items-center gap-3 pl-6 border-l border-card-border dark:border-slate-800 hover:opacity-80 transition-opacity">
+<div class="flex flex-col items-end">
+<span class="text-sm font-bold text-slate-900 dark:text-white leading-none">Alex Rivera</span>
+<span class="text-[11px] text-primary font-medium">Pro Account</span>
+</div>
+<img class="w-9 h-9 rounded-full bg-slate-200" data-alt="User profile avatar of Alex Rivera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz75wlD9by8mFI53lDfuSGdUC4ojuMwtzUiob9fccJxK9LExEwqyF75PTGFgDjipluATP0j2XRCaY70e4bQqtWMHbnpL4Ff6IxRfRNwKYxNDTDme5geKabnFj_Q-xb0IJsq3W8GXqqX7ilmjKnETh-SVP_3YJ-PbCff-R5wfEdxjxyhvLY3F0z3eug4GvQ7SJPrYJ2tYIc9D8H9WrGW8ekCddD6MVsIh7S2Lxu_UvSieDP7qRGix9kVour163frWcaDD7dId21DOoA"/>
+</a>
+</div>
+</header>
+<!-- Dashboard Body -->
+<div class="p-8 max-w-6xl mx-auto w-full flex flex-col gap-8">
+<!-- Page Title -->
+<div>
+<h1 class="text-[26px] font-bold text-slate-900 dark:text-white">Export Center</h1>
+<p class="text-slate-muted text-sm mt-1">Download your financial data in your preferred format</p>
+</div>
+<!-- Quick Export Grid -->
+<section>
+<h2 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4">Quick Export</h2>
+<div class="grid grid-cols-3 gap-4 mb-6">
+<!-- CSV Card -->
+<div class="group relative bg-white dark:bg-slate-900 border-2 border-primary rounded-xl p-6 cursor-pointer shadow-sm hover:shadow-md transition-all">
+<div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]">csv</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-1">CSV Format</h3>
+<p class="text-xs text-slate-muted leading-relaxed">Raw transaction data for external spreadsheets and data tools.</p>
+<div class="absolute top-4 right-4 text-primary">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+</div>
+<!-- PDF Card -->
+<div class="group relative bg-white dark:bg-slate-900 border border-card-border dark:border-slate-800 rounded-xl p-6 cursor-pointer hover:border-primary/50 transition-all">
+<div class="w-12 h-12 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-400 mb-4 group-hover:bg-primary/10 group-hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[32px]">picture_as_pdf</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-1">PDF Report</h3>
+<p class="text-xs text-slate-muted leading-relaxed">Polished, read-only documents for easy sharing and review.</p>
+</div>
+<!-- Excel Card -->
+<div class="group relative bg-white dark:bg-slate-900 border border-card-border dark:border-slate-800 rounded-xl p-6 cursor-pointer hover:border-primary/50 transition-all">
+<div class="w-12 h-12 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-400 mb-4 group-hover:bg-primary/10 group-hover:text-primary transition-all">
+<span class="material-symbols-outlined text-[32px]">table_chart</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white mb-1">Excel Spreadsheet</h3>
+<p class="text-xs text-slate-muted leading-relaxed">Analysis-ready workbooks with formulas and structures.</p>
+</div>
+</div>
+<div class="flex items-end gap-4 bg-white dark:bg-slate-900 p-4 rounded-xl border border-card-border dark:border-slate-800 shadow-sm">
+<div class="flex-1 flex flex-col gap-2">
+<label class="text-[11px] font-bold text-slate-muted uppercase px-1">Date Range</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2 text-slate-400 text-[18px]">calendar_month</span>
+<input class="w-full pl-10 pr-4 py-2 bg-background-light dark:bg-slate-800 border-none rounded-lg text-sm" type="text" value="Jan 01, 2024 - Mar 15, 2024"/>
+</div>
+</div>
+<button class="h-10 px-8 bg-primary hover:bg-blue-700 text-white font-bold rounded-lg transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            Generate Export
+                        </button>
+</div>
+</section>
+<div class="grid grid-cols-2 gap-8">
+<!-- Data Scope Selector Card -->
+<section class="bg-white dark:bg-slate-900 border border-card-border dark:border-slate-800 rounded-xl p-6 shadow-sm">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">fact_check</span>
+<h2 class="text-base font-bold text-slate-900 dark:text-white">Data Scope Selector</h2>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<input checked="" class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Transactions</span>
+</div>
+<div class="flex items-center gap-3">
+<input class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Budget Reports</span>
+</div>
+<div class="flex items-center gap-3">
+<input class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Account Statements</span>
+</div>
+<div class="flex items-center gap-3">
+<input class="w-5 h-5 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Tax Summary</span>
+</div>
+<div class="mt-4 pt-4 border-t border-card-border dark:border-slate-800">
+<label class="text-[11px] font-bold text-slate-muted uppercase mb-2 block">Included Accounts</label>
+<div class="relative">
+<select class="w-full bg-background-light dark:bg-slate-800 border-none rounded-lg text-sm py-2 px-3 appearance-none">
+<option>All Accounts (5 Selected)</option>
+<option>Main Checking</option>
+<option>Savings Account</option>
+<option>Investment Portfolio</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Scheduled Exports Card -->
+<section class="bg-white dark:bg-slate-900 border border-card-border dark:border-slate-800 rounded-xl p-6 shadow-sm">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<h2 class="text-base font-bold text-slate-900 dark:text-white">Scheduled Exports</h2>
+</div>
+<div class="flex flex-col gap-6">
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<label class="text-[11px] font-bold text-slate-muted uppercase">Frequency</label>
+<select class="bg-background-light dark:bg-slate-800 border-none rounded-lg text-sm py-2 px-3">
+<option>Weekly</option>
+<option selected="">Monthly</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-[11px] font-bold text-slate-muted uppercase">Format</label>
+<select class="bg-background-light dark:bg-slate-800 border-none rounded-lg text-sm py-2 px-3">
+<option>CSV</option>
+<option>PDF</option>
+<option>Excel</option>
+</select>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-background-light dark:bg-slate-800 rounded-lg">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 dark:text-white">Email Delivery</span>
+<span class="text-[11px] text-slate-muted">Send to alex.rivera@pro.com</span>
+</div>
+<button class="w-12 h-6 bg-primary rounded-full relative flex items-center px-1">
+<div class="w-4 h-4 bg-white rounded-full ml-auto shadow-sm"></div>
+</button>
+</div>
+<button class="w-full py-2.5 border border-primary text-primary hover:bg-primary/5 font-bold rounded-lg transition-colors">
+                                Save Schedule
+                            </button>
+</div>
+</section>
+</div>
+<!-- Export History Card -->
+<section class="bg-white dark:bg-slate-900 border border-card-border dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+<div class="p-6 border-b border-card-border dark:border-slate-800">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history</span>
+<h2 class="text-base font-bold text-slate-900 dark:text-white">Export History</h2>
+</div>
+<button class="text-xs text-primary font-bold hover:underline">Clear History</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-background-light dark:bg-slate-800 border-b border-card-border dark:border-slate-800">
+<tr>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-muted uppercase">Filename</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-muted uppercase">Format</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-muted uppercase">Date Range</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-muted uppercase">Size</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-muted uppercase">Created</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-muted uppercase">Status</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-muted uppercase text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-card-border dark:divide-slate-800">
+<tr>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-[18px]">description</span>
+<span class="text-sm font-medium text-slate-900 dark:text-white">Q1_Expense_Summary</span>
+</div>
+</td>
+<td class="px-6 py-4"><span class="text-xs font-bold text-slate-600 dark:text-slate-400">CSV</span></td>
+<td class="px-6 py-4 text-xs text-slate-muted">Jan 01 - Mar 31</td>
+<td class="px-6 py-4 text-xs text-slate-muted">1.2 MB</td>
+<td class="px-6 py-4 text-xs text-slate-muted">2 mins ago</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-success-bg text-success-text rounded text-[10px] font-bold uppercase">Ready</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:text-blue-700">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-[18px]">description</span>
+<span class="text-sm font-medium text-slate-900 dark:text-white">Annual_Tax_Summary_2023</span>
+</div>
+</td>
+<td class="px-6 py-4"><span class="text-xs font-bold text-slate-600 dark:text-slate-400">PDF</span></td>
+<td class="px-6 py-4 text-xs text-slate-muted">Jan 01 - Dec 31</td>
+<td class="px-6 py-4 text-xs text-slate-muted">--</td>
+<td class="px-6 py-4 text-xs text-slate-muted">1 min ago</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-warning-bg text-warning-text rounded text-[10px] font-bold uppercase">Processing</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-300 cursor-not-allowed">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-[18px]">description</span>
+<span class="text-sm font-medium text-slate-900 dark:text-white">Investment_Portfolio_XLS</span>
+</div>
+</td>
+<td class="px-6 py-4"><span class="text-xs font-bold text-slate-600 dark:text-slate-400">EXCEL</span></td>
+<td class="px-6 py-4 text-xs text-slate-muted">Feb 01 - Feb 28</td>
+<td class="px-6 py-4 text-xs text-slate-muted">450 KB</td>
+<td class="px-6 py-4 text-xs text-slate-muted">Yesterday</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-success-bg text-success-text rounded text-[10px] font-bold uppercase">Ready</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:text-blue-700">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-background-light dark:bg-slate-800 text-center border-t border-card-border dark:border-slate-800">
+<button class="text-xs font-bold text-primary hover:underline">View All Export Activity</button>
+</div>
+</section>
+</div>
+<!-- Footer-like space -->
+<div class="p-8 text-center text-[11px] text-slate-muted">
+                © 2024 FinPremium Personal Finance. All financial data is encrypted and securely processed.
+            </div>
+</main>
+</div>
+</body></html>

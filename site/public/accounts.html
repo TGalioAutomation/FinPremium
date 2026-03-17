@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563EB",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Connect Account Modal Step 1</title>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen relative overflow-hidden">
+<!-- Background Dashboard (Blurred & Dimmed) -->
+<div class="flex h-screen w-full blur-sm bg-black/5">
+<!-- Side Navigation -->
+<aside class="w-[200px] border-r border-slate-200 bg-[#EFF3F8] flex flex-col justify-between p-4">
+<div class="flex flex-col gap-8">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-2">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-lg">F</div>
+<span class="font-bold text-lg tracking-tight">FinPremium</span>
+</div>
+<p class="text-[12px] text-slate-500">Personal Finance</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a href="index.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a href="expenses.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span class="text-sm font-medium">Expenses</span>
+</a>
+<a href="accounts.html" class="flex items-center gap-3 px-3 py-2 bg-[#EBF2FF] text-primary rounded-lg font-semibold">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span class="text-sm font-semibold">Accounts</span>
+</a>
+<a href="reports.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a href="settings.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<div class="bg-[#1E293B] rounded-xl p-4 text-white">
+<p class="text-xs font-medium text-slate-400 mb-1">PREMIUM PLAN</p>
+<p class="text-sm font-semibold mb-3">Unlock advanced analytics</p>
+<a href="upgrade.html" class="block w-full py-2.5 bg-[#EF4444] hover:bg-[#DC2626] text-white text-center text-sm font-bold rounded-full transition-colors">Upgrade Now</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col">
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-8 flex items-center justify-between">
+<div class="flex items-center bg-slate-100 dark:bg-slate-800 px-4 py-2 rounded-lg w-96">
+<span class="material-symbols-outlined text-slate-400 text-lg">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full" placeholder="Search transactions..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 relative">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<div class="flex items-center gap-3">
+<span class="text-xs text-slate-500 hidden sm:block">Pro Account</span>
+<div class="size-9 rounded-full bg-slate-200 overflow-hidden" data-alt="User profile avatar placeholder"></div>
+</div>
+</div>
+</header>
+<div class="p-8">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-3xl font-black tracking-tight">Accounts</h2>
+<p class="text-slate-500 mt-1">Manage your connected financial institutions</p>
+</div>
+<button class="bg-primary text-white px-6 py-2.5 rounded-xl font-bold text-sm">Connect New Account</button>
+</div>
+<!-- Placeholder Cards -->
+<div class="grid grid-cols-3 gap-6">
+<div class="h-48 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-slate-100 dark:bg-slate-800 rounded-xl"></div>
+<span class="material-symbols-outlined text-slate-400">more_horiz</span>
+</div>
+<div>
+<p class="text-sm text-slate-500 font-medium">Chase Sapphire</p>
+<p class="text-2xl font-bold">$12,450.00</p>
+</div>
+</div>
+<div class="h-48 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="w-12 h-12 bg-slate-100 dark:bg-slate-800 rounded-xl"></div>
+<span class="material-symbols-outlined text-slate-400">more_horiz</span>
+</div>
+<div>
+<p class="text-sm text-slate-500 font-medium">Bank of America</p>
+<p class="text-2xl font-bold">$4,821.50</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+<!-- Modal Card -->
+<div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+<div class="p-8">
+<!-- Header -->
+<div class="mb-8">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white">Connect New Account</h2>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-500">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between text-sm font-medium">
+<span class="text-primary">Step 1 of 2 — Choose Type</span>
+<span class="text-slate-400">50%</span>
+</div>
+<div class="flex gap-2">
+<div class="h-1.5 flex-1 bg-primary rounded-full"></div>
+<div class="h-1.5 flex-1 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Grid of account types -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Bank Account (Selected) -->
+<div class="relative group cursor-pointer border-2 border-primary bg-primary/5 rounded-xl p-5 flex flex-col gap-3 transition-all">
+<div class="w-10 h-10 rounded-lg bg-primary text-white flex items-center justify-center">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<span class="font-semibold text-slate-900 dark:text-white">Bank Account</span>
+<div class="absolute top-3 right-3 w-5 h-5 bg-primary rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[14px] font-bold">check</span>
+</div>
+</div>
+<!-- Credit Card -->
+<div class="cursor-pointer border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary/50 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl p-5 flex flex-col gap-3 transition-all">
+<div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center">
+<span class="material-symbols-outlined">credit_card</span>
+</div>
+<span class="font-semibold text-slate-900 dark:text-white">Credit Card</span>
+</div>
+<!-- Investment -->
+<div class="cursor-pointer border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary/50 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl p-5 flex flex-col gap-3 transition-all">
+<div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<span class="font-semibold text-slate-900 dark:text-white">Investment</span>
+</div>
+<!-- Cash / Wallet -->
+<div class="cursor-pointer border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-primary/50 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl p-5 flex flex-col gap-3 transition-all">
+<div class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<span class="font-semibold text-slate-900 dark:text-white">Cash / Wallet</span>
+</div>
+</div>
+<p class="mt-6 text-sm text-slate-500 text-center">
+                    You'll be redirected to a secure partner to link your credentials.
+                </p>
+</div>
+<!-- Footer -->
+<div class="px-8 py-6 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3">
+<button class="px-6 py-2.5 rounded-lg font-bold text-sm text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+                    Cancel
+                </button>
+<button class="px-8 py-2.5 rounded-lg font-bold text-sm bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all">
+                    Continue
+                </button>
+</div>
+</div>
+</div>
+</body></html>

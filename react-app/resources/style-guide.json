@@ -1,0 +1,24 @@
+{
+  "theme": {
+    "colors": {
+      "primary": "#2563EB",
+      "backgroundLight": "#F8FAFC",
+      "backgroundDark": "#111621",
+      "sidebarLight": "#EFF3F8",
+      "navySlate": "#1E293B",
+      "coralRed": "#EF4444",
+      "activeTint": "#EBF2FF"
+    },
+    "typography": {
+      "display": ["Inter", "sans-serif"],
+      "icons": "Material Symbols Outlined"
+    },
+    "spacing": {
+      "sidebarWidth": "200px",
+      "headerHeight": "56px"
+    },
+    "radius": {
+      "card": "12px"
+    }
+  }
+}

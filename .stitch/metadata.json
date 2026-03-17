@@ -1,0 +1,207 @@
+{
+  "name": "projects/13424691820368632132",
+  "projectId": "13424691820368632132",
+  "title": "FinPremium — Personal Finance Dashboard",
+  "visibility": "PRIVATE",
+  "createTime": "2026-03-06T18:09:22.580917Z",
+  "updateTime": "2026-03-06T18:11:15.614711Z",
+  "projectType": "PROJECT_DESIGN",
+  "origin": "STITCH",
+  "deviceType": "DESKTOP",
+  "designTheme": {
+    "colorMode": "LIGHT",
+    "font": "INTER",
+    "roundness": "ROUND_FULL",
+    "customColor": "#2463eb",
+    "saturation": 3
+  },
+  "screens": {
+    "index": {
+      "id": "86f3a2b3bb0c435e988cde62a18ff277",
+      "sourceScreen": "projects/13424691820368632132/screens/86f3a2b3bb0c435e988cde62a18ff277",
+      "x": 19040,
+      "y": 7326,
+      "width": 2560,
+      "height": 2268
+    },
+    "expenses": {
+      "id": "e9e436258df24886985c662273605fdb",
+      "sourceScreen": "projects/13424691820368632132/screens/e9e436258df24886985c662273605fdb",
+      "x": 5440,
+      "y": 7326,
+      "width": 2560,
+      "height": 2048
+    },
+    "accounts": {
+      "id": "38e13607a6b84e83ab83865219b22480",
+      "sourceScreen": "projects/13424691820368632132/screens/38e13607a6b84e83ab83865219b22480",
+      "x": 8160,
+      "y": 7326,
+      "width": 2560,
+      "height": 2096
+    },
+    "accounts-connect-step2": {
+      "id": "c96cabbe0b4e43dca62298e994b5cd06",
+      "sourceScreen": "projects/13424691820368632132/screens/c96cabbe0b4e43dca62298e994b5cd06",
+      "x": 0,
+      "y": 0,
+      "width": 2560,
+      "height": 2096
+    },
+    "accounts-connect-success": {
+      "id": "b6b890ce5f1d427ea615553c6b59461f",
+      "sourceScreen": "projects/13424691820368632132/screens/b6b890ce5f1d427ea615553c6b59461f",
+      "x": 0,
+      "y": 0,
+      "width": 2560,
+      "height": 2048
+    },
+    "reports": {
+      "id": "a177bbe1db704cc7b63400bc042be08c",
+      "sourceScreen": "projects/13424691820368632132/screens/a177bbe1db704cc7b63400bc042be08c",
+      "x": 0,
+      "y": 7326,
+      "width": 2560,
+      "height": 2142
+    },
+    "settings": {
+      "id": "3d282f76c6e442718ff0524fccb8d215",
+      "sourceScreen": "projects/13424691820368632132/screens/3d282f76c6e442718ff0524fccb8d215",
+      "x": 10880,
+      "y": 5118,
+      "width": 2560,
+      "height": 2048
+    },
+    "transactions": {
+      "id": "a500414b031544c78efbec5513278e48",
+      "sourceScreen": "projects/13424691820368632132/screens/a500414b031544c78efbec5513278e48",
+      "x": 2720,
+      "y": 7326,
+      "width": 2560,
+      "height": 2048
+    },
+    "upgrade": {
+      "id": "84e867bff6e644529839ec26737bf337",
+      "sourceScreen": "projects/13424691820368632132/screens/84e867bff6e644529839ec26737bf337",
+      "x": 16320,
+      "y": 7326,
+      "width": 2560,
+      "height": 3112
+    },
+    "detailed-report": {
+      "id": "85b90f58c79b4ff0be9c643c544b2ed5",
+      "sourceScreen": "projects/13424691820368632132/screens/85b90f58c79b4ff0be9c643c544b2ed5",
+      "x": 29920,
+      "y": 7326,
+      "width": 2560,
+      "height": 2048
+    },
+    "profile": {
+      "id": "50fabb9d3c6f482395b07d1f291aad45",
+      "sourceScreen": "projects/13424691820368632132/screens/50fabb9d3c6f482395b07d1f291aad45",
+      "x": 10880,
+      "y": 7326,
+      "width": 2560,
+      "height": 2048
+    },
+    "budget": {
+      "id": "e3d337117c344a208b628a387ddf7797",
+      "sourceScreen": "projects/13424691820368632132/screens/e3d337117c344a208b628a387ddf7797",
+      "x": 13600,
+      "y": 7326,
+      "width": 2560,
+      "height": 2048
+    },
+    "insights": {
+      "id": "b58a1a565e1d46c1aee5798d652180b3",
+      "sourceScreen": "projects/13424691820368632132/screens/b58a1a565e1d46c1aee5798d652180b3",
+      "x": 24480,
+      "y": 7326,
+      "width": 2560,
+      "height": 2048
+    },
+    "recurring": {
+      "id": "b50933ce04af42d2bddf87993ba583b4",
+      "sourceScreen": "projects/13424691820368632132/screens/b50933ce04af42d2bddf87993ba583b4",
+      "x": 21760,
+      "y": 7326,
+      "width": 2560,
+      "height": 2048
+    },
+    "export": {
+      "id": "f4e1868f69d341849351888e68d0c080",
+      "sourceScreen": "projects/13424691820368632132/screens/f4e1868f69d341849351888e68d0c080",
+      "x": 32640,
+      "y": 7326,
+      "width": 2560,
+      "height": 2048
+    },
+    "onboarding": {
+      "id": "b2a1b69adeda4b348fd8f26aa8a93930",
+      "sourceScreen": "projects/13424691820368632132/screens/b2a1b69adeda4b348fd8f26aa8a93930",
+      "x": 8160,
+      "y": 5118,
+      "width": 2560,
+      "height": 2410
+    },
+    "notifications": {
+      "id": "b74b7521a8b544d6bfaa4b0045056b89",
+      "sourceScreen": "projects/13424691820368632132/screens/b74b7521a8b544d6bfaa4b0045056b89",
+      "x": 27200,
+      "y": 7326,
+      "width": 2560,
+      "height": 2048
+    },
+    "income": {
+      "id": "c2cdae4083be452f83248bbafaeb177b",
+      "sourceScreen": "projects/13424691820368632132/screens/c2cdae4083be452f83248bbafaeb177b",
+      "x": 0,
+      "y": 0,
+      "width": 2560,
+      "height": 2506
+    },
+    "goals": {
+      "id": "480e2fa85ede4128b9d592ce10d417cf",
+      "sourceScreen": "projects/13424691820368632132/screens/480e2fa85ede4128b9d592ce10d417cf",
+      "x": 0,
+      "y": 0,
+      "width": 2560,
+      "height": 2412
+    },
+    "categories": {
+      "id": "7cd67945ec37469d92d45ee9bd14338e",
+      "sourceScreen": "projects/13424691820368632132/screens/7cd67945ec37469d92d45ee9bd14338e",
+      "x": 0,
+      "y": 0,
+      "width": 2560,
+      "height": 2048
+    },
+    "help": {
+      "id": "9b44efa32712417e8ffaf7ec4a2dae80",
+      "sourceScreen": "projects/13424691820368632132/screens/9b44efa32712417e8ffaf7ec4a2dae80",
+      "x": 0,
+      "y": 0,
+      "width": 2560,
+      "height": 2048
+    },
+    "tax-summary": {
+      "id": "dd08c8f8794440d6a72bba072272d9d1",
+      "sourceScreen": "projects/13424691820368632132/screens/dd08c8f8794440d6a72bba072272d9d1",
+      "x": 0,
+      "y": 0,
+      "width": 2560,
+      "height": 2048
+    },
+    "security": {
+      "id": "49ddd68e3ad44bc9a3e29153b0d8325c",
+      "sourceScreen": "projects/13424691820368632132/screens/49ddd68e3ad44bc9a3e29153b0d8325c",
+      "x": 0,
+      "y": 0,
+      "width": 2560,
+      "height": 2048
+    }
+  },
+  "metadata": {
+    "userRole": "OWNER"
+  }
+}

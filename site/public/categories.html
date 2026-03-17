@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinPremium Financial Category Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563EB",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#101422",
+                        "sidebar-light": "#EFF3F8",
+                        "navy-slate": "#1E293B",
+                        "coral-red": "#EF4444"
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light text-slate-900 font-display">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-[200px] bg-sidebar-light border-r border-slate-200 flex flex-col fixed h-full z-10">
+<div class="p-6">
+<div class="flex items-center gap-3">
+<div class="bg-primary size-10 rounded flex items-center justify-center shrink-0">
+<span class="text-white font-bold text-xl">F</span>
+</div>
+<div class="flex flex-col overflow-hidden">
+<h1 class="font-bold text-slate-900 truncate">FinPremium</h1>
+<p class="text-[12px] text-slate-500 font-medium">Personal Finance</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-3 mt-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-slate-500 hover:bg-slate-200/50 hover:text-primary transition-colors" href="index.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-slate-500 hover:bg-slate-200/50 hover:text-primary transition-colors" href="expenses.html">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-sm font-medium">Expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-slate-500 hover:bg-slate-200/50 hover:text-primary transition-colors" href="accounts.html">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-sm font-medium">Accounts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-slate-500 hover:bg-slate-200/50 hover:text-primary transition-colors" href="reports.html">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-slate-500 hover:bg-slate-200/50 hover:text-primary transition-colors" href="settings.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 m-3 bg-navy-slate rounded-xl text-center">
+<p class="text-white text-sm font-semibold mb-3">Get advanced features</p>
+<a href="upgrade.html"><button class="bg-coral-red text-white text-xs font-bold py-2 px-4 rounded-full w-full hover:brightness-110 transition-all">Upgrade Now</button></a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-[200px]">
+<!-- Header -->
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 sticky top-0 z-20">
+<div class="flex-1 max-w-md">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 border-none rounded-full text-sm focus:ring-primary focus:bg-white transition-all placeholder:text-slate-500" placeholder="Search transactions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<a href="notifications.html" class="relative text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0.5 right-0.5 w-2 h-2 bg-coral-red rounded-full ring-2 ring-white"></span>
+</a>
+<div class="flex items-center gap-2 border-l border-slate-200 pl-4">
+<span class="text-sm font-medium text-primary">Pro Account</span>
+<a href="profile.html" class="block"><img alt="Profile" class="size-10 rounded-full border-2 border-slate-100 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbdbRdcLdjj7hUnzAmvtMs8_iAKYedVVdJtD3qAuM2sVWlWBQhq1zJLk9ZS4bGGvaefYFsBdJKG_YO72rikyVkwn5aXQwMjZ0o4HMnIOYzB4vrShqdI13BEI8eo0e5vNNx63jg3TeJhHpZKQNrnKQBDjQyNasq5SRPjiJBRj5BEqRQvrHUiAkcw6qEEyKrY5UjQCR18clCcaPWIa08eyKBYVNdOm-8Cnyx-YSLfVDTBRSPOjCD8cZ6Et1Pwda2u_TLAgStYiJZIXxN"/></a>
+</div>
+</div>
+</header>
+<!-- Main Section -->
+<main class="p-8">
+<!-- Page Title -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-[28px] font-bold text-slate-900">Categories</h2>
+<p class="text-slate-500">Manage your expense and income categories.</p>
+</div>
+<button class="bg-primary text-white px-6 py-2.5 rounded-full font-semibold flex items-center gap-2 hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/20">
+<span class="material-symbols-outlined text-xl">add</span>
+                        Add Category
+                    </button>
+</div>
+<!-- Stats Summary -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<div class="bg-white p-6 rounded-xl border border-slate-200 flex flex-col gap-1">
+<span class="text-slate-500 text-sm font-medium">Expense Categories</span>
+<span class="text-2xl font-bold text-slate-900">12 <span class="text-slate-400 font-normal text-lg">total</span></span>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 flex flex-col gap-1">
+<span class="text-slate-500 text-sm font-medium">Income Categories</span>
+<span class="text-2xl font-bold text-slate-900">5 <span class="text-slate-400 font-normal text-lg">total</span></span>
+</div>
+</div>
+<!-- Category Table Container -->
+<div class="bg-white rounded-[12px] border border-slate-200 shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-100 bg-slate-50/50">
+<th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider w-16">Icon</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Category Name</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Type</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Transaction Count</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4">
+<div class="size-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-xl">restaurant</span>
+</div>
+</td>
+<td class="px-6 py-4 font-semibold text-slate-900">Food &amp; Dining</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">Expense</span>
+</td>
+<td class="px-6 py-4 text-slate-500 font-medium">142 transactions</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-blue-50 text-primary rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 hover:bg-red-50 text-coral-red rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4">
+<div class="size-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined text-xl">payments</span>
+</div>
+</td>
+<td class="px-6 py-4 font-semibold text-slate-900">Salary</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">Income</span>
+</td>
+<td class="px-6 py-4 text-slate-500 font-medium">12 transactions</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-blue-50 text-primary rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 hover:bg-red-50 text-coral-red rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4">
+<div class="size-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined text-xl">directions_car</span>
+</div>
+</td>
+<td class="px-6 py-4 font-semibold text-slate-900">Transport</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">Expense</span>
+</td>
+<td class="px-6 py-4 text-slate-500 font-medium">86 transactions</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-blue-50 text-primary rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 hover:bg-red-50 text-coral-red rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4">
+<div class="size-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined text-xl">confirmation_number</span>
+</div>
+</td>
+<td class="px-6 py-4 font-semibold text-slate-900">Entertainment</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">Expense</span>
+</td>
+<td class="px-6 py-4 text-slate-500 font-medium">45 transactions</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-blue-50 text-primary rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 hover:bg-red-50 text-coral-red rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50/80 transition-colors">
+<td class="px-6 py-4">
+<div class="size-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600 border border-emerald-100">
+<span class="material-symbols-outlined text-xl">work</span>
+</div>
+</td>
+<td class="px-6 py-4 font-semibold text-slate-900">Freelance</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">Income</span>
+</td>
+<td class="px-6 py-4 text-slate-500 font-medium">8 transactions</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-blue-50 text-primary rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 hover:bg-red-50 text-coral-red rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</main>
+</div>
+</div>
+</body></html>

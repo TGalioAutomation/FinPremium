@@ -1,0 +1,166 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563EB",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Connect Account Modal Step 2 - FinPremium</title>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased overflow-hidden">
+<!-- Background Content (Blurred Dashboard) -->
+<div class="relative flex h-screen w-full flex-row overflow-hidden blur-[2px]">
+<!-- Sidebar -->
+<aside class="w-[200px] border-r border-slate-200 bg-[#EFF3F8] flex flex-col justify-between p-4">
+<div class="flex flex-col gap-8">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-2">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-lg">F</div>
+<span class="font-bold text-lg tracking-tight">FinPremium</span>
+</div>
+<p class="text-[12px] text-slate-500">Personal Finance</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a href="index.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="text-sm font-medium">Dashboard</span></a>
+<a href="expenses.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="text-sm font-medium">Expenses</span></a>
+<a href="accounts.html" class="flex items-center gap-3 px-3 py-2 bg-[#EBF2FF] text-primary rounded-lg font-semibold"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span class="text-sm font-semibold">Accounts</span></a>
+<a href="reports.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span class="text-sm font-medium">Reports</span></a>
+<a href="settings.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors"><span class="material-symbols-outlined text-[20px]">settings</span><span class="text-sm font-medium">Settings</span></a>
+</nav>
+</div>
+<div class="bg-[#1E293B] rounded-xl p-4 text-white">
+<p class="text-xs font-medium text-slate-400 mb-1">PREMIUM PLAN</p>
+<p class="text-sm font-semibold mb-3">Unlock advanced analytics</p>
+<a href="upgrade.html" class="block w-full py-2.5 bg-[#EF4444] hover:bg-[#DC2626] text-white text-center text-sm font-bold rounded-full transition-colors">Upgrade Now</a>
+</div>
+</aside>
+<!-- Main Content (Dashboard) -->
+<main class="flex-1 flex flex-col overflow-y-auto">
+<header class="h-16 border-b border-slate-200 bg-white flex items-center justify-between px-8">
+<div class="relative w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 border-none rounded-lg text-sm focus:ring-primary" placeholder="Search transactions..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs text-slate-500 hidden sm:block">Pro Account</span>
+<div class="size-9 rounded-full bg-slate-200 overflow-hidden">
+<img alt="User Profile" data-alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAILIYVL8-KU70M5pZd5EjGwKbXfoa-tUm_gMIcB0K8PJrSL1aFkNDDrczh0JJ32wu3gz4yYsE1ks8fL2VhJSh-AnUdTV_SMjTjU6omM6yVWuazWNZpB7g0wFfSQYJ9cewtSlTSTvTTkaqEM79LNSkU5P5pXYgwgBbMwRcJNH3F2-u3e1dH9LaafI5K6uzJNNgT6-DVnxKhA51vUJvPmijdW7Fpg-TKZuxsHSz85TR14c83WUbnfQTughz0Il1lN2_BPt30TyqjHTxb"/>
+</div>
+</div>
+</header>
+<div class="p-8">
+<h2 class="text-2xl font-bold mb-6">Accounts Dashboard</h2>
+<div class="grid grid-cols-3 gap-6">
+<div class="h-32 bg-white rounded-xl shadow-sm border border-slate-200"></div>
+<div class="h-32 bg-white rounded-xl shadow-sm border border-slate-200"></div>
+<div class="h-32 bg-white rounded-xl shadow-sm border border-slate-200"></div>
+</div>
+</div>
+</main>
+</div>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+<!-- Modal Card -->
+<div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+<!-- Modal Header -->
+<div class="px-8 pt-8 pb-4">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h2 class="text-xl font-bold text-slate-900">Connect New Account</h2>
+<p class="text-sm text-slate-500">Step 2 of 2 — Account Details</p>
+</div>
+<button class="text-slate-400 hover:text-slate-600">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Stepper -->
+<div class="flex items-center gap-4 py-4">
+<div class="flex items-center gap-2">
+<div class="size-6 bg-green-100 text-green-600 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<span class="text-xs font-semibold text-slate-500">Choose Type</span>
+</div>
+<div class="h-px flex-1 bg-slate-200"></div>
+<div class="flex items-center gap-2">
+<div class="size-6 bg-primary text-white rounded-full flex items-center justify-center">
+<div class="size-2 bg-white rounded-full"></div>
+</div>
+<span class="text-xs font-semibold text-slate-900">Account Details</span>
+</div>
+</div>
+</div>
+<!-- Modal Content -->
+<div class="px-8 py-4 flex-1 overflow-y-auto">
+<div class="space-y-6">
+<!-- Institution Search -->
+<div class="space-y-2">
+<label class="text-sm font-semibold text-slate-700">Search for your bank</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-3 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="Chase, Bank of America..." type="text"/>
+<!-- Dropdown List -->
+<div class="mt-2 border border-slate-100 rounded-xl shadow-lg bg-white overflow-hidden">
+<p class="px-4 py-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider bg-slate-50">Popular Institutions</p>
+<div class="divide-y divide-slate-50">
+<button class="w-full flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors text-left">
+<div class="size-8 rounded-lg bg-blue-700 flex items-center justify-center text-white font-bold text-xs">C</div>
+<span class="text-sm font-medium text-slate-700">Chase Bank</span>
+</button>
+<button class="w-full flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors text-left">
+<div class="size-8 rounded-lg bg-red-600 flex items-center justify-center text-white font-bold text-xs">B</div>
+<span class="text-sm font-medium text-slate-700">Bank of America</span>
+</button>
+<button class="w-full flex items-center gap-3 px-4 py-3 hover:bg-slate-50 transition-colors text-left">
+<div class="size-8 rounded-lg bg-yellow-500 flex items-center justify-center text-white font-bold text-xs">W</div>
+<span class="text-sm font-medium text-slate-700">Wells Fargo</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Nickname Input -->
+<div class="space-y-2">
+<label class="text-sm font-semibold text-slate-700">Account Nickname</label>
+<input class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="e.g., Personal Checking" type="text"/>
+</div>
+<!-- Security Note -->
+<div class="bg-slate-50 border border-slate-100 p-4 rounded-xl flex gap-3">
+<span class="material-symbols-outlined text-slate-400 text-xl">lock</span>
+<p class="text-xs text-slate-500 leading-relaxed">
+                            Secure connection powered by <span class="font-bold text-slate-700">Plaid</span>. Your credentials are encrypted and never stored on our servers.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="px-8 py-6 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-3">
+<button class="px-6 py-2.5 text-sm font-bold text-slate-600 hover:text-slate-900 border border-slate-300 rounded-xl transition-colors">
+                    Back
+                </button>
+<button class="px-6 py-2.5 text-sm font-bold bg-primary hover:bg-blue-700 text-white rounded-xl shadow-lg shadow-primary/25 transition-all">
+                    Link Account
+                </button>
+</div>
+</div>
+</div>
+
+```</body></html>

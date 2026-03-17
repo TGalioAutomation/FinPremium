@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinPremium Detailed Category Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563eb",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#111621",
+                        "sidebar-light": "#eff3f8",
+                        "navy-slate": "#1e293b",
+                        "coral-red": "#ef4444"
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-[200px] bg-sidebar-light dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+<div class="p-5 flex flex-col gap-8 h-full">
+<!-- Logo -->
+<div class="flex items-center gap-3">
+<div class="bg-primary size-8 rounded-lg flex items-center justify-center shrink-0">
+<span class="text-white font-bold text-lg">F</span>
+</div>
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-white font-bold text-sm leading-tight">FinPremium</span>
+<span class="text-slate-500 dark:text-slate-400 text-[10px] leading-tight">Personal Finance</span>
+</div>
+</div>
+<!-- Nav Items -->
+<nav class="flex flex-col gap-1 flex-grow">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 rounded-lg transition-colors" href="index.html">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 rounded-lg transition-colors" href="expenses.html">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span class="text-sm font-medium">Expenses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 rounded-lg transition-colors" href="accounts.html">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span class="text-sm font-medium">Accounts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-[#EBF2FF] text-primary rounded-lg" href="reports.html">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="text-sm font-semibold">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-300 hover:bg-slate-200/50 rounded-lg transition-colors" href="settings.html">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<!-- Upsell Card -->
+<div class="bg-navy-slate p-4 rounded-xl flex flex-col gap-3">
+<p class="text-white text-xs font-medium leading-relaxed">Get more insights with Premium</p>
+<a href="upgrade.html" class="block bg-coral-red hover:bg-red-600 text-white text-[11px] font-bold py-2 px-3 rounded-full transition-colors uppercase tracking-wider text-center">
+                        Upgrade Now
+                    </a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<div class="flex-1 flex flex-col overflow-y-auto">
+<!-- Header -->
+<header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 shrink-0">
+<div class="max-w-xs w-full">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-full text-sm focus:ring-2 focus:ring-primary/20" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<a href="notifications.html" class="relative p-1 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 size-2 bg-coral-red rounded-full ring-2 ring-white"></span>
+</a>
+<button class="p-1 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chat_bubble</span>
+</button>
+</div>
+<a href="profile.html" class="flex items-center gap-3 pl-6 border-l border-slate-200 dark:border-slate-800 hover:opacity-80 transition-opacity">
+<div class="text-right">
+<p class="text-sm font-bold text-slate-900 dark:text-white leading-none">Alex Rivera</p>
+<p class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Pro Account</p>
+</div>
+<div class="size-9 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of Alex Rivera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFmAgkH_Dt-NwhfUA_WcrVhmQ8jO4qMpIOb411XcqjjD75QoMuuATtRyABA-Y-B2E5kjnZdyPGUD-itHG9-jICWv4Mtum5lZd_5Tw9CBRab6LFlTUMUBX0POr8T2qShkK2sskePfNT8RvW1fh68RFhG9gaE4I0wxgSMMp4be_6cklIGMSJyoWbJYmX_ZUfJifpHyjp048ids9wZVjbY6tL3EKK1-VxanOpAEYwTH3zsdB0i1dMGX0W8SHoXUb-RO-ZI9NF5O7PuPVm"/>
+</div>
+</a>
+</div>
+</header>
+<!-- Scrollable View -->
+<main class="p-8 space-y-8">
+<!-- Breadcrumbs & Title -->
+<div class="flex flex-col gap-2">
+<nav class="flex items-center gap-2 text-xs text-slate-500">
+<span>Reports</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="font-medium text-slate-900 dark:text-slate-300">Detailed Report</span>
+</nav>
+<div class="flex items-center justify-between">
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white">Category Spending Analysis</h1>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Oct 1, 2023 - Oct 31, 2023</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Main Analysis Grid -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Category Distribution -->
+<div class="col-span-12 lg:col-span-5 bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<h3 class="text-base font-bold text-slate-900 dark:text-white mb-6">Category Distribution</h3>
+<div class="flex flex-col items-center gap-8">
+<!-- Circular Visualization Placeholder -->
+<div class="relative size-56 flex items-center justify-center">
+<svg class="size-full transform -rotate-90">
+<circle class="text-slate-100 dark:text-slate-800" cx="112" cy="112" fill="transparent" r="90" stroke="currentColor" stroke-width="24"></circle>
+<circle class="transition-all duration-1000" cx="112" cy="112" fill="transparent" r="90" stroke="#2563eb" stroke-dasharray="565" stroke-dashoffset="350" stroke-width="24"></circle>
+<circle class="transition-all duration-1000" cx="112" cy="112" fill="transparent" r="90" stroke="#22c55e" stroke-dasharray="565" stroke-dashoffset="480" stroke-width="24"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-2xl font-bold text-slate-900 dark:text-white">$4,280</span>
+<span class="text-[10px] text-slate-500 font-medium">TOTAL SPENT</span>
+</div>
+</div>
+<!-- Legend -->
+<div class="grid grid-cols-2 gap-x-8 gap-y-3 w-full max-w-sm">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary"></span>
+<span class="text-xs text-slate-600 dark:text-slate-400">Housing (38%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-green-500"></span>
+<span class="text-xs text-slate-600 dark:text-slate-400">Food (22%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-orange-500"></span>
+<span class="text-xs text-slate-600 dark:text-slate-400">Transport (15%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-purple-500"></span>
+<span class="text-xs text-slate-600 dark:text-slate-400">Entertainment (12%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-teal-500"></span>
+<span class="text-xs text-slate-600 dark:text-slate-400">Utilities (8%)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Monthly Trend -->
+<div class="col-span-12 lg:col-span-7 bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-base font-bold text-slate-900 dark:text-white">Monthly Trend</h3>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary"></span>
+<span class="text-[11px] font-medium text-slate-500">This Month</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-slate-200"></span>
+<span class="text-[11px] font-medium text-slate-500">Last Month</span>
+</div>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-4 px-2">
+<!-- Category: Housing -->
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full flex justify-center gap-1.5 h-full items-end">
+<div class="w-4 bg-primary rounded-t-md h-[90%]"></div>
+<div class="w-4 bg-slate-200 dark:bg-slate-800 rounded-t-md h-[85%]"></div>
+</div>
+<span class="text-[10px] text-slate-500 font-bold uppercase truncate">Housing</span>
+</div>
+<!-- Category: Food -->
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full flex justify-center gap-1.5 h-full items-end">
+<div class="w-4 bg-primary rounded-t-md h-[65%]"></div>
+<div class="w-4 bg-slate-200 dark:bg-slate-800 rounded-t-md h-[55%]"></div>
+</div>
+<span class="text-[10px] text-slate-500 font-bold uppercase truncate">Food</span>
+</div>
+<!-- Category: Transport -->
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full flex justify-center gap-1.5 h-full items-end">
+<div class="w-4 bg-primary rounded-t-md h-[45%]"></div>
+<div class="w-4 bg-slate-200 dark:bg-slate-800 rounded-t-md h-[50%]"></div>
+</div>
+<span class="text-[10px] text-slate-500 font-bold uppercase truncate">Trans.</span>
+</div>
+<!-- Category: Entertainment -->
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full flex justify-center gap-1.5 h-full items-end">
+<div class="w-4 bg-primary rounded-t-md h-[35%]"></div>
+<div class="w-4 bg-slate-200 dark:bg-slate-800 rounded-t-md h-[25%]"></div>
+</div>
+<span class="text-[10px] text-slate-500 font-bold uppercase truncate">Ent.</span>
+</div>
+<!-- Category: Utilities -->
+<div class="flex-1 flex flex-col items-center gap-2 group">
+<div class="w-full flex justify-center gap-1.5 h-full items-end">
+<div class="w-4 bg-primary rounded-t-md h-[25%]"></div>
+<div class="w-4 bg-slate-200 dark:bg-slate-800 rounded-t-md h-[20%]"></div>
+</div>
+<span class="text-[10px] text-slate-500 font-bold uppercase truncate">Utils</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Merchants -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800">
+<h3 class="text-base font-bold text-slate-900 dark:text-white">Top Merchants</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 dark:bg-slate-800/50">
+<tr>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Rank</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Merchant</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Category</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Spent</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Transactions</th>
+<th class="px-6 py-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Trend</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4 text-sm font-bold text-slate-400">#1</td>
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="size-8 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined text-[18px]">shopping_cart</span>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">Amazon</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-400 rounded">GENERAL</span>
+</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-900 dark:text-white">$842.15</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">12</td>
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-coral-red text-[20px]">trending_up</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4 text-sm font-bold text-slate-400">#2</td>
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="size-8 rounded-lg bg-green-100 flex items-center justify-center text-green-600">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">Whole Foods</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-[10px] font-bold text-green-700 dark:text-green-400 rounded">FOOD</span>
+</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-900 dark:text-white">$612.40</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">4</td>
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-green-500 text-[20px]">trending_down</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4 text-sm font-bold text-slate-400">#3</td>
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="size-8 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined text-[18px]">local_gas_station</span>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">Shell Gas</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-[10px] font-bold text-blue-700 dark:text-blue-400 rounded">TRANSPORT</span>
+</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-900 dark:text-white">$145.00</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">3</td>
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-slate-400 text-[20px]">trending_flat</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Category Detail Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-bold text-slate-500 uppercase">Housing</span>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full">38%</span>
+</div>
+<p class="text-lg font-bold text-slate-900 dark:text-white mb-1">$1,626.40</p>
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="w-[85%] h-full bg-primary"></div>
+</div>
+<span class="text-[10px] font-medium text-slate-400">Budget</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-bold text-slate-500 uppercase">Food &amp; Dining</span>
+<span class="text-[10px] font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded-full">22%</span>
+</div>
+<p class="text-lg font-bold text-slate-900 dark:text-white mb-1">$941.60</p>
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="w-[60%] h-full bg-green-500"></div>
+</div>
+<span class="text-[10px] font-medium text-slate-400">Budget</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-bold text-slate-500 uppercase">Transport</span>
+<span class="text-[10px] font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full">15%</span>
+</div>
+<p class="text-lg font-bold text-slate-900 dark:text-white mb-1">$642.00</p>
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="w-[45%] h-full bg-orange-500"></div>
+</div>
+<span class="text-[10px] font-medium text-slate-400">Budget</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-bold text-slate-500 uppercase">Entertainment</span>
+<span class="text-[10px] font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-full">12%</span>
+</div>
+<p class="text-lg font-bold text-slate-900 dark:text-white mb-1">$513.60</p>
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="w-[95%] h-full bg-purple-500"></div>
+</div>
+<span class="text-[10px] font-medium text-slate-400">Budget</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

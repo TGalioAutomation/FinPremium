@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Use a class-based dark mode so we can toggle it from the UI. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* FinPremium design system — theme tokens (no hardcoded hex in components) */
+@theme {
+  --color-primary: #2563eb;
+  --color-background-light: #f8fafc;
+  --color-background-dark: #020617;
+  --color-text-light: #111827;
+  --color-text-dark: #e2e8f0;
+
+  --color-sidebar-light: #eff3f8;
+  --color-navy-slate: #1e293b;
+  --color-coral-red: #ef4444;
+  --color-active-tint: #ebf2ff;
+  --font-display: "Inter", sans-serif;
+  --radius-card: 0.75rem;
+}
+
+:root {
+  color-scheme: light;
+  --app-bg: var(--color-background-light);
+  --app-text: var(--color-text-light);
+}
+
+.dark {
+  color-scheme: dark;
+  --app-bg: var(--color-background-dark);
+  --app-text: var(--color-text-dark);
+}
+
+body {
+  font-family: var(--font-display);
+  margin: 0;
+  min-height: 100vh;
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined', sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}

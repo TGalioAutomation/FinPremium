@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinPremium - Advanced Transactions Filter</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563EB",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .sidebar-bg { background-color: #EFF3F8; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-[200px] bg-[#EFF3F8] border-r border-slate-200 flex flex-col fixed h-full z-10 justify-between p-4">
+<div class="flex flex-col gap-8">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-2">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-lg">F</div>
+<span class="font-bold text-lg tracking-tight">FinPremium</span>
+</div>
+<p class="text-[12px] text-slate-500">Personal Finance</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a href="index.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="text-sm font-medium">Dashboard</span></a>
+<a href="expenses.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="text-sm font-medium">Expenses</span></a>
+<a href="accounts.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span class="text-sm font-medium">Accounts</span></a>
+<a href="reports.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span class="text-sm font-medium">Reports</span></a>
+<a href="settings.html" class="flex items-center gap-3 px-3 py-2 text-slate-500 rounded-lg hover:bg-slate-200/60 transition-colors"><span class="material-symbols-outlined text-[20px]">settings</span><span class="text-sm font-medium">Settings</span></a>
+</nav>
+</div>
+<div class="bg-[#1E293B] rounded-xl p-4 text-white">
+<p class="text-xs font-medium text-slate-400 mb-1">PREMIUM PLAN</p>
+<p class="text-sm font-semibold mb-3">Unlock advanced analytics</p>
+<a href="upgrade.html" class="block w-full py-2.5 bg-[#EF4444] hover:bg-[#DC2626] text-white text-center text-sm font-bold rounded-full transition-colors">Upgrade Now</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-[200px]">
+<!-- Header -->
+<header class="bg-white dark:bg-background-dark border-b border-slate-200 dark:border-slate-800 px-8 py-4 flex items-center justify-between sticky top-0 z-20">
+<div class="flex-1 max-w-md">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 border-none rounded-full text-sm focus:ring-2 focus:ring-primary/20" placeholder="Search transactions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<a href="notifications.html" class="relative">
+<span class="material-symbols-outlined text-slate-600 cursor-pointer">notifications</span>
+<span class="absolute top-0 right-0 size-2 bg-red-500 rounded-full border-2 border-white"></span>
+</a>
+<div class="flex items-center gap-3 border-l border-slate-200 pl-6">
+<div class="text-right">
+<p class="text-sm font-bold leading-none">Alex Rivera</p>
+<p class="text-[11px] text-primary font-medium">Pro Account</p>
+</div>
+<a href="profile.html"><img class="size-10 rounded-full object-cover border border-slate-100" alt="Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASL_kDTXt7L0HxUmqmr4f18H6wTkUXja-qix6qxy2VfiYwdi8JmihfPsd-kY5Q75gstF13UeW-QNxXDoUrq7AKTFEt5Jjv8Mx6EUV4ugGctV6Ispr0FGkFq4ehQJME0hFl3QAGHwyMuELZC9Fn8h_jfxLp-tF-6FMN2Ghg_6Pz4i5KMc5knl4SRU9NNAdsMjLXryADxTGjzeDxgC4LA5DMELHddhYMwgNG6m_0wd_CZFKLXKFD0QlJf-oKalUDuGLgo4SIN6a6sSp9"/></a>
+</div>
+</div>
+</header>
+<div class="p-8">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-bold">All Transactions</h2>
+<button class="flex items-center gap-2 bg-primary text-white px-5 py-2 rounded-full text-sm font-bold shadow-lg shadow-primary/25">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                        Add Transaction
+                    </button>
+</div>
+<!-- Filter Panel -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 mb-6 shadow-sm">
+<div class="grid grid-cols-4 gap-8">
+<!-- Date Range -->
+<div class="space-y-3">
+<p class="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                                Date Range
+                            </p>
+<div class="space-y-2">
+<input class="w-full text-xs border-slate-200 rounded-lg focus:ring-primary" type="date" value="2023-10-01"/>
+<input class="w-full text-xs border-slate-200 rounded-lg focus:ring-primary" type="date" value="2023-10-31"/>
+</div>
+</div>
+<!-- Category -->
+<div class="space-y-3">
+<p class="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">category</span>
+                                Category
+                            </p>
+<div class="grid grid-cols-1 gap-2">
+<label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-primary" type="checkbox"/> Food &amp; Dining
+                                </label>
+<label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-primary" type="checkbox"/> Transport
+                                </label>
+<label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+<input class="rounded text-primary focus:ring-primary" type="checkbox"/> Shopping
+                                </label>
+<label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+<input class="rounded text-primary focus:ring-primary" type="checkbox"/> Entertainment
+                                </label>
+</div>
+</div>
+<!-- Amount Range -->
+<div class="space-y-3">
+<p class="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+                                Amount Range
+                            </p>
+<div class="flex items-center gap-2">
+<input class="w-full text-xs border-slate-200 rounded-lg" placeholder="Min" type="text"/>
+<span class="text-slate-400 text-xs">to</span>
+<input class="w-full text-xs border-slate-200 rounded-lg" placeholder="Max" type="text"/>
+</div>
+<div class="h-1 bg-slate-100 rounded-full mt-4 relative">
+<div class="absolute inset-x-4 bg-primary h-full"></div>
+<div class="absolute left-4 -top-1.5 size-4 bg-white border-2 border-primary rounded-full"></div>
+<div class="absolute right-12 -top-1.5 size-4 bg-white border-2 border-primary rounded-full"></div>
+</div>
+</div>
+<!-- Status -->
+<div class="space-y-3 flex flex-col">
+<p class="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                                Status
+                            </p>
+<div class="space-y-2 flex-1">
+<label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary" name="status" type="radio"/> All Status
+                                </label>
+<label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+<input class="text-primary focus:ring-primary" name="status" type="radio"/> Completed
+                                </label>
+<label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+<input class="text-primary focus:ring-primary" name="status" type="radio"/> Pending
+                                </label>
+</div>
+<button class="w-full bg-primary text-white py-2 rounded-lg text-sm font-bold mt-4">
+                                Apply Filters
+                            </button>
+</div>
+</div>
+</div>
+<!-- Active Chips -->
+<div class="flex items-center gap-3 mb-6">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-[#EBF2FF] text-primary rounded-full text-xs font-semibold">
+                        Food &amp; Dining <span class="material-symbols-outlined text-[14px] cursor-pointer">close</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-[#EBF2FF] text-primary rounded-full text-xs font-semibold">
+                        Transport <span class="material-symbols-outlined text-[14px] cursor-pointer">close</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-[#EBF2FF] text-primary rounded-full text-xs font-semibold">
+                        Oct 1–31 <span class="material-symbols-outlined text-[14px] cursor-pointer">close</span>
+</div>
+<button class="text-slate-400 text-xs font-medium hover:text-slate-600 ml-2">Clear all</button>
+</div>
+<!-- Transaction Table -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Date</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Merchant</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Category</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Amount</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Active/Hover Row -->
+<tr class="bg-slate-50/80 group transition-colors">
+<td class="px-6 py-4 text-sm text-slate-600">Oct 28, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-blue-100 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+</div>
+<span class="text-sm font-semibold text-slate-900 dark:text-white">Starbucks Coffee</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-orange-600 uppercase">Food &amp; Dining</span>
+</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-900 dark:text-white">-$14.50</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-3">
+<span class="material-symbols-outlined text-[20px] text-primary cursor-pointer">edit</span>
+<span class="material-symbols-outlined text-[20px] text-red-500 cursor-pointer">delete</span>
+</div>
+</td>
+</tr>
+<!-- Normal Rows -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-600">Oct 27, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-slate-100 rounded-lg flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined text-[18px]">directions_car</span>
+</div>
+<span class="text-sm font-semibold text-slate-900 dark:text-white">Uber Trip</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-600 uppercase">Transport</span>
+</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-900 dark:text-white">-$22.40</td>
+<td class="px-6 py-4 text-right opacity-0 group-hover:opacity-100">
+<div class="flex justify-end gap-3">
+<span class="material-symbols-outlined text-[20px] text-primary cursor-pointer">edit</span>
+<span class="material-symbols-outlined text-[20px] text-red-500 cursor-pointer">delete</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-600">Oct 26, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-slate-100 rounded-lg flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+</div>
+<span class="text-sm font-semibold text-slate-900 dark:text-white">Whole Foods Market</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-orange-600 uppercase">Food &amp; Dining</span>
+</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-900 dark:text-white">-$84.12</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-3 opacity-0">
+<span class="material-symbols-outlined text-[20px] text-primary cursor-pointer">edit</span>
+<span class="material-symbols-outlined text-[20px] text-red-500 cursor-pointer">delete</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<td class="px-6 py-4 text-sm text-slate-600">Oct 25, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-slate-100 rounded-lg flex items-center justify-center text-slate-500">
+<span class="material-symbols-outlined text-[18px]">commute</span>
+</div>
+<span class="text-sm font-semibold text-slate-900 dark:text-white">Metro Pass</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-600 uppercase">Transport</span>
+</td>
+<td class="px-6 py-4 text-sm font-bold text-slate-900 dark:text-white">-$50.00</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-3 opacity-0">
+<span class="material-symbols-outlined text-[20px] text-primary cursor-pointer">edit</span>
+<span class="material-symbols-outlined text-[20px] text-red-500 cursor-pointer">delete</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="mt-6 flex items-center justify-between">
+<p class="text-sm text-slate-500">Showing <span class="font-bold text-slate-800">1–10</span> of 247 results</p>
+<div class="flex items-center gap-2">
+<button class="size-9 flex items-center justify-center rounded-lg border border-slate-200 text-slate-400 hover:bg-white transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="size-9 flex items-center justify-center rounded-lg bg-primary text-white font-bold text-sm shadow-md">1</button>
+<button class="size-9 flex items-center justify-center rounded-lg text-slate-600 font-medium text-sm hover:bg-white transition-colors">2</button>
+<button class="size-9 flex items-center justify-center rounded-lg text-slate-600 font-medium text-sm hover:bg-white transition-colors">3</button>
+<span class="text-slate-400 px-1">...</span>
+<button class="size-9 flex items-center justify-center rounded-lg text-slate-600 font-medium text-sm hover:bg-white transition-colors">25</button>
+<button class="size-9 flex items-center justify-center rounded-lg border border-slate-200 text-slate-400 hover:bg-white transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

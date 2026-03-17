@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinPremium Year-End Tax Summary Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2563eb",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#101622",
+                        "sidebar-light": "#eff3f8",
+                        "fresh-emerald": "#10b981",
+                        "coral-red": "#ef4444",
+                        "navy-slate": "#1e293b",
+                        "muted-slate": "#6b7280",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 flex min-h-screen">
+<!-- Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-[200px] bg-sidebar-light dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col p-5">
+<div class="flex items-center gap-3 mb-10">
+<div class="size-10 bg-primary rounded-xl flex items-center justify-center text-white font-bold text-xl">F</div>
+<div>
+<h1 class="font-bold text-slate-900 dark:text-white leading-none">FinPremium</h1>
+<p class="text-[12px] text-muted-slate">Personal Finance</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-muted-slate hover:bg-white/50 hover:text-primary dark:hover:bg-slate-800 rounded-lg transition-colors" href="index.html"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="text-sm font-medium">Dashboard</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-muted-slate hover:bg-white/50 hover:text-primary dark:hover:bg-slate-800 rounded-lg transition-colors" href="expenses.html"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span class="text-sm font-medium">Expenses</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-muted-slate hover:bg-white/50 hover:text-primary dark:hover:bg-slate-800 rounded-lg transition-colors" href="accounts.html"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span class="text-sm font-medium">Accounts</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-muted-slate hover:bg-white/50 hover:text-primary dark:hover:bg-slate-800 rounded-lg transition-colors" href="reports.html"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span class="text-sm font-medium">Reports</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-muted-slate hover:bg-white/50 hover:text-primary dark:hover:bg-slate-800 rounded-lg transition-colors" href="settings.html"><span class="material-symbols-outlined text-[20px]">settings</span><span class="text-sm font-medium">Settings</span></a>
+</nav>
+<div class="bg-navy-slate p-4 rounded-xl text-white">
+<h3 class="text-sm font-semibold mb-1">Upgrade Plan</h3>
+<p class="text-[11px] text-slate-400 mb-3">Unlock advanced tax insights and exports.</p>
+<a href="upgrade.html"><button class="w-full py-2 bg-coral-red hover:bg-red-600 transition-colors rounded-full text-xs font-bold uppercase tracking-wider">Upgrade Now</button></a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="ml-[200px] flex-1 flex flex-col">
+<!-- Header -->
+<header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 sticky top-0 z-10">
+<div class="flex items-center max-w-md w-full">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-muted-slate">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-full text-sm focus:ring-2 focus:ring-primary/20" placeholder="Search transactions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<a href="notifications.html" class="relative p-1 text-slate-600 dark:text-slate-400 hover:text-primary"><span class="material-symbols-outlined">notifications</span><span class="absolute top-1 right-1 size-2 bg-coral-red rounded-full ring-2 ring-white"></span></a>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-700"></div>
+<a href="profile.html" class="flex items-center gap-3 text-right">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold leading-none text-slate-900 dark:text-white">Alex Rivera</p>
+<p class="text-[12px] text-primary">Pro Account</p>
+</div>
+<div class="size-10 rounded-full bg-slate-200 overflow-hidden shrink-0"><img class="w-full h-full object-cover" alt="Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuhwYmbYteUq3rgN3oK1kb-5J3XY87ZwKl4Ts7FtMgvujGb8at7ipzlztsC-2xuhzt_bm2OiOWb_meyuhHqM5gQs0kOvijlC0L7ZJGOhX4od8jutWgm70tBGkjYLWN1uF1fOqCJxwnVC-iz53GNwaDpzDYxMdCof96ytk7A0WWtcRGBqwxlWh-AX3aAHUOB3bjjRhjX7nWGWISzYW9PKZ0mZh3l81PpBM1vgY2BbRvWy6TjMkrTRDz8Pz7EQ7-yPj1MMhElUbLsh6Y"/></div>
+</a>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-8 max-w-7xl mx-auto w-full">
+<!-- Title & Controls -->
+<div class="flex items-end justify-between mb-8">
+<div>
+<h2 class="text-[28px] font-bold text-slate-900 dark:text-white mb-1">Tax Summary</h2>
+<p class="text-muted-slate">Year-end overview for tax planning.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<select class="appearance-none bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2 pr-10 text-sm font-medium focus:ring-2 focus:ring-primary/20 cursor-pointer">
+<option>Tax Year: 2024</option>
+<option>Tax Year: 2023</option>
+<option>Tax Year: 2022</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-muted-slate text-[20px]">expand_more</span>
+</div>
+<button class="flex items-center gap-2 px-5 py-2 bg-primary hover:bg-blue-700 text-white font-semibold rounded-lg transition-all text-sm">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                        Export for Tax
+                    </button>
+</div>
+</div>
+<!-- Summary Cards -->
+<div class="grid grid-cols-3 gap-6 mb-8">
+<!-- Card 1 -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<p class="text-sm font-medium text-muted-slate uppercase tracking-wider">Total Income (YTD)</p>
+<div class="size-10 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+</div>
+<h3 class="text-[30px] font-bold text-slate-900 dark:text-white leading-none">$124,500.00</h3>
+<div class="mt-4 flex items-center gap-2 text-fresh-emerald text-xs font-semibold">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                        8.2% from last year
+                    </div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<p class="text-sm font-medium text-muted-slate uppercase tracking-wider">Potential Deductions</p>
+<div class="size-10 bg-fresh-emerald/10 rounded-full flex items-center justify-center text-fresh-emerald">
+<span class="material-symbols-outlined">savings</span>
+</div>
+</div>
+<h3 class="text-[30px] font-bold text-slate-900 dark:text-white leading-none">$18,420.00</h3>
+<div class="mt-4 flex items-center gap-2 text-fresh-emerald text-xs font-semibold">
+<span class="material-symbols-outlined text-[16px]">info</span>
+                        Optimized for current bracket
+                    </div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<p class="text-sm font-medium text-muted-slate uppercase tracking-wider">Tax Withheld</p>
+<div class="size-10 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+</div>
+<h3 class="text-[30px] font-bold text-slate-900 dark:text-white leading-none">$32,100.00</h3>
+<div class="mt-4 flex items-center gap-2 text-muted-slate text-xs font-semibold">
+<span class="material-symbols-outlined text-[16px]">history</span>
+                        Updated Oct 15, 2024
+                    </div>
+</div>
+</div>
+<!-- Deductions List -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden mb-12">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+<h3 class="font-bold text-lg">Deductions by Category</h3>
+<button class="text-primary text-sm font-semibold hover:underline">View All Details</button>
+</div>
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 dark:bg-slate-800/50">
+<tr>
+<th class="px-6 py-3 text-[12px] font-bold text-muted-slate uppercase tracking-wider">Category</th>
+<th class="px-6 py-3 text-[12px] font-bold text-muted-slate uppercase tracking-wider">Description</th>
+<th class="px-6 py-3 text-[12px] font-bold text-muted-slate uppercase tracking-wider text-right">Amount</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
+</div>
+<span class="text-sm font-semibold">Charitable</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Donations to 501(c)(3) organizations</td>
+<td class="px-6 py-4 text-sm font-bold text-fresh-emerald text-right">$4,200.00</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-purple-50 dark:bg-purple-900/30 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined text-[18px]">business_center</span>
+</div>
+<span class="text-sm font-semibold">Business</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Software subscriptions and home office</td>
+<td class="px-6 py-4 text-sm font-bold text-fresh-emerald text-right">$8,650.00</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-red-50 dark:bg-red-900/30 flex items-center justify-center text-red-600">
+<span class="material-symbols-outlined text-[18px]">medical_services</span>
+</div>
+<span class="text-sm font-semibold">Medical</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Out-of-pocket healthcare expenses</td>
+<td class="px-6 py-4 text-sm font-bold text-fresh-emerald text-right">$3,240.00</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-orange-50 dark:bg-orange-900/30 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined text-[18px]">school</span>
+</div>
+<span class="text-sm font-semibold">Education</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Student loan interest and tuition</td>
+<td class="px-6 py-4 text-sm font-bold text-fresh-emerald text-right">$2,330.00</td>
+</tr>
+</tbody>
+</table>
+<div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 text-right">
+<span class="text-sm text-muted-slate mr-4">Total Deductions Category Sum:</span>
+<span class="text-lg font-bold text-slate-900 dark:text-white">$18,420.00</span>
+</div>
+</div>
+<!-- Disclaimer -->
+<footer class="mt-auto pt-4 border-t border-slate-200 dark:border-slate-800 text-center">
+<p class="text-[12px] text-muted-slate italic">
+                    For informational use only. Consult a tax professional for official filing advice. FinPremium is not responsible for tax inaccuracies.
+                </p>
+</footer>
+</div>
+</main>
+</body></html>
