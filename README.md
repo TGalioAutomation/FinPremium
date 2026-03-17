@@ -4,6 +4,26 @@
 
 ---
 
+## 📸 Screenshots
+
+| Dashboard | Expenses |
+|:---------:|:--------:|
+| ![Dashboard](.stitch/designs/index.png) | ![Expenses](.stitch/designs/expenses.png) |
+
+| Reports | Accounts |
+|:-------:|:--------:|
+| ![Reports](.stitch/designs/reports.png) | ![Accounts](.stitch/designs/accounts.png) |
+
+| Transactions | Budget |
+|:-----------:|:------:|
+| ![Transactions](.stitch/designs/transactions.png) | ![Budget](.stitch/designs/budget.png) |
+
+| Insights | Recurring |
+|:--------:|:---------:|
+| ![Insights](.stitch/designs/insights.png) | ![Recurring](.stitch/designs/recurring.png) |
+
+---
+
 ## 📐 Project Architecture
 
 ```
