@@ -25,24 +25,24 @@ const initialFormState: PaymentMethodFormState = {
     is_default: false,
 };
 
-const paymentMethodOptions: ReadonlyArray<{ value: PaymentMethodType; label: string }> = [
-    { value: 'credit_card', label: 'Credit Card' },
-    { value: 'debit_card', label: 'Debit Card' },
-    { value: 'apple_pay', label: 'Apple Pay' },
-    { value: 'google_pay', label: 'Google Pay' },
-    { value: 'bank_transfer', label: 'Bank Transfer' },
-    { value: 'cash', label: 'Cash' },
-    { value: 'other', label: 'Other' },
+const paymentMethodOptions: ReadonlyArray<{ value: PaymentMethodType; labelKey: string }> = [
+    { value: 'credit_card', labelKey: 'billing.paymentMethod.type.creditCard' },
+    { value: 'debit_card', labelKey: 'billing.paymentMethod.type.debitCard' },
+    { value: 'apple_pay', labelKey: 'billing.paymentMethod.type.applePay' },
+    { value: 'google_pay', labelKey: 'billing.paymentMethod.type.googlePay' },
+    { value: 'bank_transfer', labelKey: 'billing.paymentMethod.type.bankTransfer' },
+    { value: 'cash', labelKey: 'billing.paymentMethod.type.cash' },
+    { value: 'other', labelKey: 'billing.paymentMethod.type.other' },
 ];
 
 const quickLinks = [
-    { to: '/upgrade', label: 'Change Plan', icon: 'workspace_premium' },
-    { to: '/profile', label: 'Profile', icon: 'person' },
-    { to: '/notifications', label: 'Notifications', icon: 'notifications' },
+    { to: '/upgrade', labelKey: 'billing.quickLinks.changePlan', icon: 'workspace_premium' },
+    { to: '/profile', labelKey: 'billing.quickLinks.profile', icon: 'person' },
+    { to: '/notifications', labelKey: 'billing.quickLinks.notifications', icon: 'notifications' },
 ];
 
 const humanizePlan = (value: string | null | undefined) => {
-    if (!value) return 'Not configured';
+    if (!value) return null;
     return value.charAt(0).toUpperCase() + value.slice(1);
 };
 
@@ -63,7 +63,7 @@ const buildDisplayName = (form: PaymentMethodFormState) => {
 };
 
 const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
-    const { formatCurrency, formatDate } = useI18n();
+    const { t, formatCurrency, formatDate } = useI18n();
     const { overview, isLoading: isLoadingOverview } = useSubscriptionOverview();
     const { history, isLoading: isLoadingHistory } = useSubscriptionHistory();
     const { paymentMethods, isLoading: isLoadingPaymentMethods } = usePaymentMethods();
@@ -74,7 +74,7 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
 
     const defaultPaymentMethod = overview?.default_payment_method || paymentMethods.find((row) => row.is_default) || null;
     const showCardFields = form.type === 'credit_card' || form.type === 'debit_card';
-    const formatBillingDate = (value: string | null | undefined) => (value ? formatDate(value) : 'Not scheduled');
+    const formatBillingDate = (value: string | null | undefined) => (value ? formatDate(value) : t('billing.date.notScheduled'));
 
     const handleFormChange = <K extends keyof PaymentMethodFormState>(key: K, value: PaymentMethodFormState[K]) => {
         setForm((current) => ({
@@ -97,14 +97,14 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
 
         createPaymentMethod.mutate(payload, {
             onSuccess: () => {
-                setFeedbackMessage('Payment method saved for future billing runs.');
+                setFeedbackMessage(t('billing.paymentMethod.feedback.saved'));
                 setForm({
                     ...initialFormState,
                     is_default: false,
                 });
             },
             onError: () => {
-                setFeedbackMessage('Could not save this payment method. Please check the form and try again.');
+                setFeedbackMessage(t('billing.paymentMethod.feedback.saveFailed'));
             },
         });
     };
@@ -114,9 +114,9 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
             <div className="mx-auto max-w-6xl space-y-8 pb-12">
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                     <div>
-                        <h1 className="text-[26px] font-bold leading-tight text-slate-900">Billing</h1>
+                        <h1 className="text-[26px] font-bold leading-tight text-slate-900">{t('billing.title')}</h1>
                         <p className="mt-1 text-sm text-slate-500">
-                            Review your plan, payment methods, invoice preview, and billing activity from the real React app.
+                            {t('billing.subtitle')}
                         </p>
                     </div>
                     <div className="flex flex-wrap gap-3">
@@ -127,7 +127,7 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                                 className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
                             >
                                 <span className="material-symbols-outlined text-[18px]">{link.icon}</span>
-                                {link.label}
+                                {t(link.labelKey)}
                             </NavLink>
                         ))}
                     </div>
@@ -138,13 +138,13 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
                             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                                 <div>
-                                    <h2 className="text-lg font-bold text-slate-900">Payment Methods</h2>
+                                    <h2 className="text-lg font-bold text-slate-900">{t('billing.paymentMethods.title')}</h2>
                                     <p className="mt-1 text-sm text-slate-500">
-                                        Choose the default method for renewals and keep a fallback ready.
+                                        {t('billing.paymentMethods.subtitle')}
                                     </p>
                                 </div>
                                 <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-slate-600">
-                                    {paymentMethods.length} saved
+                                    {t('billing.paymentMethods.savedCount', { count: paymentMethods.length })}
                                 </span>
                             </div>
 
@@ -158,7 +158,7 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                                         <div className="rounded-2xl bg-slate-900 p-5 text-white">
                                             <div className="flex items-start justify-between gap-4">
                                                 <div>
-                                                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">Default Method</p>
+                                                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">{t('billing.paymentMethods.defaultMethod')}</p>
                                                     <p className="mt-3 text-2xl font-bold">{defaultPaymentMethod.display_name}</p>
                                                     <p className="mt-1 text-sm text-slate-300">
                                                         {humanizePaymentType(defaultPaymentMethod.type)}
@@ -166,17 +166,19 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                                                     </p>
                                                 </div>
                                                 <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-emerald-300">
-                                                    {overview?.autopay_enabled ? 'Autopay On' : 'Manual'}
+                                                    {overview?.autopay_enabled ? t('billing.paymentMethods.autopayOn') : t('billing.paymentMethods.manual')}
                                                 </span>
                                             </div>
                                             <div className="mt-6 flex items-center justify-between text-sm text-slate-300">
-                                                <span>Added {formatBillingDate(defaultPaymentMethod.created_at)}</span>
-                                                <span>{defaultPaymentMethod.last4 ? `•••• ${defaultPaymentMethod.last4}` : 'Stored digitally'}</span>
+                                                <span>{t('billing.paymentMethods.added', { date: formatBillingDate(defaultPaymentMethod.created_at) })}</span>
+                                                <span>
+                                                    {defaultPaymentMethod.last4 ? `•••• ${defaultPaymentMethod.last4}` : t('billing.paymentMethods.storedDigitally')}
+                                                </span>
                                             </div>
                                         </div>
                                     ) : (
                                         <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 text-sm text-slate-600">
-                                            No default payment method yet. Add one below to enable smoother renewals and invoice collection.
+                                            {t('billing.paymentMethods.empty')}
                                         </div>
                                     )}
 
@@ -194,7 +196,7 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                                                             </p>
                                                         </div>
                                                         <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                                                            Added {formatBillingDate(row.created_at)}
+                                                            {t('billing.paymentMethods.added', { date: formatBillingDate(row.created_at) })}
                                                         </span>
                                                     </div>
                                                 ))}
@@ -204,7 +206,7 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                                     <form className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-slate-50 p-5 md:grid-cols-2" onSubmit={handleSubmit}>
                                         <div>
                                             <label className="mb-2 block text-sm font-semibold text-slate-700" htmlFor="payment-type">
-                                                Method Type
+                                                {t('billing.paymentMethod.form.methodType')}
                                             </label>
                                             <select
                                                 id="payment-type"
@@ -214,7 +216,7 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                                             >
                                                 {paymentMethodOptions.map((option) => (
                                                     <option key={option.value} value={option.value}>
-                                                        {option.label}
+                                                        {t(option.labelKey)}
                                                     </option>
                                                 ))}
                                             </select>
@@ -222,14 +224,14 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
 
                                         <div>
                                             <label className="mb-2 block text-sm font-semibold text-slate-700" htmlFor="display-name">
-                                                Display Name
+                                                {t('billing.paymentMethod.form.displayName')}
                                             </label>
                                             <input
                                                 id="display-name"
                                                 type="text"
                                                 value={form.display_name}
                                                 onChange={(event) => handleFormChange('display_name', event.target.value)}
-                                                placeholder="Visa ***4242"
+                                                placeholder={t('billing.paymentMethod.form.displayNamePlaceholder')}
                                                 className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none"
                                             />
                                         </div>
@@ -238,21 +240,21 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                                             <>
                                                 <div>
                                                     <label className="mb-2 block text-sm font-semibold text-slate-700" htmlFor="brand">
-                                                        Brand
+                                                        {t('billing.paymentMethod.form.brand')}
                                                     </label>
                                                     <input
                                                         id="brand"
                                                         type="text"
                                                         value={form.brand}
                                                         onChange={(event) => handleFormChange('brand', event.target.value)}
-                                                        placeholder="Visa"
+                                                        placeholder={t('billing.paymentMethod.form.brandPlaceholder')}
                                                         className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none"
                                                     />
                                                 </div>
 
                                                 <div>
                                                     <label className="mb-2 block text-sm font-semibold text-slate-700" htmlFor="last4">
-                                                        Last 4 Digits
+                                                        {t('billing.paymentMethod.form.last4')}
                                                     </label>
                                                     <input
                                                         id="last4"
@@ -261,7 +263,7 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                                                         maxLength={4}
                                                         value={form.last4}
                                                         onChange={(event) => handleFormChange('last4', event.target.value.replace(/\D/g, '').slice(0, 4))}
-                                                        placeholder="4242"
+                                                        placeholder={t('billing.paymentMethod.form.last4Placeholder')}
                                                         className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary focus:outline-none"
                                                     />
                                                 </div>
@@ -272,15 +274,15 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                                             <input
                                                 type="checkbox"
                                                 checked={form.is_default}
-                                                onChange={(event) => handleFormChange('is_default', event.target.checked)}
-                                                className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary"
-                                            />
-                                            Use as the default method for renewals and upcoming invoices
+                                            onChange={(event) => handleFormChange('is_default', event.target.checked)}
+                                            className="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary"
+                                        />
+                                            {t('billing.paymentMethod.form.useAsDefault')}
                                         </label>
 
                                         <div className="md:col-span-2 flex flex-col gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
                                             <p className="text-sm text-slate-500">
-                                                Demo-safe billing inputs: no card tokenization, just app state and API payload wiring.
+                                                {t('billing.paymentMethod.form.disclaimer')}
                                             </p>
                                             <button
                                                 type="submit"
@@ -288,7 +290,7 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                                                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
                                             >
                                                 <span className="material-symbols-outlined text-[18px]">add_card</span>
-                                                {createPaymentMethod.isPending ? 'Saving...' : 'Add Payment Method'}
+                                                {createPaymentMethod.isPending ? t('billing.paymentMethod.form.saving') : t('billing.paymentMethod.form.addPaymentMethod')}
                                             </button>
                                         </div>
 
@@ -305,13 +307,13 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
                             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                                 <div>
-                                    <h2 className="text-lg font-bold text-slate-900">Billing History</h2>
+                                    <h2 className="text-lg font-bold text-slate-900">{t('billing.history.title')}</h2>
                                     <p className="mt-1 text-sm text-slate-500">
-                                        Subscription activity is shown here until invoice receipts become a dedicated backend model.
+                                        {t('billing.history.subtitle')}
                                     </p>
                                 </div>
                                 <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                                    {history.length} events
+                                    {t('billing.history.eventCount', { count: history.length })}
                                 </span>
                             </div>
 
@@ -324,17 +326,21 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                                     <table className="min-w-full divide-y divide-slate-200 text-left">
                                         <thead className="bg-slate-50">
                                             <tr>
-                                                <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">Date</th>
-                                                <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">Event</th>
-                                                <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">Invoice ID</th>
-                                                <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">Amount</th>
-                                                <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">Status</th>
-                                                <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">Action</th>
+                                                <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">{t('billing.history.table.date')}</th>
+                                                <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">{t('billing.history.table.event')}</th>
+                                                <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">{t('billing.history.table.invoiceId')}</th>
+                                                <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">{t('billing.history.table.amount')}</th>
+                                                <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">{t('billing.history.table.status')}</th>
+                                                <th className="px-4 py-3 text-xs font-bold uppercase tracking-wide text-slate-500">{t('billing.history.table.action')}</th>
                                             </tr>
                                         </thead>
                                         <tbody className="divide-y divide-slate-100 bg-white">
                                             {history.map((event) => {
-                                                const statusLabel = event.amount_paid ? 'Paid' : event.event === 'cancelled' ? 'Cancelled' : 'Tracked';
+                                                const statusLabel = event.amount_paid
+                                                    ? t('billing.history.status.paid')
+                                                    : event.event === 'cancelled'
+                                                        ? t('billing.history.status.cancelled')
+                                                        : t('billing.history.status.tracked');
                                                 const statusClass = event.amount_paid
                                                     ? 'bg-emerald-100 text-emerald-700'
                                                     : event.event === 'cancelled'
@@ -348,10 +354,10 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                                                             <div className="font-semibold text-slate-900">{humanizeEvent(event.event)}</div>
                                                             <div className="text-sm text-slate-500">
                                                                 {event.to_plan}
-                                                                {event.billing_cycle ? ` • ${humanizePlan(event.billing_cycle)}` : ''}
+                                                                {event.billing_cycle ? ` • ${humanizePlan(event.billing_cycle) || event.billing_cycle}` : ''}
                                                             </div>
                                                         </td>
-                                                        <td className="px-4 py-4 text-sm text-slate-500">{event.payment_ref || 'Manual update'}</td>
+                                                        <td className="px-4 py-4 text-sm text-slate-500">{event.payment_ref || t('billing.history.manualUpdate')}</td>
                                                         <td className="px-4 py-4 text-sm font-semibold text-slate-900">
                                                             {formatCurrency(event.amount_paid, event.currency)}
                                                         </td>
@@ -366,7 +372,7 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                                                                 disabled={!event.amount_paid}
                                                                 className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
                                                             >
-                                                                Download receipt
+                                                                {t('billing.history.downloadReceipt')}
                                                             </button>
                                                         </td>
                                                     </tr>
@@ -377,7 +383,7 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                                 </div>
                             ) : (
                                 <div className="mt-6 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 text-sm text-slate-600">
-                                    No billing events yet. Once you upgrade or renew, invoice activity will appear here automatically.
+                                    {t('billing.history.empty')}
                                 </div>
                             )}
                         </section>
@@ -387,9 +393,9 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
                             <div className="flex items-start justify-between gap-4">
                                 <div>
-                                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">Current Plan</p>
+                                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">{t('billing.currentPlan.title')}</p>
                                     <h2 className="mt-2 text-2xl font-bold text-slate-900">
-                                        {isLoadingOverview ? 'Loading plan...' : overview?.plan_label || 'FinPremium Free'}
+                                        {isLoadingOverview ? t('billing.currentPlan.loadingPlan') : overview?.plan_label || t('billing.currentPlan.freeFallback')}
                                     </h2>
                                 </div>
                                 <span className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${
@@ -397,27 +403,27 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                                         ? 'bg-emerald-100 text-emerald-700'
                                         : 'bg-slate-100 text-slate-600'
                                 }`}>
-                                    {overview?.current_plan || 'free'}
+                                    {overview?.current_plan || t('billing.currentPlan.freeBadge')}
                                 </span>
                             </div>
 
                             <dl className="mt-6 space-y-4">
                                 <div className="flex items-center justify-between text-sm">
-                                    <dt className="text-slate-500">Billing cycle</dt>
-                                    <dd className="font-semibold text-slate-900">{humanizePlan(overview?.billing_cycle)}</dd>
+                                    <dt className="text-slate-500">{t('billing.currentPlan.billingCycle')}</dt>
+                                    <dd className="font-semibold text-slate-900">{humanizePlan(overview?.billing_cycle) || t('billing.notConfigured')}</dd>
                                 </div>
                                 <div className="flex items-center justify-between text-sm">
-                                    <dt className="text-slate-500">Renewal date</dt>
+                                    <dt className="text-slate-500">{t('billing.currentPlan.renewalDate')}</dt>
                                     <dd className="font-semibold text-slate-900">{formatBillingDate(overview?.renews_on)}</dd>
                                 </div>
                                 <div className="flex items-center justify-between text-sm">
-                                    <dt className="text-slate-500">Billing email</dt>
-                                    <dd className="font-semibold text-slate-900">{overview?.billing_email || 'Loading...'}</dd>
+                                    <dt className="text-slate-500">{t('billing.currentPlan.billingEmail')}</dt>
+                                    <dd className="font-semibold text-slate-900">{overview?.billing_email || t('common.loading')}</dd>
                                 </div>
                                 <div className="flex items-center justify-between text-sm">
-                                    <dt className="text-slate-500">Autopay</dt>
+                                    <dt className="text-slate-500">{t('billing.currentPlan.autopay')}</dt>
                                     <dd className={`font-semibold ${overview?.autopay_enabled ? 'text-emerald-600' : 'text-slate-900'}`}>
-                                        {overview?.autopay_enabled ? 'Enabled' : 'Not enabled'}
+                                        {overview?.autopay_enabled ? t('billing.currentPlan.autopayEnabled') : t('billing.currentPlan.autopayNotEnabled')}
                                     </dd>
                                 </div>
                             </dl>
@@ -427,41 +433,41 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                                 className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-primary/90"
                             >
                                 <span className="material-symbols-outlined text-[18px]">rocket_launch</span>
-                                Change Plan
+                                {t('billing.currentPlan.changePlan')}
                             </NavLink>
                         </section>
 
                         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">Upcoming Invoice</p>
+                            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">{t('billing.upcomingInvoice.title')}</p>
                             <div className="mt-4 rounded-2xl bg-blue-50 p-4">
                                 <div className="flex items-end justify-between gap-4">
                                     <div>
-                                        <p className="text-sm font-medium text-slate-500">Next total</p>
+                                        <p className="text-sm font-medium text-slate-500">{t('billing.upcomingInvoice.nextTotal')}</p>
                                         <p className="mt-1 text-3xl font-bold text-slate-900">
                                             {formatCurrency(overview?.upcoming_invoice.total, overview?.upcoming_invoice.currency)}
                                         </p>
                                     </div>
                                     <span className="rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary">
-                                        Due {formatBillingDate(overview?.upcoming_invoice.due_date)}
+                                        {t('billing.upcomingInvoice.due', { date: formatBillingDate(overview?.upcoming_invoice.due_date) })}
                                     </span>
                                 </div>
                             </div>
 
                             <dl className="mt-5 space-y-3 text-sm">
                                 <div className="flex items-center justify-between">
-                                    <dt className="text-slate-500">Subtotal</dt>
+                                    <dt className="text-slate-500">{t('billing.upcomingInvoice.subtotal')}</dt>
                                     <dd className="font-semibold text-slate-900">
                                         {formatCurrency(overview?.upcoming_invoice.subtotal, overview?.upcoming_invoice.currency)}
                                     </dd>
                                 </div>
                                 <div className="flex items-center justify-between">
-                                    <dt className="text-slate-500">Tax</dt>
+                                    <dt className="text-slate-500">{t('billing.upcomingInvoice.tax')}</dt>
                                     <dd className="font-semibold text-slate-900">
                                         {formatCurrency(overview?.upcoming_invoice.tax, overview?.upcoming_invoice.currency)}
                                     </dd>
                                 </div>
                                 <div className="flex items-center justify-between border-t border-slate-200 pt-3">
-                                    <dt className="font-semibold text-slate-700">Estimated total</dt>
+                                    <dt className="font-semibold text-slate-700">{t('billing.upcomingInvoice.estimatedTotal')}</dt>
                                     <dd className="text-base font-bold text-slate-900">
                                         {formatCurrency(overview?.upcoming_invoice.total, overview?.upcoming_invoice.currency)}
                                     </dd>
@@ -470,22 +476,22 @@ const BillingPage: React.FC<BillingPageProps> = ({ className = '' }) => {
                         </section>
 
                         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">Help & Trust</p>
+                            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">{t('billing.help.title')}</p>
                             <div className="mt-5 space-y-4 text-sm text-slate-600">
                                 <div className="rounded-xl bg-emerald-50 p-4">
-                                    <p className="font-semibold text-emerald-700">Secure payments</p>
-                                    <p className="mt-1">Billing method changes stay inside your account scope and are reused for recurring invoices only.</p>
+                                    <p className="font-semibold text-emerald-700">{t('billing.help.securePaymentsTitle')}</p>
+                                    <p className="mt-1">{t('billing.help.securePaymentsBody')}</p>
                                 </div>
                                 <div className="rounded-xl bg-slate-50 p-4">
-                                    <p className="font-semibold text-slate-900">Need help with a charge?</p>
-                                    <p className="mt-1">Contact support for receipt questions, refund guidance, or invoice corrections.</p>
+                                    <p className="font-semibold text-slate-900">{t('billing.help.needHelpTitle')}</p>
+                                    <p className="mt-1">{t('billing.help.needHelpBody')}</p>
                                     <a href="mailto:support@finpremium.app" className="mt-3 inline-flex items-center gap-2 font-semibold text-primary hover:underline">
                                         <span className="material-symbols-outlined text-[18px]">mail</span>
                                         support@finpremium.app
                                     </a>
                                 </div>
                                 <div className="rounded-xl border border-dashed border-slate-300 p-4">
-                                    Refunds and plan changes take effect on the next billing boundary unless the support team approves a manual adjustment.
+                                    {t('billing.help.refundsBody')}
                                 </div>
                             </div>
                         </section>

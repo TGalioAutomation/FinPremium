@@ -24,6 +24,7 @@ interface TableTransaction {
     created_by_name?: string | null;
     created_by_email?: string | null;
     amount: number | string;
+    currency?: string | null;
     type?: string;
     status?: string;
     category?: {
@@ -178,7 +179,7 @@ export const FullTransactionsTable: React.FC<FullTransactionsTableProps> = ({ cl
                                                 </div>
                                             </div>
                                             <span className={`text-sm font-bold ${isCredit ? 'text-emerald-600' : 'text-slate-900'}`}>
-                                                {isCredit ? '+' : ''}{formatCurrency(amount)}
+                                                {isCredit ? '+' : ''}{formatCurrency(amount, tx.currency ?? undefined)}
                                             </span>
                                         </div>
                                         <div className="flex items-center justify-between">
@@ -312,7 +313,7 @@ export const FullTransactionsTable: React.FC<FullTransactionsTableProps> = ({ cl
                                                 <TableCell className="px-6 py-4 text-right">
                                                     <div className="group/actions relative flex items-center justify-end gap-3">
                                                         <span className={`text-sm font-bold transition-opacity duration-200 group-hover/actions:opacity-0 ${isCredit ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-white'}`}>
-                                                            {isCredit ? '+' : ''}{formatCurrency(amount)}
+                                                            {isCredit ? '+' : ''}{formatCurrency(amount, tx.currency ?? undefined)}
                                                         </span>
 
                                                         <div className="absolute right-0 flex items-center gap-1 bg-slate-50 pl-2 opacity-0 transition-opacity group-hover/actions:opacity-100 dark:bg-slate-800/50">

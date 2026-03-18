@@ -12,6 +12,7 @@ export interface Category {
 export interface Transaction {
     id: string;
     amount: number | string;
+    currency?: string | null;
     date: string;
     description: string;
     merchant: string;
@@ -53,6 +54,7 @@ export type TrendGroupBy = 'day' | 'month';
 interface RawTransaction {
     id: string;
     amount: number | string;
+    account_currency?: string | null;
     date: string;
     description: string;
     merchant?: string;
@@ -108,6 +110,7 @@ const normalizeTransaction = (raw: RawTransaction): Transaction => {
     return {
         id: raw.id,
         amount: raw.amount,
+        currency: raw.account_currency ?? null,
         date: raw.date,
         description: raw.description,
         merchant,

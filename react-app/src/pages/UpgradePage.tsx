@@ -23,6 +23,7 @@ const UpgradePage: React.FC = () => {
     };
 
     const currentPlan = overview?.current_plan || 'free';
+    const billingCurrency = (overview?.upcoming_invoice?.currency || 'USD').toUpperCase();
     const renewalText = !overview?.renews_on
         ? t('upgrade.noRenewalDate')
         : t('upgrade.renewsOn', { date: formatDate(overview.renews_on) });
@@ -98,7 +99,12 @@ const UpgradePage: React.FC = () => {
                 <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <article className={`rounded-xl border p-6 shadow-sm ${currentPlan === 'free' ? 'border-primary bg-blue-50/40' : 'border-slate-200 bg-white'}`}>
                         <h2 className="text-lg font-bold text-slate-900">{t('upgrade.plan.free')}</h2>
-                        <p className="mt-2 text-3xl font-black text-slate-900">{formatCurrency(0)}</p>
+                        <p className="mt-2 flex items-end gap-2 text-3xl font-black text-slate-900">
+                            <span>{formatCurrency(0, billingCurrency)}</span>
+                            <span className="mb-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-slate-600">
+                                {billingCurrency}
+                            </span>
+                        </p>
                         <p className="text-sm text-slate-500">{t('upgrade.perMonth')}</p>
                         <ul className="mt-5 space-y-2 text-sm text-slate-600">
                             {planFeatures.free.map((feature) => (
@@ -120,7 +126,12 @@ const UpgradePage: React.FC = () => {
 
                     <article className={`rounded-xl border p-6 shadow-sm ${currentPlan === 'premium' && overview?.billing_cycle === 'monthly' ? 'border-primary bg-blue-50/40' : 'border-slate-200 bg-white'}`}>
                         <h2 className="text-lg font-bold text-slate-900">{t('upgrade.plan.premiumMonthly')}</h2>
-                        <p className="mt-2 text-3xl font-black text-slate-900">{formatCurrency(9.99)}</p>
+                        <p className="mt-2 flex items-end gap-2 text-3xl font-black text-slate-900">
+                            <span>{formatCurrency(9.99, billingCurrency)}</span>
+                            <span className="mb-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-slate-600">
+                                {billingCurrency}
+                            </span>
+                        </p>
                         <p className="text-sm text-slate-500">{t('upgrade.perMonth')}</p>
                         <ul className="mt-5 space-y-2 text-sm text-slate-600">
                             {planFeatures.premium.map((feature) => (
@@ -142,7 +153,12 @@ const UpgradePage: React.FC = () => {
 
                     <article className={`rounded-xl border p-6 shadow-sm ${currentPlan === 'premium' && overview?.billing_cycle === 'annual' ? 'border-primary bg-blue-50/40' : 'border-slate-200 bg-white'}`}>
                         <h2 className="text-lg font-bold text-slate-900">{t('upgrade.plan.premiumAnnual')}</h2>
-                        <p className="mt-2 text-3xl font-black text-slate-900">{formatCurrency(99.99)}</p>
+                        <p className="mt-2 flex items-end gap-2 text-3xl font-black text-slate-900">
+                            <span>{formatCurrency(99.99, billingCurrency)}</span>
+                            <span className="mb-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-slate-600">
+                                {billingCurrency}
+                            </span>
+                        </p>
                         <p className="text-sm text-slate-500">{t('upgrade.perYear')}</p>
                         <ul className="mt-5 space-y-2 text-sm text-slate-600">
                             <li className="flex items-center gap-2">

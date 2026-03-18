@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { USER_STORAGE_KEY, clearAuthStorage } from '../../services/api/storage';
+import { USER_STORAGE_KEY, clearAuthStorage, notifyUserProfileUpdated } from '../../services/api/storage';
 import { userService } from '../../services/api/userService';
 import type {
     OnboardingProgress,
@@ -23,6 +23,7 @@ const persistAuthProfile = (profile: UserProfile) => {
         timezone: profile.timezone,
         active_workspace_id: profile.active_workspace_id ?? null,
     }));
+    notifyUserProfileUpdated({ language: profile.language, currency: profile.currency });
 };
 
 export const useMe = () => {

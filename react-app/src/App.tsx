@@ -20,6 +20,7 @@ import NotificationsPage from './pages/NotificationsPage';
 import CategoriesPage from './pages/CategoriesPage';
 import BillingPage from './pages/BillingPage';
 import WorkspacePage from './pages/WorkspacePage';
+import FamilyEventsPage from './pages/FamilyEventsPage';
 
 function App() {
   return (
@@ -47,6 +48,7 @@ function App() {
           <Route path="export" element={<ExportPage />} />
           <Route path="categories" element={<CategoriesPage />} />
           <Route path="workspace" element={<WorkspacePage />} />
+          <Route path="family-events" element={<FamilyEventsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

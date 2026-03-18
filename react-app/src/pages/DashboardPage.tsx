@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { NavLink } from 'react-router-dom';
 import { KPICard } from '../components/KPICard';
 import { SpendingOverview } from '../components/SpendingOverview';
 import { RecentTransactions } from '../components/RecentTransactions';
@@ -6,6 +7,7 @@ import { DashboardCategoryChart } from '../components/DashboardCategoryChart';
 import { DashboardBudgetCard } from '../components/DashboardBudgetCard';
 import { DashboardDebtCard } from '../components/DashboardDebtCard';
 import { DashboardPaymentRadar } from '../components/DashboardPaymentRadar';
+import { DashboardFamilyEventsCard } from '../components/DashboardFamilyEventsCard';
 import { useI18n } from '../contexts/I18nContext';
 import { useMonthlyTrend, useTransactions } from '../hooks/api/useTransactions';
 import { useAccounts } from '../hooks/api/useAccounts';
@@ -21,6 +23,11 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
   const { t, formatCurrency, formatNumber } = useI18n();
   const [activeRange, setActiveRange] = useState<DashboardRange>('month');
   const { accounts, totals, isLoadingTotals: isAccLoading } = useAccounts();
+  const workspaceCurrencies = useMemo(() => {
+    const codes = accounts.map((account) => account.currency).filter(Boolean);
+    return Array.from(new Set(codes)).sort();
+  }, [accounts]);
+  const hasMixedCurrencies = workspaceCurrencies.length > 1;
   const {
     payments: recurringPayments,
     isLoading: isRecurringLoading,
@@ -91,6 +98,28 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
 
   return (
     <main className="flex-1 p-4 sm:p-8 space-y-8 overflow-x-hidden">
+      {hasMixedCurrencies && (
+        <section className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-4 text-amber-900">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex items-start gap-3">
+              <span className="material-symbols-outlined mt-0.5 text-[20px] text-amber-700">warning</span>
+              <div className="min-w-0">
+                <p className="text-sm font-bold">{t('currencyGuard.title')}</p>
+                <p className="mt-1 text-sm text-amber-800">
+                  {t('currencyGuard.body', { currencies: workspaceCurrencies.join(', ') })}
+                </p>
+              </div>
+            </div>
+            <NavLink
+              to="/accounts"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-amber-900 px-4 py-2 text-sm font-bold text-white hover:bg-amber-800"
+            >
+              {t('currencyGuard.cta')}
+            </NavLink>
+          </div>
+        </section>
+      )}
+
       {/* KPI Cards Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <KPICard
@@ -140,9 +169,10 @@ const DashboardPage: React.FC<DashboardPageProps> = () => {
         <DashboardCategoryChart className="lg:col-span-1" activeRange={activeRange} />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <DashboardDebtCard accounts={accounts} totals={totals} />
         <DashboardBudgetCard />
+        <DashboardFamilyEventsCard />
       </div>
 
       {/* Recent Transactions */}

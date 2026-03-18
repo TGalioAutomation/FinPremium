@@ -20,6 +20,7 @@ class TransactionSerializer(serializers.ModelSerializer):
     category_name = serializers.CharField(source='category.name', read_only=True)
     category_color = serializers.CharField(source='category.color', read_only=True)
     account_name = serializers.CharField(source='account.account_name', read_only=True)
+    account_currency = serializers.CharField(source='account.currency', read_only=True)
     created_by_name = serializers.CharField(source='user.full_name', read_only=True)
     created_by_email = serializers.EmailField(source='user.email', read_only=True)
     signed_amount = serializers.DecimalField(

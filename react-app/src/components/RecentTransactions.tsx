@@ -83,7 +83,7 @@ export const RecentTransactions: React.FC<RecentTransactionsProps> = ({ classNam
                                     </div>
                                 </div>
                                 <p className="shrink-0 text-sm font-bold text-slate-900 dark:text-white">
-                                    {formatCurrency(transaction.amount)}
+                                    {formatCurrency(transaction.amount, transaction.currency ?? undefined)}
                                 </p>
                             </div>
                             <div className="mt-3 flex items-center justify-between gap-3">
@@ -166,7 +166,7 @@ export const RecentTransactions: React.FC<RecentTransactionsProps> = ({ classNam
                                         {categoryLabel(transaction)}
                                     </td>
                                     <td className="px-6 py-4 text-sm font-bold text-slate-900 dark:text-white">
-                                        {formatCurrency(transaction.amount)}
+                                        {formatCurrency(transaction.amount, transaction.currency ?? undefined)}
                                     </td>
                                     <td className="px-6 py-4">
                                         <span className={`px-2.5 py-1 text-[11px] font-bold rounded-full uppercase tracking-tight whitespace-nowrap ${(transaction.status || '').toLowerCase() === 'completed'

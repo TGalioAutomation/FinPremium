@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { SummaryStatCard } from '../components/SummaryStatCard';
 import { AccountCard } from '../components/AccountCard';
 import type { AccountCardProps } from '../components/AccountCard';
@@ -115,6 +115,12 @@ const AccountsPage: React.FC<AccountsPageProps> = () => {
                 ? t('accounts.debt.risk.medium')
                 : t('accounts.debt.risk.low');
 
+    const workspaceCurrencies = useMemo(() => {
+        const codes = accounts.map((account) => account.currency).filter(Boolean);
+        return Array.from(new Set(codes)).sort();
+    }, [accounts]);
+    const hasMixedCurrencies = workspaceCurrencies.length > 1;
+
     return (
         <main className="flex-1 overflow-y-auto p-4 sm:p-8">
             <AddAccountModal isOpen={isOpen} onClose={close} onLinkAccount={() => { /* optional: toast or refetch */ }} />
@@ -152,6 +158,20 @@ const AccountsPage: React.FC<AccountsPageProps> = () => {
                         {t('accounts.addAccount')}
                     </button>
                 </div>
+
+                {!isLoadingAccounts && hasMixedCurrencies && (
+                    <section className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-4 text-amber-900">
+                        <div className="flex items-start gap-3">
+                            <span className="material-symbols-outlined mt-0.5 text-[20px] text-amber-700">warning</span>
+                            <div className="min-w-0">
+                                <p className="text-sm font-bold">{t('currencyGuard.title')}</p>
+                                <p className="mt-1 text-sm text-amber-800">
+                                    {t('currencyGuard.body', { currencies: workspaceCurrencies.join(', ') })}
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+                )}
 
                 {/* Summary Stats */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

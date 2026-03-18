@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useI18n } from '../contexts/I18nContext';
 import { useTransactions } from '../hooks/api/useTransactions';
+import type { Transaction } from '../services/api/transactionService';
 
 interface ExpensesTableProps {
     readonly filters?: {
@@ -136,7 +137,7 @@ export const ExpensesTable: React.FC<ExpensesTableProps> = ({ filters, className
                                 </td>
                             </tr>
                         ) : (
-                            transactions.map((item) => (
+                            transactions.map((item: Transaction) => (
                                 <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
                                     <td className="px-6 py-4 text-sm text-slate-600 dark:text-slate-300 whitespace-nowrap">{formatDate(item.date)}</td>
                                     <td className="px-6 py-4">
@@ -163,7 +164,7 @@ export const ExpensesTable: React.FC<ExpensesTableProps> = ({ filters, className
                                         {getStatusBadge(item.status)}
                                     </td>
                                     <td className="px-6 py-4 text-right text-sm font-bold text-slate-900 dark:text-white whitespace-nowrap">
-                                        {formatCurrency(item.amount)}
+                                        {formatCurrency(item.amount, item.currency ?? undefined)}
                                     </td>
                                 </tr>
                             ))

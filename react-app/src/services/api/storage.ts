@@ -2,6 +2,7 @@ export const ACCESS_TOKEN_KEY = 'access_token';
 export const REFRESH_TOKEN_KEY = 'refresh_token';
 export const USER_STORAGE_KEY = 'user';
 export const ACTIVE_WORKSPACE_STORAGE_KEY = 'active_workspace_id';
+export const USER_PROFILE_UPDATED_EVENT = 'finpremium:user-profile-updated';
 
 const LEGACY_ACCESS_TOKEN_KEY = 'accessToken';
 const LEGACY_REFRESH_TOKEN_KEY = 'refreshToken';
@@ -63,4 +64,11 @@ export const clearAuthStorage = () => {
     localStorage.removeItem(LEGACY_REFRESH_TOKEN_KEY);
     localStorage.removeItem(USER_STORAGE_KEY);
     localStorage.removeItem(ACTIVE_WORKSPACE_STORAGE_KEY);
+};
+
+export const notifyUserProfileUpdated = (patch?: { language?: string; currency?: string }) => {
+    if (typeof window === 'undefined') {
+        return;
+    }
+    window.dispatchEvent(new CustomEvent(USER_PROFILE_UPDATED_EVENT, { detail: patch || {} }));
 };

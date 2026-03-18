@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useMemo, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
-import { USER_STORAGE_KEY } from '../services/api/storage';
+import { USER_PROFILE_UPDATED_EVENT, USER_STORAGE_KEY } from '../services/api/storage';
 import { DEFAULT_CURRENCY, getCurrencyFractionDigits, resolveCurrencyCode } from '../lib/currency';
 import {
   APP_LANGUAGE_STORAGE_KEY,
@@ -17,7 +17,9 @@ type TranslationParams = Record<string, string | number | boolean | null | undef
 interface I18nContextType {
   language: Language;
   locale: string;
+  currency: string;
   setLanguage: (language: Language) => void;
+  setCurrency: (currency: string) => void;
   availableLanguages: readonly Language[];
   t: (key: string, params?: TranslationParams) => string;
   formatCurrency: (value: number | string | null | undefined, currency?: string) => string;
@@ -99,6 +101,13 @@ const getInitialLanguage = (): Language => {
   return getBrowserLanguage() || DEFAULT_LANGUAGE;
 };
 
+const getInitialCurrency = (): string => {
+  if (typeof window === 'undefined') {
+    return DEFAULT_CURRENCY;
+  }
+  return getStoredUserCurrency() || DEFAULT_CURRENCY;
+};
+
 const interpolate = (template: string, params?: TranslationParams): string => {
   if (!params) {
     return template;
@@ -128,6 +137,7 @@ const toNumericValue = (value: number | string | null | undefined): number | nul
 
 export const I18nProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(getInitialLanguage);
+  const [currency, setCurrencyState] = useState<string>(getInitialCurrency);
 
   useEffect(() => {
     if (typeof window === 'undefined') {
@@ -142,16 +152,41 @@ export const I18nProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setLanguageState(nextLanguage);
   }, []);
 
+  const setCurrency = useCallback((nextCurrency: string) => {
+    setCurrencyState(resolveCurrencyCode(nextCurrency, DEFAULT_CURRENCY));
+  }, []);
+
   const locale = useMemo(() => getLocaleForLanguage(language), [language]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    const handler = (event: Event) => {
+      const detail = (event as CustomEvent<{ language?: string; currency?: string }>).detail;
+
+      const nextCurrency = resolveCurrencyCode(detail?.currency, getStoredUserCurrency() || currency || DEFAULT_CURRENCY);
+      setCurrencyState((current) => (current === nextCurrency ? current : nextCurrency));
+
+      const resolvedLanguage = resolveLanguageFromValue(detail?.language) || getStoredUserLanguage();
+      if (resolvedLanguage && resolvedLanguage !== language) {
+        setLanguageState(resolvedLanguage);
+      }
+    };
+
+    window.addEventListener(USER_PROFILE_UPDATED_EVENT, handler as EventListener);
+    return () => window.removeEventListener(USER_PROFILE_UPDATED_EVENT, handler as EventListener);
+  }, [currency, language]);
 
   const t = useCallback((key: string, params?: TranslationParams) => {
     const localized = TRANSLATIONS[language][key] ?? TRANSLATIONS.en[key] ?? key;
     return interpolate(localized, params);
   }, [language]);
 
-  const formatCurrency = useCallback((value: number | string | null | undefined, currency?: string) => {
+  const formatCurrency = useCallback((value: number | string | null | undefined, explicitCurrency?: string) => {
     const amount = toNumericValue(value);
-    const resolvedCurrency = resolveCurrencyCode(currency, getStoredUserCurrency() || DEFAULT_CURRENCY);
+    const resolvedCurrency = resolveCurrencyCode(explicitCurrency, currency || DEFAULT_CURRENCY);
     const fractionDigits = getCurrencyFractionDigits(resolvedCurrency);
 
     const options: Intl.NumberFormatOptions = {
@@ -171,7 +206,7 @@ export const I18nProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         currency: DEFAULT_CURRENCY,
       }).format(numericAmount);
     }
-  }, [locale]);
+  }, [currency, locale]);
 
   const formatDate = useCallback((value: Date | string | number | null | undefined, options?: Intl.DateTimeFormatOptions) => {
     if (value === null || value === undefined || value === '') {
@@ -220,14 +255,16 @@ export const I18nProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const contextValue = useMemo<I18nContextType>(() => ({
     language,
     locale,
+    currency,
     setLanguage,
+    setCurrency,
     availableLanguages: SUPPORTED_LANGUAGES,
     t,
     formatCurrency,
     formatDate,
     formatDateTime,
     formatNumber,
-  }), [language, locale, setLanguage, t, formatCurrency, formatDate, formatDateTime, formatNumber]);
+  }), [language, locale, currency, setLanguage, setCurrency, t, formatCurrency, formatDate, formatDateTime, formatNumber]);
 
   return <I18nContext.Provider value={contextValue}>{children}</I18nContext.Provider>;
 };

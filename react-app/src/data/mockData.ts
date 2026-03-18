@@ -753,7 +753,7 @@ export const categoriesTableData = [
  * Sidebar nav — tất cả route đã có trong React app.
  * Khớp với site/public: index, expenses, accounts, reports, settings, transactions,
  * detailed-report, billing, upgrade, profile, notifications, budget, insights, onboarding,
- * recurring, export, categories đều đã có page + route.
+ * recurring, export, categories, family-events đều đã có page + route.
  */
 export const navigationLinks = [
   { label: 'Dashboard', labelKey: 'nav.dashboard', icon: 'dashboard', path: '/' },
@@ -768,6 +768,7 @@ export const secondaryNavigationLinks = [
   { label: 'Transactions', labelKey: 'nav.transactions', icon: 'receipt', path: '/transactions' },
   { label: 'Budget', labelKey: 'nav.budget', icon: 'savings', path: '/budget' },
   { label: 'Insights', labelKey: 'nav.insights', icon: 'insights', path: '/insights' },
+  { label: 'Family Events', labelKey: 'nav.familyEvents', icon: 'celebration', path: '/family-events' },
   { label: 'Workspace', labelKey: 'nav.workspace', icon: 'group', path: '/workspace' },
   { label: 'Billing', labelKey: 'nav.billing', icon: 'credit_card', path: '/billing' },
   { label: 'Notifications', labelKey: 'nav.notifications', icon: 'notifications', path: '/notifications' },

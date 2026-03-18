@@ -2,6 +2,7 @@ import apiClient from './apiClient';
 import {
     clearAuthStorage,
     getRefreshToken,
+    notifyUserProfileUpdated,
     persistAuthTokens,
     USER_STORAGE_KEY,
 } from './storage';
@@ -20,6 +21,8 @@ export interface User {
     email: string;
     full_name: string;
     plan: string;
+    currency?: string;
+    language?: string;
 }
 
 export interface RegisterRequest {
@@ -42,6 +45,7 @@ export const authService = {
             refresh: response.data.refresh,
         });
         localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(response.data.user));
+        notifyUserProfileUpdated({ language: response.data.user?.language, currency: response.data.user?.currency });
 
         return response.data;
     },
@@ -61,6 +65,7 @@ export const authService = {
             refresh: response.data.refresh,
         });
         localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(response.data.user));
+        notifyUserProfileUpdated({ language: response.data.user?.language, currency: response.data.user?.currency });
 
         return response.data;
     },

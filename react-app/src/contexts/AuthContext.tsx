@@ -7,6 +7,7 @@ import {
     getAccessToken,
     getRefreshToken,
     migrateLegacyTokenKeys,
+    notifyUserProfileUpdated,
     persistAuthTokens,
     USER_STORAGE_KEY,
 } from '../services/api/storage';
@@ -60,6 +61,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         } else {
             localStorage.removeItem(ACTIVE_WORKSPACE_STORAGE_KEY);
         }
+        notifyUserProfileUpdated({ language: profile.language, currency: profile.currency });
     };
 
     useEffect(() => {
