@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { useI18n } from '../contexts/I18nContext';
 import useFamilyEvents from '../hooks/useFamilyEvents';
@@ -82,22 +82,7 @@ const FamilyEventsPage: React.FC = () => {
   const { events, createEvent, advanceStatus, toggleChecklistItem, deleteEvent } = useFamilyEvents(activeWorkspaceId);
   const [form, setForm] = useState<FormState>(() => buildInitialForm(user?.full_name));
   const [formError, setFormError] = useState('');
-
-  useEffect(() => {
-    if (!user?.full_name) {
-      return;
-    }
-
-    setForm((current) => {
-      if (current.host_name.trim()) {
-        return current;
-      }
-      return {
-        ...current,
-        host_name: user.full_name,
-      };
-    });
-  }, [user?.full_name]);
+  const resolvedHostName = form.host_name.trim() || user?.full_name?.trim() || '';
 
   const activeMembership =
     memberships.find((membership) => membership.workspace.id === activeWorkspaceId)
@@ -166,7 +151,7 @@ const FamilyEventsPage: React.FC = () => {
       return;
     }
 
-    if (!form.host_name.trim()) {
+    if (!resolvedHostName) {
       setFormError(t('familyEvents.form.errors.hostRequired'));
       return;
     }
@@ -177,12 +162,12 @@ const FamilyEventsPage: React.FC = () => {
       date: form.date,
       location: form.location,
       budget: form.budget,
-      host_name: form.host_name,
+      host_name: resolvedHostName,
       attendee_names: parseAttendees(form.attendees),
       notes: form.notes,
     });
 
-    setForm(buildInitialForm(form.host_name));
+    setForm(buildInitialForm(resolvedHostName));
   };
 
   const handleDelete = (eventId: string) => {
@@ -347,6 +332,7 @@ const FamilyEventsPage: React.FC = () => {
                       type="text"
                       value={form.host_name}
                       onChange={(event) => handleFieldChange('host_name', event.target.value)}
+                      placeholder={user?.full_name || ''}
                       className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition-colors focus:border-primary dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                     />
                   </div>
