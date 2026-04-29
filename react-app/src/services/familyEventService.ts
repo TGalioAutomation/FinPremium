@@ -1,3 +1,5 @@
+import apiClient from './api/apiClient';
+
 export type FamilyEventStatus = 'planning' | 'booking' | 'ready' | 'completed';
 
 export type FamilyEventType =
@@ -28,7 +30,7 @@ export interface FamilyEvent {
   status: FamilyEventStatus;
   date: string;
   location: string;
-  budget: number;
+  budget: number | string;
   host_name: string;
   attendee_names: string[];
   notes: string;
@@ -48,51 +50,11 @@ export interface CreateFamilyEventPayload {
   notes?: string;
 }
 
-const STORAGE_KEY_PREFIX = 'family_events';
-const FALLBACK_SCOPE = 'personal';
-
-const resolveWorkspaceScope = (workspaceId?: string | null) => {
-  return workspaceId || FALLBACK_SCOPE;
-};
-
-export const getFamilyEventStorageKey = (workspaceId?: string | null) => {
-  return `${STORAGE_KEY_PREFIX}:${resolveWorkspaceScope(workspaceId)}`;
-};
-
-const buildId = () => {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-    return crypto.randomUUID();
-  }
-  return `family-event-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-};
-
-const buildDefaultChecklist = (): FamilyEventChecklistItem[] => {
-  return [
-    { id: buildId(), key: 'guest_list', done: false },
-    { id: buildId(), key: 'budget', done: false },
-    { id: buildId(), key: 'venue', done: false },
-    { id: buildId(), key: 'food', done: false },
-    { id: buildId(), key: 'reminders', done: false },
-  ];
-};
-
-const normalizeMoney = (value?: number | string) => {
-  if (typeof value === 'number') {
-    return Number.isFinite(value) ? value : 0;
-  }
-
-  const parsed = Number(value || 0);
-  return Number.isFinite(parsed) ? parsed : 0;
-};
-
-const normalizeAttendees = (value?: string[]) => {
-  return Array.from(
-    new Set(
-      (value || [])
-        .map((item) => item.trim())
-        .filter(Boolean),
-    ),
-  );
+const nextStatusByStatus: Record<FamilyEventStatus, FamilyEventStatus> = {
+  planning: 'booking',
+  booking: 'ready',
+  ready: 'completed',
+  completed: 'completed',
 };
 
 const sortEvents = (events: FamilyEvent[]) => {
@@ -103,114 +65,38 @@ const sortEvents = (events: FamilyEvent[]) => {
   });
 };
 
-const readEvents = (workspaceId?: string | null): FamilyEvent[] => {
-  if (typeof window === 'undefined') {
-    return [];
-  }
-
-  const raw = window.localStorage.getItem(getFamilyEventStorageKey(workspaceId));
-  if (!raw) {
-    return [];
-  }
-
-  try {
-    const parsed = JSON.parse(raw) as FamilyEvent[];
-    if (!Array.isArray(parsed)) {
-      return [];
-    }
-    return sortEvents(parsed);
-  } catch {
-    return [];
-  }
-};
-
-const writeEvents = (workspaceId: string | null | undefined, events: FamilyEvent[]) => {
-  if (typeof window === 'undefined') {
-    return [];
-  }
-
-  const nextEvents = sortEvents(events);
-  window.localStorage.setItem(getFamilyEventStorageKey(workspaceId), JSON.stringify(nextEvents));
-  return nextEvents;
-};
-
-const getNextStatus = (status: FamilyEventStatus): FamilyEventStatus => {
-  if (status === 'planning') return 'booking';
-  if (status === 'booking') return 'ready';
-  return 'completed';
-};
-
 export const familyEventService = {
-  list(workspaceId?: string | null) {
-    return readEvents(workspaceId);
+  async list() {
+    const response = await apiClient.get<FamilyEvent[]>('/family-events/');
+    return sortEvents(response.data);
   },
 
-  create(workspaceId: string | null | undefined, payload: CreateFamilyEventPayload) {
-    const now = new Date().toISOString();
-    const nextEvent: FamilyEvent = {
-      id: buildId(),
-      title: payload.title.trim(),
-      event_type: payload.event_type,
-      status: 'planning',
-      date: payload.date,
-      location: (payload.location || '').trim(),
-      budget: normalizeMoney(payload.budget),
-      host_name: payload.host_name.trim(),
-      attendee_names: normalizeAttendees(payload.attendee_names),
-      notes: (payload.notes || '').trim(),
-      checklist: buildDefaultChecklist(),
-      created_at: now,
-      updated_at: now,
-    };
-
-    const current = readEvents(workspaceId);
-    return writeEvents(workspaceId, [...current, nextEvent]);
+  async create(payload: CreateFamilyEventPayload) {
+    const response = await apiClient.post<FamilyEvent>('/family-events/', payload);
+    return response.data;
   },
 
-  advanceStatus(workspaceId: string | null | undefined, eventId: string) {
-    const current = readEvents(workspaceId);
-    return writeEvents(
-      workspaceId,
-      current.map((event) =>
-        event.id === eventId
-          ? {
-              ...event,
-              status: getNextStatus(event.status),
-              updated_at: new Date().toISOString(),
-            }
-          : event,
-      ),
+  async advanceStatus(event: FamilyEvent) {
+    const response = await apiClient.patch<FamilyEvent>(`/family-events/${event.id}/status/`, {
+      status: nextStatusByStatus[event.status],
+    });
+    return response.data;
+  },
+
+  async toggleChecklistItem(event: FamilyEvent, itemId: string) {
+    const item = event.checklist.find((checklistItem) => checklistItem.id === itemId);
+    if (!item) {
+      throw new Error('Checklist item not found.');
+    }
+
+    const response = await apiClient.patch<FamilyEventChecklistItem>(
+      `/family-events/${event.id}/checklist/${itemId}/`,
+      { done: !item.done },
     );
+    return response.data;
   },
 
-  toggleChecklistItem(workspaceId: string | null | undefined, eventId: string, itemId: string) {
-    const current = readEvents(workspaceId);
-    return writeEvents(
-      workspaceId,
-      current.map((event) =>
-        event.id === eventId
-          ? {
-              ...event,
-              checklist: event.checklist.map((item) =>
-                item.id === itemId
-                  ? {
-                      ...item,
-                      done: !item.done,
-                    }
-                  : item,
-              ),
-              updated_at: new Date().toISOString(),
-            }
-          : event,
-      ),
-    );
-  },
-
-  remove(workspaceId: string | null | undefined, eventId: string) {
-    const current = readEvents(workspaceId);
-    return writeEvents(
-      workspaceId,
-      current.filter((event) => event.id !== eventId),
-    );
+  async remove(eventId: string) {
+    await apiClient.delete(`/family-events/${eventId}/`);
   },
 };

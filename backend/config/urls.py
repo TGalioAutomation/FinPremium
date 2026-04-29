@@ -17,6 +17,7 @@ urlpatterns = [
     path('api/v1/notifications/', include('apps.notifications.urls')),
     path('api/v1/insights/', include('apps.insights.urls')),
     path('api/v1/exports/', include('apps.exports.urls')),
+    path('api/v1/family-events/', include('apps.family_events.urls')),
 
     # OpenAPI docs
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
