@@ -156,6 +156,18 @@ const FamilyEventsPage: React.FC = () => {
       return;
     }
 
+    createEvent({
+      title: form.title,
+      event_type: form.event_type,
+      date: form.date,
+      location: form.location,
+      budget: form.budget,
+      host_name: resolvedHostName,
+      attendee_names: parseAttendees(form.attendees),
+      notes: form.notes,
+    });
+
+    setForm(buildInitialForm(resolvedHostName));
     try {
       await createEvent({
         title: form.title,
@@ -356,6 +368,7 @@ const FamilyEventsPage: React.FC = () => {
                       type="text"
                       value={form.host_name}
                       onChange={(event) => handleFieldChange('host_name', event.target.value)}
+                      placeholder={user?.full_name || ''}
                       className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition-colors focus:border-primary dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                     />
                   </div>

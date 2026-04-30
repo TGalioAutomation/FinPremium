@@ -11,28 +11,31 @@ const PORT = process.env.E2E_PORT || '5173';
 const START_SERVER = process.env.E2E_START_SERVER !== 'false';
 const SERVER_TIMEOUT_MS = Number(process.env.E2E_SERVER_TIMEOUT_MS || 60000);
 const WAIT_AFTER_NAV_MS = Number(process.env.E2E_WAIT_AFTER_NAV_MS || 1200);
+const SMOKE_TIMEOUT_MS = Number(process.env.E2E_SMOKE_TIMEOUT_MS || 5000);
 const VERBOSE_SERVER_LOG = process.env.E2E_VERBOSE === 'true';
 
 const ROUTES = [
-  { path: '/login', name: 'login', protected: false },
-  { path: '/register', name: 'register', protected: false },
-  { path: '/', name: 'dashboard', protected: true },
-  { path: '/expenses', name: 'expenses', protected: true },
-  { path: '/accounts', name: 'accounts', protected: true },
-  { path: '/reports', name: 'reports', protected: true },
-  { path: '/settings', name: 'settings', protected: true },
-  { path: '/transactions', name: 'transactions', protected: true },
-  { path: '/budget', name: 'budget', protected: true },
-  { path: '/insights', name: 'insights', protected: true },
-  { path: '/notifications', name: 'notifications', protected: true },
-  { path: '/recurring', name: 'recurring', protected: true },
-  { path: '/export', name: 'export', protected: true },
-  { path: '/categories', name: 'categories', protected: true },
-  { path: '/detailed-report', name: 'detailed-report', protected: true },
-  { path: '/upgrade', name: 'upgrade', protected: true },
-  { path: '/profile', name: 'profile', protected: true },
-  { path: '/onboarding', name: 'onboarding', protected: true },
-  { path: '/workspace', name: 'workspace', protected: true },
+  { path: '/login', name: 'login', protected: false, smoke: 'login' },
+  { path: '/register', name: 'register', protected: false, smoke: 'register' },
+  { path: '/', name: 'dashboard', protected: true, smoke: 'dashboard' },
+  { path: '/expenses', name: 'expenses', protected: true, smoke: 'expenses' },
+  { path: '/accounts', name: 'accounts', protected: true, smoke: 'accounts' },
+  { path: '/reports', name: 'reports', protected: true, smoke: 'reports' },
+  { path: '/settings', name: 'settings', protected: true, smoke: 'settings' },
+  { path: '/upgrade', name: 'upgrade', protected: true, smoke: 'upgrade' },
+  { path: '/billing', name: 'billing', protected: true, smoke: 'billing' },
+  { path: '/profile', name: 'profile', protected: true, smoke: 'profile' },
+  { path: '/transactions', name: 'transactions', protected: true, smoke: 'transactions' },
+  { path: '/budget', name: 'budget', protected: true, smoke: 'budget' },
+  { path: '/insights', name: 'insights', protected: true, smoke: 'insights' },
+  { path: '/notifications', name: 'notifications', protected: true, smoke: 'notifications' },
+  { path: '/recurring', name: 'recurring', protected: true, smoke: 'recurring' },
+  { path: '/export', name: 'export', protected: true, smoke: 'export' },
+  { path: '/categories', name: 'categories', protected: true, smoke: 'categories' },
+  { path: '/detailed-report', name: 'detailed-report', protected: true, smoke: 'detailed-report' },
+  { path: '/onboarding', name: 'onboarding', protected: true, smoke: 'onboarding' },
+  { path: '/workspace', name: 'workspace', protected: true, smoke: 'workspace' },
+  { path: '/family-events', name: 'family-events', protected: true, smoke: 'family-events' },
 ];
 
 const DEVICES = [
@@ -87,6 +90,7 @@ function spawnDevServer() {
       VITE_USE_MOCK_API: process.env.VITE_USE_MOCK_API || 'true',
     },
     stdio: ['ignore', 'pipe', 'pipe'],
+    detached: process.platform !== 'win32',
   });
 
   if (VERBOSE_SERVER_LOG) {
@@ -106,11 +110,27 @@ async function stopServer(child) {
     child.once('exit', resolve);
   });
 
-  child.kill('SIGTERM');
+  if (process.platform === 'win32') {
+    child.kill('SIGTERM');
+  } else {
+    try {
+      process.kill(-child.pid, 'SIGTERM');
+    } catch {
+      child.kill('SIGTERM');
+    }
+  }
   await Promise.race([exited, delay(3000)]);
 
   if (child.exitCode === null) {
-    child.kill('SIGKILL');
+    if (process.platform === 'win32') {
+      child.kill('SIGKILL');
+    } else {
+      try {
+        process.kill(-child.pid, 'SIGKILL');
+      } catch {
+        child.kill('SIGKILL');
+      }
+    }
   }
 }
 
@@ -119,16 +139,130 @@ async function seedAuthenticatedSession(page) {
   await page.evaluate(() => {
     localStorage.setItem('access_token', 'mock-access-token');
     localStorage.setItem('refresh_token', 'mock-refresh-token');
+    localStorage.setItem('app_language', 'en');
+    localStorage.setItem('active_workspace_id', 'mock-workspace-1');
     localStorage.setItem(
       'user',
       JSON.stringify({
         id: 'mock-u1',
         email: 'test@example.com',
         full_name: 'Alex Rivera',
-        plan: 'free',
+        plan: 'premium',
+        active_workspace_id: 'mock-workspace-1',
       }),
     );
   });
+}
+
+function normalizeErrorMessage(error) {
+  return String(error?.message || error);
+}
+
+async function assertVisible(locator, label) {
+  await locator.first().waitFor({ state: 'visible', timeout: SMOKE_TIMEOUT_MS });
+  return label;
+}
+
+async function assertUrlIncludes(page, fragment, label) {
+  await page.waitForURL((url) => url.pathname.includes(fragment), { timeout: SMOKE_TIMEOUT_MS });
+  return label;
+}
+
+async function selectVisibleOption(page, value, label) {
+  const select = page.locator(`select:has(option[value="${value}"])`).first();
+  await select.waitFor({ state: 'visible', timeout: SMOKE_TIMEOUT_MS });
+  await select.selectOption(value);
+  return label;
+}
+
+async function clickButton(page, name, label = `Click ${name}`) {
+  const button = page.getByRole('button', { name }).first();
+  await button.waitFor({ state: 'visible', timeout: SMOKE_TIMEOUT_MS });
+  await button.click();
+  return label;
+}
+
+async function clickLink(page, name, label = `Click ${name}`) {
+  const link = page.getByRole('link', { name }).first();
+  await link.waitFor({ state: 'visible', timeout: SMOKE_TIMEOUT_MS });
+  await link.click();
+  return label;
+}
+
+async function smokeLogin(page) {
+  await page.locator('#email').fill('test@example.com');
+  await page.locator('#password').fill('password123');
+  await clickButton(page, /sign in|log in/i, 'Submit login form');
+  return assertUrlIncludes(page, '/', 'Login redirects to dashboard');
+}
+
+async function smokeRegister(page) {
+  await page.locator('#full_name').fill('Automation User');
+  await page.locator('#email').fill(`automation-${Date.now()}@example.com`);
+  await page.locator('#password').fill('password123');
+  await page.locator('#password_confirm').fill('password123');
+  await clickButton(page, /create account|sign up|register/i, 'Submit registration form');
+  return assertUrlIncludes(page, '/', 'Registration redirects to dashboard');
+}
+
+async function smokeModal(page, buttonName, label) {
+  await clickButton(page, buttonName, label);
+  await assertVisible(page.locator('[role="dialog"]'), `${label} opens modal`);
+  return `${label} opens modal`;
+}
+
+async function smokeRoute(page, route) {
+  switch (route.smoke) {
+    case 'login':
+      return smokeLogin(page);
+    case 'register':
+      return smokeRegister(page);
+    case 'dashboard':
+      return assertVisible(page.getByText(/total balance/i), 'Dashboard KPI renders');
+    case 'expenses':
+      return smokeModal(page, /add new expense|add expense/i, 'Open add expense');
+    case 'accounts':
+      return smokeModal(page, /add account/i, 'Open add account');
+    case 'reports':
+      await selectVisibleOption(page, 'last_3_months', 'Reports range selector updates');
+      return assertVisible(page.getByText(/last 3 months/i), 'Reports range selector updates');
+    case 'settings':
+      return clickLink(page, /manage billing/i, 'Settings billing link is actionable');
+    case 'upgrade':
+      await clickLink(page, /manage billing/i, 'Open billing from upgrade');
+      return assertUrlIncludes(page, '/billing', 'Upgrade navigates to billing');
+    case 'billing':
+      await page.getByLabel(/last 4 digits/i).fill('4243');
+      return clickButton(page, /add payment method/i, 'Submit billing payment method');
+    case 'profile':
+      await page.getByLabel(/full name/i).fill('Alex Rivera');
+      return clickButton(page, /save changes/i, 'Submit profile form');
+    case 'transactions':
+      return smokeModal(page, /add transaction/i, 'Open add transaction');
+    case 'budget':
+      return smokeModal(page, /add category/i, 'Open add budget');
+    case 'insights':
+      return clickButton(page, /generate insights/i, 'Request insight generation');
+    case 'notifications':
+      return clickButton(page, /mark all as read/i, 'Mark notifications read');
+    case 'recurring':
+      return smokeModal(page, /add subscription/i, 'Open add recurring');
+    case 'export':
+      return clickButton(page, /generate/i, 'Request export generation');
+    case 'categories':
+      return smokeModal(page, /add category/i, 'Open add category');
+    case 'detailed-report':
+      await selectVisibleOption(page, 'last_30_days', 'Detailed report range selector updates');
+      return assertVisible(page.getByText(/last 30 days/i), 'Detailed report range selector updates');
+    case 'onboarding':
+      return clickButton(page, /continue|go to dashboard/i, 'Advance onboarding step');
+    case 'workspace':
+      return clickButton(page, /^create$/i, 'Validate workspace create CTA');
+    case 'family-events':
+      return clickButton(page, /add event/i, 'Validate family event form CTA');
+    default:
+      return assertVisible(page.locator('main'), 'Route main content renders');
+  }
 }
 
 function buildIssueList(entry) {
@@ -152,6 +286,10 @@ function buildIssueList(entry) {
 
   if (entry.horizontalOverflowPx > 0) {
     issues.push(`horizontal overflow detected: ${entry.horizontalOverflowPx}px`);
+  }
+
+  for (const failure of entry.smokeFailures) {
+    issues.push(`smoke: ${failure.name} -> ${failure.error}`);
   }
 
   return issues;
@@ -181,6 +319,8 @@ async function runAudit(runDir) {
             requestFailures: [],
             horizontalOverflowPx: 0,
             screenshotPath: '',
+            smokeChecks: [],
+            smokeFailures: [],
             issues: [],
           };
 
@@ -224,6 +364,18 @@ async function runAudit(runDir) {
             const screenshotPath = path.join(runDir, 'screenshots', screenshotName);
             await page.screenshot({ path: screenshotPath, fullPage: true });
             entry.screenshotPath = screenshotPath;
+
+            if (route.smoke) {
+              try {
+                const label = await smokeRoute(page, route);
+                entry.smokeChecks.push({ name: label, status: 'passed' });
+              } catch (error) {
+                entry.smokeFailures.push({
+                  name: route.smoke,
+                  error: normalizeErrorMessage(error),
+                });
+              }
+            }
 
             entry.issues = buildIssueList(entry);
             entry.status = entry.issues.length > 0 ? 'failed' : 'passed';
