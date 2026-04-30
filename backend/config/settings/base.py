@@ -37,6 +37,7 @@ LOCAL_APPS = [
     'apps.notifications',
     'apps.insights',
     'apps.exports',
+    'apps.family_events',
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
