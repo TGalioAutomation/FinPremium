@@ -91,6 +91,29 @@ type MockSubscriptionHistoryEvent = {
     payment_ref: string;
     created_at: string;
 };
+type MockFamilyEventStatus = 'planning' | 'booking' | 'ready' | 'completed';
+type MockFamilyEventType = 'birthday' | 'anniversary' | 'trip' | 'gathering' | 'school' | 'other';
+type MockFamilyEventChecklistKey = 'guest_list' | 'budget' | 'venue' | 'food' | 'reminders';
+type MockFamilyEventChecklistItem = {
+    id: string;
+    key: MockFamilyEventChecklistKey;
+    done: boolean;
+};
+type MockFamilyEvent = {
+    id: string;
+    title: string;
+    event_type: MockFamilyEventType;
+    status: MockFamilyEventStatus;
+    date: string;
+    location: string;
+    budget: number;
+    host_name: string;
+    attendee_names: string[];
+    notes: string;
+    checklist: MockFamilyEventChecklistItem[];
+    created_at: string;
+    updated_at: string;
+};
 
 const parseMoney = (value: string) => {
     const normalized = value.replace(/[^0-9.-]+/g, '');
@@ -293,6 +316,53 @@ const resolveRecurringDueDate = (index: number) => {
     dueDate.setDate(dueDate.getDate() + (recurringDueOffsets[index] ?? index + 8));
     return dueDate.toISOString().slice(0, 10);
 };
+
+const familyEventChecklistKeys: MockFamilyEventChecklistKey[] = [
+    'guest_list',
+    'budget',
+    'venue',
+    'food',
+    'reminders',
+];
+
+const normalizeFamilyEventStatus = (status?: string): MockFamilyEventStatus => {
+    if (status === 'booking' || status === 'ready' || status === 'completed') return status;
+    return 'planning';
+};
+
+const normalizeFamilyEventType = (eventType?: string): MockFamilyEventType => {
+    if (
+        eventType === 'birthday'
+        || eventType === 'anniversary'
+        || eventType === 'trip'
+        || eventType === 'gathering'
+        || eventType === 'school'
+        || eventType === 'other'
+    ) {
+        return eventType;
+    }
+    return 'birthday';
+};
+
+const normalizeFamilyEventAttendees = (value?: unknown) => {
+    if (!Array.isArray(value)) return [];
+
+    return Array.from(
+        new Set(
+            value
+                .filter((item): item is string => typeof item === 'string')
+                .map((item) => item.trim())
+                .filter(Boolean),
+        ),
+    );
+};
+
+const buildFamilyEventChecklist = (eventId: string): MockFamilyEventChecklistItem[] =>
+    familyEventChecklistKeys.map((key, index) => ({
+        id: `${eventId}-check-${index + 1}`,
+        key,
+        done: false,
+    }));
 
 const getRecurringMonthlyMultiplier = (frequency?: string) => {
     switch (frequency) {
@@ -582,6 +652,8 @@ let mockRecurring: MockRecurring[] = activeSubscriptionsData.map((row, index) =>
     updated_at: new Date().toISOString(),
 }));
 
+let mockFamilyEvents: MockFamilyEvent[] = [];
+
 let mockExports: MockExport[] = exportHistoryData.map((row, index) => ({
     id: row.id || `export-${index + 1}`,
     format: row.format.toLowerCase() === 'excel' ? 'xlsx' : row.format.toLowerCase(),
@@ -676,6 +748,7 @@ export const initMockApi = (axiosInstance: AxiosInstance) => {
         mockBillingCycle = null;
         mockPaymentMethods = [];
         mockSubscriptionHistory = [];
+        mockFamilyEvents = [];
         mockOnboardingProgress = {
             current_step: 1,
             completed_at: null,
@@ -1599,6 +1672,110 @@ export const initMockApi = (axiosInstance: AxiosInstance) => {
         const before = mockRecurring.length;
         mockRecurring = mockRecurring.filter((row) => row.id !== recurringId);
         if (mockRecurring.length === before) return [404, { detail: 'Recurring payment not found' }];
+        return [204];
+    });
+
+    mock.onGet('/family-events/').reply(() => [200, [...mockFamilyEvents].sort((left, right) =>
+        new Date(left.date).getTime() - new Date(right.date).getTime()
+    )]);
+    mock.onPost('/family-events/').reply((config) => {
+        const payload = JSON.parse(config.data || '{}') as {
+            title?: string;
+            event_type?: string;
+            date?: string;
+            location?: string;
+            budget?: string | number;
+            host_name?: string;
+            attendee_names?: unknown;
+            notes?: string;
+        };
+        const now = new Date().toISOString();
+        const eventId = `family-event-${mockFamilyEvents.length + 1}`;
+        const created: MockFamilyEvent = {
+            id: eventId,
+            title: (payload.title || 'Family event').trim(),
+            event_type: normalizeFamilyEventType(payload.event_type),
+            status: 'planning',
+            date: payload.date || new Date().toISOString().slice(0, 10),
+            location: (payload.location || '').trim(),
+            budget: toNumber(payload.budget, 0),
+            host_name: (payload.host_name || mockCurrentUser.full_name).trim(),
+            attendee_names: normalizeFamilyEventAttendees(payload.attendee_names),
+            notes: (payload.notes || '').trim(),
+            checklist: buildFamilyEventChecklist(eventId),
+            created_at: now,
+            updated_at: now,
+        };
+
+        mockFamilyEvents = [...mockFamilyEvents, created];
+        return [201, created];
+    });
+    mock.onPatch(/\/family-events\/[^/]+\/$/).reply((config) => {
+        const eventId = extractResourceId(config.url);
+        const payload = JSON.parse(config.data || '{}') as Partial<MockFamilyEvent>;
+        const index = mockFamilyEvents.findIndex((row) => row.id === eventId);
+        if (index < 0) return [404, { detail: 'Family event not found' }];
+
+        const updated: MockFamilyEvent = {
+            ...mockFamilyEvents[index],
+            ...(typeof payload.title === 'string' ? { title: payload.title.trim() } : {}),
+            ...(typeof payload.event_type === 'string' ? { event_type: normalizeFamilyEventType(payload.event_type) } : {}),
+            ...(typeof payload.status === 'string' ? { status: normalizeFamilyEventStatus(payload.status) } : {}),
+            ...(typeof payload.date === 'string' ? { date: payload.date } : {}),
+            ...(typeof payload.location === 'string' ? { location: payload.location.trim() } : {}),
+            ...(typeof payload.budget !== 'undefined' ? { budget: toNumber(payload.budget, 0) } : {}),
+            ...(typeof payload.host_name === 'string' ? { host_name: payload.host_name.trim() } : {}),
+            ...(typeof payload.attendee_names !== 'undefined' ? { attendee_names: normalizeFamilyEventAttendees(payload.attendee_names) } : {}),
+            ...(typeof payload.notes === 'string' ? { notes: payload.notes.trim() } : {}),
+            updated_at: new Date().toISOString(),
+        };
+        mockFamilyEvents[index] = updated;
+        return [200, updated];
+    });
+    mock.onPatch(/\/family-events\/[^/]+\/status\/$/).reply((config) => {
+        const eventId = extractResourceId(config.url, 'status');
+        const payload = JSON.parse(config.data || '{}') as { status?: string };
+        const index = mockFamilyEvents.findIndex((row) => row.id === eventId);
+        if (index < 0) return [404, { detail: 'Family event not found' }];
+
+        const updated = {
+            ...mockFamilyEvents[index],
+            status: normalizeFamilyEventStatus(payload.status),
+            updated_at: new Date().toISOString(),
+        };
+        mockFamilyEvents[index] = updated;
+        return [200, updated];
+    });
+    mock.onPatch(/\/family-events\/[^/]+\/checklist\/[^/]+\/$/).reply((config) => {
+        const segments = config.url?.split('/').filter(Boolean) || [];
+        const eventId = segments[1] || '';
+        const itemId = segments[3] || '';
+        const payload = JSON.parse(config.data || '{}') as { done?: boolean };
+        const eventIndex = mockFamilyEvents.findIndex((row) => row.id === eventId);
+        if (eventIndex < 0) return [404, { detail: 'Family event not found' }];
+
+        const checklistIndex = mockFamilyEvents[eventIndex].checklist.findIndex((row) => row.id === itemId);
+        if (checklistIndex < 0) return [404, { detail: 'Checklist item not found' }];
+
+        const updatedItem = {
+            ...mockFamilyEvents[eventIndex].checklist[checklistIndex],
+            done: Boolean(payload.done),
+        };
+        const updatedEvent = {
+            ...mockFamilyEvents[eventIndex],
+            checklist: mockFamilyEvents[eventIndex].checklist.map((item) =>
+                item.id === itemId ? updatedItem : item
+            ),
+            updated_at: new Date().toISOString(),
+        };
+        mockFamilyEvents[eventIndex] = updatedEvent;
+        return [200, updatedItem];
+    });
+    mock.onDelete(/\/family-events\/[^/]+\/$/).reply((config) => {
+        const eventId = extractResourceId(config.url);
+        const before = mockFamilyEvents.length;
+        mockFamilyEvents = mockFamilyEvents.filter((row) => row.id !== eventId);
+        if (mockFamilyEvents.length === before) return [404, { detail: 'Family event not found' }];
         return [204];
     });
 

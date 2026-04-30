@@ -79,7 +79,7 @@ const FamilyEventsPage: React.FC = () => {
   const activeWorkspaceId = getActiveWorkspaceId();
   const { memberships } = useWorkspaces();
   const { members } = useWorkspaceMembers(activeWorkspaceId || undefined);
-  const { events, createEvent, advanceStatus, toggleChecklistItem, deleteEvent } = useFamilyEvents(activeWorkspaceId);
+  const { events, isLoading, isError, isMutating, createEvent, advanceStatus, toggleChecklistItem, deleteEvent } = useFamilyEvents(activeWorkspaceId);
   const [form, setForm] = useState<FormState>(() => buildInitialForm(user?.full_name));
   const [formError, setFormError] = useState('');
   const resolvedHostName = form.host_name.trim() || user?.full_name?.trim() || '';
@@ -137,7 +137,7 @@ const FamilyEventsPage: React.FC = () => {
     handleFieldChange('attendees', [...attendees, name].join(', '));
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setFormError('');
 
@@ -168,14 +168,50 @@ const FamilyEventsPage: React.FC = () => {
     });
 
     setForm(buildInitialForm(resolvedHostName));
+    try {
+      await createEvent({
+        title: form.title,
+        event_type: form.event_type,
+        date: form.date,
+        location: form.location,
+        budget: form.budget,
+        host_name: resolvedHostName,
+        attendee_names: parseAttendees(form.attendees),
+        notes: form.notes,
+      });
+
+      setForm(buildInitialForm(resolvedHostName));
+    } catch {
+      setFormError(t('familyEvents.form.errors.createFailed'));
+    }
   };
 
-  const handleDelete = (eventId: string) => {
+  const handleDelete = async (eventId: string) => {
     if (!window.confirm(t('familyEvents.deleteConfirm'))) {
       return;
     }
 
-    deleteEvent(eventId);
+    try {
+      await deleteEvent(eventId);
+    } catch {
+      setFormError(t('familyEvents.form.errors.deleteFailed'));
+    }
+  };
+
+  const handleAdvanceStatus = async (familyEvent: FamilyEvent) => {
+    try {
+      await advanceStatus(familyEvent);
+    } catch {
+      setFormError(t('familyEvents.form.errors.updateFailed'));
+    }
+  };
+
+  const handleToggleChecklistItem = async (familyEvent: FamilyEvent, itemId: string) => {
+    try {
+      await toggleChecklistItem(familyEvent, itemId);
+    } catch {
+      setFormError(t('familyEvents.form.errors.updateFailed'));
+    }
   };
 
   return (
@@ -389,7 +425,7 @@ const FamilyEventsPage: React.FC = () => {
                     </div>
                   )}
 
-                  <Button type="submit" className="w-full">
+                  <Button type="submit" className="w-full" disabled={isMutating}>
                     <span className="material-symbols-outlined text-[18px]">add</span>
                     {t('familyEvents.form.addEvent')}
                   </Button>
@@ -440,7 +476,21 @@ const FamilyEventsPage: React.FC = () => {
                 <CardDescription>{t('familyEvents.list.subtitle')}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                {!events.length ? (
+                {isLoading ? (
+                  <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-6 py-14 text-center dark:border-slate-700 dark:bg-slate-800/50">
+                    <span className="material-symbols-outlined text-[42px] text-slate-400">hourglass_top</span>
+                    <p className="mt-4 text-lg font-semibold text-slate-900 dark:text-slate-100">
+                      {t('familyEvents.list.loading')}
+                    </p>
+                  </div>
+                ) : isError ? (
+                  <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-red-200 bg-red-50 px-6 py-14 text-center dark:border-red-900/60 dark:bg-red-950/30">
+                    <span className="material-symbols-outlined text-[42px] text-red-400">error</span>
+                    <p className="mt-4 text-lg font-semibold text-red-700 dark:text-red-300">
+                      {t('familyEvents.list.loadFailed')}
+                    </p>
+                  </div>
+                ) : !events.length ? (
                   <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50 px-6 py-14 text-center dark:border-slate-700 dark:bg-slate-800/50">
                     <span className="material-symbols-outlined text-[42px] text-slate-400">event_busy</span>
                     <p className="mt-4 text-lg font-semibold text-slate-900 dark:text-slate-100">
@@ -484,12 +534,12 @@ const FamilyEventsPage: React.FC = () => {
 
                           <div className="flex flex-wrap items-center gap-2">
                             {nextStatus && (
-                              <Button size="sm" variant="outline" onClick={() => advanceStatus(familyEvent.id)}>
+                              <Button size="sm" variant="outline" disabled={isMutating} onClick={() => handleAdvanceStatus(familyEvent)}>
                                 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                                 {t(`familyEvents.nextStatus.${nextStatus}`)}
                               </Button>
                             )}
-                            <Button size="sm" variant="destructive" onClick={() => handleDelete(familyEvent.id)}>
+                            <Button size="sm" variant="destructive" disabled={isMutating} onClick={() => handleDelete(familyEvent.id)}>
                               <span className="material-symbols-outlined text-[16px]">delete</span>
                               {t('familyEvents.actions.delete')}
                             </Button>
@@ -564,7 +614,8 @@ const FamilyEventsPage: React.FC = () => {
                               <button
                                 key={item.id}
                                 type="button"
-                                onClick={() => toggleChecklistItem(familyEvent.id, item.id)}
+                                disabled={isMutating}
+                                onClick={() => handleToggleChecklistItem(familyEvent, item.id)}
                                 className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
                                   item.done
                                     ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-300'

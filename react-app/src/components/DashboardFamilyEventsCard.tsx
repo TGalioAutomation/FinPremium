@@ -40,7 +40,7 @@ export const DashboardFamilyEventsCard: React.FC<DashboardFamilyEventsCardProps>
   const { t, formatCurrency, formatDate, formatNumber } = useI18n();
   const activeWorkspaceId = getActiveWorkspaceId();
   const { memberships } = useWorkspaces();
-  const { events } = useFamilyEvents(activeWorkspaceId);
+  const { events, isLoading, isError } = useFamilyEvents(activeWorkspaceId);
 
   const activeMembership = useMemo(
     () =>
@@ -117,7 +117,21 @@ export const DashboardFamilyEventsCard: React.FC<DashboardFamilyEventsCardProps>
         </div>
       </div>
 
-      {upcomingEvents.length === 0 ? (
+      {isLoading ? (
+        <div className="rounded-lg border border-dashed border-slate-200 dark:border-slate-700 px-4 py-8 text-center">
+          <span className="material-symbols-outlined text-[32px] text-slate-400">hourglass_top</span>
+          <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
+            {t('familyEvents.list.loading')}
+          </p>
+        </div>
+      ) : isError ? (
+        <div className="rounded-lg border border-dashed border-red-200 bg-red-50 px-4 py-8 text-center dark:border-red-900/60 dark:bg-red-950/30">
+          <span className="material-symbols-outlined text-[32px] text-red-400">error</span>
+          <p className="mt-2 text-sm font-semibold text-red-700 dark:text-red-300">
+            {t('familyEvents.list.loadFailed')}
+          </p>
+        </div>
+      ) : upcomingEvents.length === 0 ? (
         <div className="rounded-lg border border-dashed border-slate-200 dark:border-slate-700 px-4 py-8 text-center">
           <span className="material-symbols-outlined text-[34px] text-slate-400">event_busy</span>
           <p className="mt-3 text-sm font-semibold text-slate-900 dark:text-white">{t('dashboard.family.empty')}</p>

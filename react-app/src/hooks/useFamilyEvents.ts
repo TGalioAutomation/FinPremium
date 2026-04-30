@@ -1,63 +1,63 @@
-import { useEffect, useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useAuth } from './api/useAuth';
 import {
   familyEventService,
-  getFamilyEventStorageKey,
   type CreateFamilyEventPayload,
   type FamilyEvent,
 } from '../services/familyEventService';
 
+export const FAMILY_EVENTS_QUERY_KEY = ['family-events'];
+
 export const useFamilyEvents = (workspaceId?: string | null) => {
-  const [events, setEvents] = useState<FamilyEvent[]>(() => familyEventService.list(workspaceId));
+  const { isAuthenticated } = useAuth();
+  const queryClient = useQueryClient();
 
-  useEffect(() => {
-    setEvents(familyEventService.list(workspaceId));
-  }, [workspaceId]);
+  const query = useQuery<FamilyEvent[], Error>({
+    queryKey: [...FAMILY_EVENTS_QUERY_KEY, workspaceId || 'personal'],
+    queryFn: familyEventService.list,
+    enabled: isAuthenticated,
+  });
 
-  useEffect(() => {
-    if (typeof window === 'undefined') {
-      return undefined;
-    }
-
-    const storageKey = getFamilyEventStorageKey(workspaceId);
-    const handleStorage = (event: StorageEvent) => {
-      if (event.key && event.key !== storageKey) {
-        return;
-      }
-      setEvents(familyEventService.list(workspaceId));
-    };
-
-    window.addEventListener('storage', handleStorage);
-    return () => {
-      window.removeEventListener('storage', handleStorage);
-    };
-  }, [workspaceId]);
-
-  const createEvent = (payload: CreateFamilyEventPayload) => {
-    const nextEvents = familyEventService.create(workspaceId, payload);
-    setEvents(nextEvents);
+  const invalidateEvents = () => {
+    queryClient.invalidateQueries({ queryKey: FAMILY_EVENTS_QUERY_KEY });
   };
 
-  const advanceStatus = (eventId: string) => {
-    const nextEvents = familyEventService.advanceStatus(workspaceId, eventId);
-    setEvents(nextEvents);
-  };
+  const createMutation = useMutation({
+    mutationFn: (payload: CreateFamilyEventPayload) => familyEventService.create(payload),
+    onSuccess: invalidateEvents,
+  });
 
-  const toggleChecklistItem = (eventId: string, itemId: string) => {
-    const nextEvents = familyEventService.toggleChecklistItem(workspaceId, eventId, itemId);
-    setEvents(nextEvents);
-  };
+  const advanceStatusMutation = useMutation({
+    mutationFn: (event: FamilyEvent) => familyEventService.advanceStatus(event),
+    onSuccess: invalidateEvents,
+  });
 
-  const deleteEvent = (eventId: string) => {
-    const nextEvents = familyEventService.remove(workspaceId, eventId);
-    setEvents(nextEvents);
-  };
+  const toggleChecklistMutation = useMutation({
+    mutationFn: ({ event, itemId }: { event: FamilyEvent; itemId: string }) =>
+      familyEventService.toggleChecklistItem(event, itemId),
+    onSuccess: invalidateEvents,
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (eventId: string) => familyEventService.remove(eventId),
+    onSuccess: invalidateEvents,
+  });
 
   return {
-    events,
-    createEvent,
-    advanceStatus,
-    toggleChecklistItem,
-    deleteEvent,
+    events: query.data || [],
+    isLoading: query.isLoading,
+    isError: query.isError,
+    error: query.error,
+    isMutating:
+      createMutation.isPending
+      || advanceStatusMutation.isPending
+      || toggleChecklistMutation.isPending
+      || deleteMutation.isPending,
+    createEvent: createMutation.mutateAsync,
+    advanceStatus: advanceStatusMutation.mutateAsync,
+    toggleChecklistItem: (event: FamilyEvent, itemId: string) =>
+      toggleChecklistMutation.mutateAsync({ event, itemId }),
+    deleteEvent: deleteMutation.mutateAsync,
   };
 };
 
