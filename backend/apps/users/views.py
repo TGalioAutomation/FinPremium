@@ -21,7 +21,11 @@ from .models import (
     WorkspaceMembership,
     WorkspaceRole,
 )
-from .workspaces import create_personal_workspace, accept_workspace_invitation
+from .workspaces import (
+    create_personal_workspace,
+    accept_workspace_invitation,
+    accept_pending_workspace_invitations,
+)
 from .serializers import (
     RegisterSerializer, ChangePasswordSerializer,
     PasswordResetRequestSerializer, PasswordResetConfirmSerializer,
@@ -93,6 +97,7 @@ class RegisterView(generics.CreateAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
+        accept_pending_workspace_invitations(user)
         refresh = RefreshToken.for_user(user)
         return Response({
             'user': UserSerializer(user).data,
@@ -108,6 +113,8 @@ class LoginView(TokenObtainPairView):
     def post(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
+
+        accept_pending_workspace_invitations(serializer.user)
 
         payload = {
             'access': serializer.validated_data['access'],
