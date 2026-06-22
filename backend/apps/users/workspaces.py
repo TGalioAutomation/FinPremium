@@ -115,6 +115,22 @@ def accept_workspace_invitation(invitation: WorkspaceInvitation, user: User) -> 
         return membership
 
 
+def accept_pending_workspace_invitations(user: User) -> list[WorkspaceMembership]:
+    """
+    Accept every pending invitation addressed to this user's email.
+    Called on register/login so invited users are joined automatically.
+    """
+    invitations = (
+        WorkspaceInvitation.objects
+        .select_related('workspace')
+        .filter(email__iexact=user.email, status=WorkspaceInvitationStatus.PENDING)
+    )
+    memberships: list[WorkspaceMembership] = []
+    for invitation in invitations:
+        memberships.append(accept_workspace_invitation(invitation, user))
+    return memberships
+
+
 def require_workspace_member(workspace: Workspace, user: User) -> WorkspaceMembership:
     membership = WorkspaceMembership.objects.filter(
         workspace=workspace,
